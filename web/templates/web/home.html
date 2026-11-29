@@ -3,64 +3,51 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Conheça o primeiro perfil da calculadora e as duas formas de apuração que serão comparadas para uma loja do Simples Nacional.">
+    <meta name="description" content="Estime o DAS mensal da empresa pelo faturamento e refine o cenário com seu histórico de receitas.">
     <title>Simulação tributária</title>
     <link rel="stylesheet" href="{% static 'web/site.css' %}">
 </head>
 <body>
-    <header class="masthead">
-        <div class="container masthead-inner">
-            <span class="mark" aria-hidden="true"></span>
-            Planejamento tributário
+<header class="masthead"><div class="container masthead-inner"><span class="mark" aria-hidden="true"></span>Planejamento tributário</div></header>
+<main class="container">
+    <div class="intro">
+        <div>
+            <h1>Simulação tributária</h1>
+            <p class="lead">Quanto do faturamento da sua empresa pode ir para o DAS? Comece pela média e refine a estimativa com seus dados reais.</p>
+            <a class="action" href="{% url 'quick' %}">Iniciar simulação rápida <span aria-hidden="true">→</span></a>
         </div>
-    </header>
-    <main class="container">
-        <div class="intro">
+        <aside class="profile" aria-labelledby="coverage">
+            <h2 id="coverage">Cobertura da estimativa</h2>
+            <p>Receita de comércio ou serviços com um único tratamento tributário ordinário.</p>
+            <dl><div><dt>Regime</dt><dd>Simples Nacional tradicional</dd></div>
+                <div><dt>Anexos</dt><dd>I, III e V · faixas 1 a 5</dd></div>
+                <div><dt>Competência</dt><dd>Março de 2027</dd></div></dl>
+        </aside>
+    </div>
+    <section class="comparison" id="calculadora" aria-labelledby="details-heading">
+        <h2 id="details-heading">Calculadoras detalhadas e exemplos técnicos</h2>
+        <p>Explore situações específicas de março de 2027 em Florianópolis. Escolha a atividade que corresponde ao seu caso.</p>
+        <div class="options">
             <div>
-                <h1>Simulação tributária</h1>
-                <p class="lead">Entenda como a reforma tributária poderá afetar os tributos de uma loja do Simples Nacional.</p>
-                <a class="action" href="#calculadora">Conhecer a calculadora <span aria-hidden="true">↓</span></a>
+                <h3>Revenda local de canetas</h3>
+                <nav class="detail-links" aria-label="Revenda de canetas">
+                    <a href="{% url 'pen' %}">Calcular a revenda de uma caneta</a>
+                    <a href="{% url 'traditional' %}">Estimar o Simples Nacional tradicional</a>
+                    <a href="{% url 'comparison' %}">Comparar Simples tradicional e híbrido</a>
+                </nav>
             </div>
-            <aside class="profile" aria-labelledby="profile-heading">
-                <h2 id="profile-heading">Primeiro perfil</h2>
-                <p>Uma papelaria que compra canetas de fornecedores nacionais e as revende no próprio município.</p>
-                <dl>
-                    <div><dt>Regime</dt><dd>Simples Nacional</dd></div>
-                    <div><dt>Local</dt><dd>Florianópolis, SC</dd></div>
-                    <div><dt>Período</dt><dd>Março de 2027</dd></div>
-                </dl>
-            </aside>
+            <div>
+                <h3>Software sob encomenda</h3>
+                <nav class="detail-links" aria-label="Software sob encomenda">
+                    <a href="{% url 'services' %}">Calcular o Fator R e o DAS de serviços</a>
+                    <a href="{% url 'service_comparison' %}">Comparar as modalidades para software</a>
+                </nav>
+                <h3>Comércio e serviços no mesmo CNPJ</h3>
+                <nav class="detail-links" aria-label="Atividades mistas">
+                    <a href="{% url 'mixed' %}">Estimar o DAS de atividades mistas</a>
+                    <a href="{% url 'mixed_comparison' %}">Comparar as modalidades para atividades mistas</a>
+                </nav>
+            </div>
         </div>
-        <section class="comparison" id="calculadora" tabindex="-1" aria-labelledby="comparison-heading">
-            <h2 id="comparison-heading">Como os tributos da loja mudam?</h2>
-            <p>Compare duas formas de apuração para as mesmas vendas, mantendo o preço final e o volume.</p>
-            <div class="options">
-                <div>
-                    <h3>Simples Nacional tradicional</h3>
-                    <p>Neste cenário, a loja recolhe os tributos sobre as vendas em uma guia unificada do Simples Nacional.</p>
-                </div>
-                <div>
-                    <h3>Apuração regular de IBS e CBS</h3>
-                    <p>Se a loja puder exercer essa opção, apurará separadamente os dois tributos sobre o consumo, IBS e CBS. Os demais continuarão no Simples.</p>
-                </div>
-            </div>
-            <p class="availability">Experimente o cálculo de IBS e CBS de uma única revenda.</p>
-            <a class="action" href="{% url 'pen' %}">Calcular a revenda de uma caneta</a>
-            <p class="availability">Para estimar o DAS bruto de março a partir do faturamento, use a apuração empresarial. O valor da guia depende de conciliação.</p>
-            <a class="action" href="{% url 'traditional' %}">Estimar o Simples Nacional tradicional</a>
-            <p class="availability">Para avaliar a opção regular de IBS e CBS, compare as obrigações do mês antes e depois dos créditos.</p>
-            <a class="action" href="{% url 'comparison' %}">Comparar Simples tradicional e híbrido</a>
-        </section>
-        <section class="comparison" aria-labelledby="services-heading">
-            <h2 id="services-heading">Serviços de desenvolvimento de software</h2>
-            <p class="availability">Veja como a folha paga define o Anexo III ou V e afeta o DAS de março de 2027 para uma empresa de Florianópolis.</p>
-            <a class="action" href="{% url 'services' %}">Calcular o Fator R e o DAS de serviços</a>
-        </section>
-        <section class="comparison" aria-labelledby="mixed-heading">
-            <h2 id="mixed-heading">Comércio e serviços no mesmo CNPJ</h2>
-            <p>Informe a receita de cada atividade e veja como a folha afeta a parcela de serviços no DAS de março.</p>
-            <a class="action" href="{% url 'mixed' %}">Estimar o DAS de atividades mistas</a>
-        </section>
-    </main>
-</body>
-</html>
+    </section>
+</main></body></html>

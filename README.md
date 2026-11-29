@@ -1,8 +1,8 @@
 # Plataforma de simulação e planejamento tributário
 
-Projeto independente para ajudar empresas brasileiras a estimar sua carga tributária e comparar cenários com premissas, vigências e memória de cálculo visíveis. O ponto de entrada previsto é uma simulação pelo navegador, sem cadastro, com processamento no servidor.
+Projeto independente para ajudar empresas brasileiras a estimar tributos e comparar cenários. Na página inicial, escolha **Iniciar simulação rápida**. Informe o faturamento médio mensal ou total anual, confira o regime, a competência e o anexo, e aceite as condições aplicáveis. Quem desconhece o anexo pode indicar a atividade. O cálculo roda no servidor, sem cadastro.
 
-A página inicial oferece três experiências para uma papelaria de Florianópolis em março de 2027. Em **Comparar Simples tradicional e híbrido**, informe o preço das mesmas vendas para ver quanto a loja deve no mês em cada modalidade. Você pode explorar três exemplos sintéticos ou informar históricos, exclusões, opção e créditos próprios. A tela mostra o que falta para calcular o líquido. A **calculadora tradicional** mantém a estimativa mensal e sua extrapolação anual condicionada. A **operação da caneta** consulta o motor oficial regular para um item. [Comparador, testes e replay](docs/PHASE_04.md) · [Calculadora tradicional](docs/PHASE_03.md) · [Operação por item](docs/PHASE_02.md)
+A jornada rápida cobre o DAS bruto ordinário do Simples tradicional em março de 2027, anexos I, III e V, faixas 1 a 5. Troque a média pelos meses reais e, em atividade sujeita ao Fator R, informe a folha para refinar o resultado. A área de **calculadoras detalhadas e exemplos técnicos** reúne as jornadas de revenda, software e atividades mistas em Florianópolis e a operação por item com o motor oficial. [Abrir simulação rápida local](http://127.0.0.1:8005/simular/) · [Cobertura, exemplos e replay](docs/QUICK_CALCULATOR_01.md)
 
 ## Executar localmente
 
@@ -10,7 +10,7 @@ Para estimar o DAS de um mesmo CNPJ com comércio e serviços, abra **Estimar o 
 
 No mesmo formulário, **Comparar usando estes dados** leva a empresa e o histórico tradicional ao comparador de março/2027. Informe o histórico híbrido, as exclusões e os créditos por tributo ou explore o exemplo de R$ 60 mil de comércio e R$ 40 mil de serviços. [Comparação mista, cinco memórias e reprodução](docs/SIMPLES_MIXED_HYBRID_01.md)
 
-A quarta jornada é a de [serviços do Simples tradicional](http://127.0.0.1:8005/simples/servicos/). Para desenvolvimento de software sob encomenda em Florianópolis, o formulário aceita o histórico de receita e folha, apresenta o Fator R, o anexo e o DAS bruto com ISS. O exemplo de 28% pode ser editado para reproduzir a mudança de anexo por um centavo. [Recorte, fontes e reprodução do C08](docs/SIMPLES_SERVICES_01.md)
+Para desenvolvimento de software sob encomenda em Florianópolis, o formulário detalhado aceita o histórico de receita e folha, apresenta o Fator R, o anexo e o DAS bruto com ISS. O exemplo de 28% pode ser editado para reproduzir a mudança de anexo por um centavo. [Serviços do Simples tradicional](http://127.0.0.1:8005/simples/servicos/) · [Recorte, fontes e reprodução do C08](docs/SIMPLES_SERVICES_01.md)
 
 Use a raiz desta cópia, que contém `manage.py`. A Fase 05 consolidou o **MVP interno para ensaio sintético** em Windows e Compose. O relatório inclui a matriz de prontidão, as condições de revisão profissional e os comandos para repetir as jornadas. [Consolidação da Fase 05](docs/PHASE_05.md)
 

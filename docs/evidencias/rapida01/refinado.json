@@ -1,0 +1,244 @@
+{
+  "inputs": {
+    "edition": "rapida-01",
+    "income": "100000.00",
+    "unit": "monthly",
+    "regime": "traditional",
+    "annex": "factor",
+    "period": "2027-03-01",
+    "accepted": true,
+    "revenue": null,
+    "history": {
+      "2026-02": "80000",
+      "2026-03": null,
+      "2026-04": null,
+      "2026-05": null,
+      "2026-06": null,
+      "2026-07": null,
+      "2026-08": null,
+      "2026-09": null,
+      "2026-10": null,
+      "2026-11": null,
+      "2026-12": null,
+      "2027-01": null
+    },
+    "payroll": {
+      "wages": "300000",
+      "pro_labore": "30400",
+      "cpp": "0",
+      "fgts": "0"
+    }
+  },
+  "software": "quick-01.1",
+  "software_sha256": "ed92f33652142caacf4e2cbbe070fdf7c43dd0fe0581da0c7695effcbd13a238",
+  "engines": [],
+  "input_origins": {
+    "edition": "revisão fixada pelo servidor",
+    "income": "informada",
+    "unit": "informada",
+    "regime": "informada",
+    "annex": "informada",
+    "period": "informada",
+    "accepted": "informada",
+    "revenue": "desconhecida"
+  },
+  "payroll_origins": {
+    "wages": "informada",
+    "pro_labore": "informada",
+    "cpp": "informada",
+    "fgts": "informada"
+  },
+  "history_input_origins": {
+    "2026-02": "informada",
+    "2026-03": "desconhecida",
+    "2026-04": "desconhecida",
+    "2026-05": "desconhecida",
+    "2026-06": "desconhecida",
+    "2026-07": "desconhecida",
+    "2026-08": "desconhecida",
+    "2026-09": "desconhecida",
+    "2026-10": "desconhecida",
+    "2026-11": "desconhecida",
+    "2026-12": "desconhecida",
+    "2027-01": "desconhecida"
+  },
+  "editions": {
+    "rapida-01": "b4608492fa871f8831a006d37177ad226f4ea4ddaa9fd73c8c9ba1a3027b7fd0",
+    "sn-services-01": "c2a4a48becc5ba21d4b1f57a4b2c9adb12c8a7a869da762199bee3c34a68e948"
+  },
+  "sources": {
+    "national": {
+      "activity": [
+        "LC 123/2006, art. 18, §§ 5º-D, IV, 5º-M e 24–26",
+        "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+      ],
+      "history": [
+        "Res. CGSN 140/2018, arts. 21–22, 25–26 e 45-A, com alterações da Res. 190/2026",
+        "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832"
+      ],
+      "exceptions": [
+        "Res. CGSN 140/2018, art. 21, parágrafo único e art. 26, §§ 2º, 3º e 7º",
+        "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278"
+      ],
+      "transition": [
+        "LC 214/2025, anexos XX e XXII, redação da LC 227/2026, quadros 2027–28",
+        "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+      ],
+      "tables": [
+        "Res. CGSN 196/2026, arts. 2º–8º e anexos III e V da Res. 140, DOU de 24/11/2026, seção 1, pp. 38–42",
+        "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "annex": "III",
+      "annex_origin": "derivada do Fator R sob as condições informadas",
+      "band": {
+        "number": 4,
+        "above": "720000",
+        "through": "1800000",
+        "nominal": "16",
+        "deduction": "35640",
+        "shares": {
+          "IRPJ": "4",
+          "CSLL": "3.5",
+          "CBS": "16.41",
+          "CPP": "43.4",
+          "ISS": "32.5",
+          "IBS": "0.19"
+        }
+      },
+      "effective": "12.97966101694915254237288135593220",
+      "amounts": {
+        "numerator": "153160.00",
+        "effective_percent": "12.97966101694915254237288135593220",
+        "gross": "12979.66101694915254237288135593220",
+        "monthly": "12979.66",
+        "rows": [
+          {
+            "tax": "IRPJ",
+            "share": "4",
+            "effective_percent": "0.5191864406779661016949152542372881",
+            "exact": "519.1864406779661016949152542372881",
+            "displayed": "519.19"
+          },
+          {
+            "tax": "CSLL",
+            "share": "3.5",
+            "effective_percent": "0.4542881355932203389830508474576271",
+            "exact": "454.2881355932203389830508474576271",
+            "displayed": "454.29"
+          },
+          {
+            "tax": "CBS",
+            "share": "16.41",
+            "effective_percent": "2.129962372881355932203389830508475",
+            "exact": "2129.962372881355932203389830508475",
+            "displayed": "2129.96"
+          },
+          {
+            "tax": "CPP",
+            "share": "43.4",
+            "effective_percent": "5.633172881355932203389830508474576",
+            "exact": "5633.172881355932203389830508474576",
+            "displayed": "5633.17"
+          },
+          {
+            "tax": "ISS",
+            "share": "32.5",
+            "effective_percent": "4.218389830508474576271186440677966",
+            "exact": "4218.389830508474576271186440677966",
+            "displayed": "4218.39"
+          },
+          {
+            "tax": "IBS",
+            "share": "0.19",
+            "effective_percent": "0.02466135593220338983050847457627119",
+            "exact": "24.66135593220338983050847457627119",
+            "displayed": "24.66"
+          }
+        ],
+        "sum_displayed": "12979.66",
+        "residue": "0.00",
+        "iss_capped": false
+      },
+      "annual": "155755.92"
+    }
+  ],
+  "reasons": [],
+  "state": "Estimativa condicional",
+  "eligibility": "Elegibilidade não confirmada",
+  "validation": "Pendente de homologação fiscal",
+  "guide": null,
+  "rounding": "Decimal, 34 dígitos, metade para cima ao centavo e mínimo positivo de R$ 0,01.",
+  "assumptions": {
+    "revision": "rapida-01",
+    "qualified_period": "2027-03",
+    "reviewed": "2026-11-28",
+    "scope": "Empresa ao menos no 14º mês de atividade, optante do Simples tradicional dentro dos limites e sublimites anuais (inclusive proporcionais). Toda a receita é nacional, por competência, com um único tratamento ordinário no DAS.",
+    "exclusions": "Exclui MEI, exportações, atividades mistas, retenções, substituição tributária, monofasia, benefícios, tributo fixo ou devido fora do DAS e ajustes de caixa.",
+    "estimate": "Usar a média para março e para cada mês da janela sem valor informado. Cada receita real substitui a estimativa daquele mês.",
+    "projection": "Doze repetições do DAS mensal exibido se faturamento, histórico, alíquota, enquadramento, partilha e demais condições permanecerem iguais."
+  },
+  "history": {
+    "series": {
+      "2026-02": "80000",
+      "2026-03": "100000.00",
+      "2026-04": "100000.00",
+      "2026-05": "100000.00",
+      "2026-06": "100000.00",
+      "2026-07": "100000.00",
+      "2026-08": "100000.00",
+      "2026-09": "100000.00",
+      "2026-10": "100000.00",
+      "2026-11": "100000.00",
+      "2026-12": "100000.00",
+      "2027-01": "100000.00"
+    },
+    "origins": {
+      "2026-02": "informada",
+      "2026-03": "estimada",
+      "2026-04": "estimada",
+      "2026-05": "estimada",
+      "2026-06": "estimada",
+      "2026-07": "estimada",
+      "2026-08": "estimada",
+      "2026-09": "estimada",
+      "2026-10": "estimada",
+      "2026-11": "estimada",
+      "2026-12": "estimada",
+      "2027-01": "estimada"
+    },
+    "total": "1180000.00",
+    "known_months": 1,
+    "origin": "mista",
+    "average": "100000.00",
+    "revenue": "100000.00",
+    "revenue_origin": "estimada"
+  },
+  "legal_parameters": {
+    "origin": "oficial",
+    "start": "2027-01-01",
+    "end": "2028-12-31",
+    "consulted": "2026-11-24",
+    "sublimit": "3600000",
+    "zero_rate_basis": "1.00",
+    "threshold": "0.28"
+  },
+  "known_calendar_revenue": {
+    "2026": "1080000.00",
+    "2027": "200000.00"
+  },
+  "rate_basis": "1180000.00",
+  "missing_payroll": [],
+  "fs12": "330400",
+  "factor": {
+    "ratio": "0.28",
+    "percent": "28.00",
+    "threshold": "0.28",
+    "payroll_threshold": "330400.0000",
+    "rule": "FS12 dividida pela RBT12r (art. 26, § 7º, III).",
+    "annex": "III"
+  }
+}

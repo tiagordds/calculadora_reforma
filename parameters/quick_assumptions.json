@@ -1,0 +1,9 @@
+{
+  "revision": "rapida-01",
+  "qualified_period": "2027-03",
+  "reviewed": "2026-11-28",
+  "scope": "Empresa ao menos no 14º mês de atividade, optante do Simples tradicional dentro dos limites e sublimites anuais (inclusive proporcionais). Toda a receita é nacional, por competência, com um único tratamento ordinário no DAS.",
+  "exclusions": "Exclui MEI, exportações, atividades mistas, retenções, substituição tributária, monofasia, benefícios, tributo fixo ou devido fora do DAS e ajustes de caixa.",
+  "estimate": "Usar a média para março e para cada mês da janela sem valor informado. Cada receita real substitui a estimativa daquele mês.",
+  "projection": "Doze repetições do DAS mensal exibido se faturamento, histórico, alíquota, enquadramento, partilha e demais condições permanecerem iguais."
+}

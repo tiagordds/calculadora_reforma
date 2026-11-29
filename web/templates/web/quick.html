@@ -1,0 +1,87 @@
+{% load static traditional %}<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simulação rápida · Planejamento tributário</title>
+    <link rel="stylesheet" href="{% static 'web/site.css' %}">
+</head>
+<body>
+<header class="masthead"><div class="container masthead-inner"><span class="mark" aria-hidden="true"></span><a href="{% url 'home' %}">Planejamento tributário</a></div></header>
+<main class="container operation traditional">
+    <h1>Simulação rápida</h1>
+    <p class="lead">Estime o DAS mensal a partir do faturamento. Depois, ajuste a receita e o enquadramento da empresa.</p>
+    {% if unavailable %}<h2>Parâmetros indisponíveis</h2><p>{{ unavailable }}</p>{% else %}
+    {% if form.errors %}
+    <section class="result"><h2 tabindex="-1" autofocus>Revise os dados do formulário</h2>
+        {{ form.non_field_errors }}{{ form.edition.errors }}
+        {% for field in form.visible_fields %}{% if field.errors %}<p><a href="#{{ field.id_for_label }}">{{ field.label }}</a> · {{ field.errors.as_text }}</p>{% endif %}{% endfor %}
+    </section>
+    {% elif memory %}
+    <section class="result">
+        <h2 id="result-heading" tabindex="-1" autofocus>{{ memory.state }}</h2>
+        {% for s in memory.scenarios %}
+        <section class="quick-case">
+            <h3>Anexo {{ s.annex }} · faixa {{ s.band.number }}</h3>
+            <p>Escolha do anexo: {{ s.annex_origin }}.</p>
+            {% if memory.state == "Cenários hipotéticos" %}<p>{% if s.annex == "III" %}Se o Fator R atingir 28%{% else %}Se o Fator R ficar abaixo de 28%{% endif %}</p>{% endif %}
+            {% if s.amounts %}<div class="summary"><p>DAS bruto estimado no mês <strong>{{ s.amounts.monthly|reais }}</strong></p></div>{% endif %}
+            <p>Alíquota efetiva de {{ s.effective|percent }} sobre a receita do mês.</p>
+            {% if s.amounts %}
+            <details><summary>Composição do DAS e projeção anual</summary>
+                <dl class="amounts">{% for row in s.amounts.rows %}<div><dt>{{ row.tax }}</dt><dd>{{ row.displayed|reais }}</dd></div>{% endfor %}</dl>
+                {% if s.amounts.iss_capped %}<p>ISS limitado a 5% da receita, com repartição do excedente.</p>{% endif %}
+                <p>Diferença entre a soma das parcelas arredondadas e o DAS bruto: {{ s.amounts.residue|reais }}.</p>
+                {% if s.annual != None %}<p>Projeção anual simplificada: <b>{{ s.annual|reais }}</b>. {{ assumptions.projection }}</p>
+                {% else %}<p>Projeção anual em aberto. Repetir a receita do mês ultrapassaria o sublimite anual.</p>{% endif %}
+            </details>{% endif %}
+        </section>
+        {% endfor %}
+        {% if memory.history %}
+        <dl class="amounts">
+            <div><dt>Receita da competência · {{ memory.history.revenue_origin }}</dt><dd>{% if memory.history.revenue != None %}{{ memory.history.revenue|reais }}{% else %}Em aberto{% endif %}</dd></div>
+            <div><dt>Receita dos 12 meses (RBT12) · {{ memory.history.origin }}</dt><dd>{% if memory.history.total != None %}{{ memory.history.total|reais }}{% else %}Em aberto{% endif %}</dd></div>
+        </dl>
+        <p>Fev/2026 a jan/2027 · {{ memory.history.known_months }} de 12 meses informados.</p>
+        {% endif %}
+        {% if memory.factor %}<p>Folha dos 12 meses: {{ memory.fs12|reais }}. Fator R: {{ memory.factor.percent|percent }}. {{ memory.factor.rule }}</p>{% endif %}
+        {% if memory.known_payroll != None %}<p>Subtotal de folha informado: {{ memory.known_payroll|reais }}. O total da folha permanece em aberto.</p>{% endif %}
+        {% for reason in memory.reasons %}<p>{{ reason }}</p>{% endfor %}
+        {% if memory.scenarios %}<p>{{ memory.eligibility }}. O enquadramento e os limites dependem de conferência. A guia e os tributos fora do DAS ficam em aberto.</p>{% endif %}
+        <details><summary>Memória de cálculo, premissas e fontes</summary>
+            <p>{{ assumptions.scope }} {{ assumptions.exclusions }} {{ assumptions.estimate }}</p>
+            <p>A faixa usa a receita dos 12 meses. A alíquota efetiva resulta da receita histórica vezes a alíquota nominal, menos a dedução, dividida pela receita histórica. Com receita histórica zero, a base da alíquota é R$ 1,00.</p>
+            <p>O DAS aplica essa alíquota à receita do mês. Os valores exibidos são arredondados ao centavo, com metade para cima e mínimo positivo de R$ 0,01. A memória inclui a partilha antes do arredondamento.</p>
+            <pre>{{ replay }}</pre>
+        </details>
+    </section>
+    {% endif %}
+    <form method="post" class="scenario" autocomplete="off" novalidate>
+        {% csrf_token %}{{ form.edition }}
+        <fieldset><legend>{% if form.is_bound %}Refinar a simulação{% else %}Dados da empresa{% endif %}</legend>
+            <div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+        </fieldset>
+        <p>{{ assumptions.scope }} {{ assumptions.exclusions }}</p>
+        <label class="tick" for="id_accepted"><input type="checkbox" id="id_accepted" name="accepted" value="yes"{% if form.accepted.value == 'yes' %} checked{% endif %}>
+            <span>Aceito simular nessas condições e usar a média nos meses sem receita informada, inclusive na competência escolhida.</span></label>
+        {% if form.is_bound %}
+        <details {% if form.errors %}open{% endif %}><summary>Informar receitas reais</summary>
+            <p>Preencha os meses conhecidos. Zero indica um mês sem receita. Um campo vazio usa a média aceita, quando disponível.</p>
+            {% include 'web/traditional_field.html' with field=form.revenue %}
+            <div class="field-grid">{% for field in months %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+        </details>
+        {% if show_payroll %}<details {% if form.errors %}open{% endif %}><summary>Informar folha e pró-labore</summary>
+            <p>Some os valores elegíveis da empresa de fevereiro de 2026 a janeiro de 2027 em cada campo. Exclua lucros e aluguéis. Informe zero quando conhecido. A folha define o anexo apenas na opção de serviço sujeito ao Fator R.</p>
+            <div class="field-grid">{% for field in payroll %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+        </details>{% endif %}
+        {% endif %}
+        <p class="quick-submit"><button class="action" type="submit">{% if form.is_bound %}Recalcular estimativa{% else %}Estimar tributos{% endif %}</button></p>
+    </form>
+    {% if form.is_bound %}<section class="comparison">
+        <h2>Quando detalhar por atividade</h2>
+        <p>Receitas com tratamentos diferentes exigem segregação. Os exemplos detalhados cobrem revenda local de canetas, software sob encomenda no estabelecimento em Florianópolis ou essas duas atividades juntas. O anexo sozinho é insuficiente para vincular sua empresa a um desses exemplos.</p>
+        {% if memory.scenarios and memory.inputs.annex == "software" %}<p>Se todo o software for desenvolvido no estabelecimento em Florianópolis, <a href="{% url 'services' %}" target="_blank" rel="noopener">abrir o formulário detalhado de software em outra aba</a>. Ele solicita as condições locais e a folha mês a mês.</p>{% endif %}
+        {% if memory.scenarios.0.band.number == 4 and memory.inputs.annex == "resale" %}<p>Se toda a receita vier da revenda local de canetas comuns em Florianópolis, <a href="{% url 'traditional' %}" target="_blank" rel="noopener">abrir o formulário detalhado da papelaria em outra aba</a>.</p>{% endif %}
+        <p><a href="{% url 'home' %}#calculadora">Consultar perfis das calculadoras detalhadas</a></p>
+    </section>{% endif %}
+    {% endif %}
+</main></body></html>

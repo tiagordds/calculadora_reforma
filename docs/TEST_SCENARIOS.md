@@ -1,5 +1,7 @@
 # Casos de referência e validação
 
+[EXECUTADO] Em 28/11/2026, a jornada rápida confrontou as quinze combinações de anexo e faixa com aritmética racional independente, inclusive os limites superiores e o primeiro centavo seguinte. O roteiro exercita substituição parcial e integral de histórico, folha desconhecida, zero, fronteira do fator, regimes futuros, recusa do aceite, privacidade e replay. [Suíte](../tests/test_quick.py) · [Campanha Windows, Compose e navegador](QUICK_CALCULATOR_01.md)
+
 [EXECUTADO] O comparador misto do C09 cobre III/III, V/V, V/III e III/V nas duas trajetórias, créditos de uso compartilhado, excesso por tributo, opção, perdas localizadas de dados, integridade do replay e navegação sem JavaScript. [Campanha, contas de referência e cinco memórias](SIMPLES_MIXED_HYBRID_01.md) · [Testes do C09 comparativo](../tests/test_mixed_comparison.py)
 
 [EXECUTADO] Em 27/11/2026, a campanha do C09 exercitou segregação, folha empresarial, alterações de proporção, séries incompletas, elegibilidade, repartição, centavos, formulário e replay. [Testes executáveis](../tests/test_mixed.py) · [Referências independentes e resultados](SIMPLES_MIXED_01.md)

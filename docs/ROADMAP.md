@@ -1,5 +1,7 @@
 # Roadmap
 
+[DECISÃO][CÓDIGO] Em 28/11/2026, a entrada principal passou a ser a simulação rápida por faturamento, com refinamento de histórico, folha e anexo. O primeiro recorte agregado cobre o Simples tradicional ordinário de março/2027. A prioridade de produto passa a ser aprofundar essa jornada antes de ampliar operações documentais. A próxima fatia depende de autorização. [Matriz de cobertura e aceite interno](QUICK_CALCULATOR_01.md)
+
 **Posição em 27/11/2026.** [CÓDIGO] O C09 permite estimar o DAS empresarial e comparar a opção regular ao mesmo preço e volume por atividade. O ensaio técnico interno cobre históricos, partilha, débitos e créditos no CNPJ. A homologação depende de conciliar as duas segregações com o PGDAS-D e as contas assistidas de março/2027, com revisão profissional. A publicação depende de autorização própria. [Tradicional](SIMPLES_MIXED_01.md) · [Comparação e evidências](SIMPLES_MIXED_HYBRID_01.md)
 
 **Posição em 25/11/2026.** O C08 tradicional e híbrido passou no ensaio interno de março/2027, incluindo históricos próprios, ISS e créditos por tributo. A diferença agregada depende da suficiência dos dados e da elegibilidade declarada. Qualificação documental, confronto fiscal independente e autorização da Fase 06 continuam pendentes. [Entrega e evidências](SIMPLES_SERVICES_HYBRID_01.md)

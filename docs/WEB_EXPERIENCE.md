@@ -1,5 +1,7 @@
 # Experiência da calculadora rápida
 
+[CÓDIGO] A partir de 28/11/2026, **Iniciar simulação rápida** abre o formulário geral. O primeiro envio mostra o DAS e a alíquota por cenário. **Informar receitas reais** substitui os valores mês a mês. **Informar folha e pró-labore** aparece para serviços sujeitos ao fator. **Recalcular estimativa** preserva os campos na aba. O usuário também pode corrigir o anexo, consultar composição, projeção, premissas e memória. Os perfis documentais ficam na área secundária da página inicial. [Roteiro e resultados em Chrome](QUICK_CALCULATOR_01.md)
+
 [EXECUTADO] O comparador usa um formulário comum com refinamentos expansíveis. Em desktop, as trajetórias ocupam duas colunas. A 320 px elas seguem em sequência. O resultado parcial indica o dado a refinar. As três sensibilidades exigem seleção deliberada do exemplo pela pessoa usuária. [Telas e roteiro em navegador](PHASE_04.md)
 
 [EXECUTADO] A página inicial agora abre a revenda C03. O formulário identifica a base e o preço final desconhecido e exige confirmação da CBS. O POST posiciona o foco no título do resultado. No Chrome, Tab e Enter abriram a memória e o replay com JavaScript desligado nas duas larguras. [Sucesso em desktop](evidencias/02/sucesso-1366.png) · [Falha em 320 px](evidencias/02/indisponivel-320.png)

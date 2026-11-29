@@ -1,5 +1,7 @@
 # Especificação do produto
 
+[CÓDIGO] O gestor começa por faturamento, regime, competência e anexo ou uma atividade reconhecível em `/simular/`. Vê o DAS bruto mensal e pode substituir um mês da média pela receita real. Para um serviço sujeito ao Fator R, vê os cenários III e V e pode informar os quatro componentes da folha para identificar o ramo aplicável. A classificação e a elegibilidade fiscal continuam sujeitas à conferência. [Jornada e limites](QUICK_CALCULATOR_01.md)
+
 [CÓDIGO] A partir da apuração mista, o gestor pode comparar a obrigação mensal do CNPJ nas duas modalidades, verificar como os históricos alteram o anexo do serviço e identificar o que falta para fechar as contas de IBS e CBS. [Comparação mista de março de 2027](SIMPLES_MIXED_HYBRID_01.md)
 
 [CÓDIGO] No C09, o gestor informa separadamente a revenda local de canetas e o software sob encomenda do mesmo CNPJ. Vê a receita total de março, a folha e a receita histórica empresariais, os anexos, as duas parcelas e a estimativa consolidada. Pode corrigir um mês ou completar uma atividade mantendo os demais dados. [Jornada tradicional mista](SIMPLES_MIXED_01.md)

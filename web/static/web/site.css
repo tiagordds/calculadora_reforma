@@ -96,6 +96,10 @@ summary { cursor: pointer; color: var(--green); font-weight: 650; padding-block:
 .field label { display: block; margin-bottom: .25rem; font-weight: 600; }
 .field input, .field select { width: 100%; min-width: 0; font: inherit; color: var(--ink); padding: .65rem; background: white; border: 1px solid #7c9085; border-radius: .3rem; }
 .tick { display: flex; align-items: baseline; gap: .6rem; margin-block: .8rem; }
+.quick-case { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.quick-submit { margin-block: 1.5rem; }
+.detail-links { display: grid; gap: .6rem; margin-block: 1rem 2rem; }
+.detail-links a { color: var(--green); width: fit-content; }
 .scenario details { padding: 1rem; background: #ebefe5; margin-top: 1.25rem; }
 .traditional table { border-collapse: collapse; width: 100%; margin-block: .8rem; font-variant-numeric: tabular-nums; }
 .traditional th, .traditional td { text-align: right; border-bottom: 1px solid var(--line); padding: .45rem .25rem; }

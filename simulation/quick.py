@@ -1,0 +1,174 @@
+"""Aggregate monthly DAS under an explicit ordinary-revenue hypothesis."""
+from decimal import Decimal, localcontext
+from hashlib import sha256
+from pathlib import Path
+
+from parameters import quick, retail, services
+from parameters.catalog import CatalogError, DIGESTS
+from simulation.history import build_series
+from tax.services import factor_r, service_das
+from tax.traditional import POLICY, assess, band_for, rate_numerator
+
+
+def software_digest():
+    root = Path(__file__).resolve().parents[1]
+    digest = sha256()
+    for name in ("parameters/catalog.py", "parameters/quick.py", "parameters/retail.py",
+                 "parameters/services.py", "simulation/history.py", "simulation/quick.py",
+                 "tax/services.py", "tax/traditional.py", "web/traditional_form.py", "web/quick.py"):
+        digest.update(name.encode() + b"\0" + (root / name).read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
+
+
+def origin(value):
+    return "desconhecida" if value is None else "informada"
+
+
+SOFTWARE_HASH = software_digest()
+
+
+def resolve_revenues(data):
+    series = data["history"].copy()
+    average = None
+    estimates = {}
+    if data["income"] is not None:
+        estimated = build_series(dict(income=data["income"], unit=data["unit"], mode="estimated",
+                                      accept_history=True, history={}), data["period"])
+        average, estimates = estimated["average"], estimated["series"]
+    origins = {}
+    for month, value in series.items():
+        origins[month] = origin(value)
+        if value is None and month in estimates:
+            series[month] = estimates[month]
+            origins[month] = "estimada"
+    complete = None not in series.values()
+    origins_used = set(origins.values())
+    history_origin = next(iter(origins_used)) if len(origins_used) == 1 else "mista"
+    period_value = data["revenue"]
+    return dict(series=series, origins=origins, total=sum(series.values()) if complete else None,
+                known_months=sum(v is not None for v in data["history"].values()),
+                origin=history_origin, average=average,
+                revenue=period_value if period_value is not None else average,
+                revenue_origin="estimada" if period_value is None and average is not None else origin(period_value))
+
+
+def scenario(annex, basis, revenue, band, rules, annex_origin):
+    effective = rate_numerator(basis, band) * 100 / basis
+    result = dict(annex=annex, annex_origin=annex_origin, band=band, effective=effective)
+    if revenue is not None:
+        amounts = assess(revenue, basis, band) if annex == "I" else service_das(revenue, basis, band, rules)
+        annual = amounts.pop("annual", amounts["monthly"] * 12)
+        result.update(amounts=amounts, annual=annual if revenue * 12 <= Decimal(rules["annual_sublimit"]) else None)
+    return result
+
+
+def simulate_quick(data):
+    memory = dict(inputs=data, software="quick-01.1", software_sha256=SOFTWARE_HASH, engines=[],
+                  input_origins={k: origin(v) for k, v in data.items() if k not in ("history", "payroll")},
+                  payroll_origins={k: origin(v) for k, v in data["payroll"].items()},
+                  history_input_origins={k: origin(v) for k, v in data["history"].items()},
+                  editions={quick.REVISION: quick.DIGEST}, sources={}, scenarios=[], reasons=[],
+                  state="Não calculável", eligibility="Elegibilidade não confirmada",
+                  validation="Pendente de homologação fiscal", guide=None)
+    memory["input_origins"]["edition"] = "revisão fixada pelo servidor"
+    memory["input_origins"]["annex"] = "desconhecida" if data["annex"] == "unknown" else "informada"
+    memory["rounding"] = "Decimal, 34 dígitos, metade para cima ao centavo e mínimo positivo de R$ 0,01."
+    reasons = memory["reasons"]
+    try:
+        assumptions = quick.load_assumptions()
+        memory["assumptions"] = assumptions
+        if data["period"].strftime("%Y-%m") != assumptions["qualified_period"]:
+            reasons.append("A única competência qualificada é março de 2027.")
+        if data["regime"] != "traditional":
+            reasons.append("A estimativa rápida deste regime é futura. O regime habilitado é o Simples tradicional.")
+        if reasons:
+            return memory
+        if not data["accepted"]:
+            reasons.append("Para usar a estimativa, confira as condições e marque o aceite se forem aplicáveis.")
+            return memory
+        history = memory["history"] = resolve_revenues(data)
+        annex = data["annex"]
+        if annex in ("II", "IV"):
+            reasons.append("Os anexos II e IV ficam fora da cobertura desta edição.")
+            return memory
+        if annex == "unknown":
+            reasons.append("Confira o anexo com a contabilidade ou indique se sua atividade está sujeita ao Fator R.")
+            memory["state"] = "Parcial"
+            return memory
+
+        rules = services.load_rules()
+        memory["editions"][services.REVISION] = services.DIGEST
+        memory["legal_parameters"] = dict(origin="oficial", start=rules["start"], end=rules["end"],
+                                          consulted=rules["consulted"], sublimit=rules["annual_sublimit"],
+                                          zero_rate_basis=rules["zero_rate_basis"], threshold=rules["threshold"])
+        memory["sources"]["national"] = {k: rules["sources"][k] for k in ("activity", "history", "exceptions", "transition", "tables")}
+        annexes = rules["annexes"].copy()
+        if annex in ("I", "resale"):
+            trade = retail.load_retail(data["period"])
+            annexes["I"] = trade["bands"]
+            memory["editions"].update({retail.BASE: DIGESTS[retail.BASE], retail.REVISION: retail.DIGEST})
+            memory["sources"]["retail"] = trade["source"]
+        with localcontext(POLICY):
+            calculate(data, history, annexes, rules, memory)
+    except CatalogError as exc:
+        memory.update(state="Parâmetros indisponíveis")
+        reasons.append(str(exc))
+    return memory
+
+
+def calculate(data, history, annexes, rules, memory):
+    reasons = memory["reasons"]
+    total = history["total"]
+    revenue = history["revenue"]
+    limit = Decimal(rules["annual_sublimit"])
+    annual_known = {}
+    for month, value in history["series"].items():
+        if value is not None:
+            annual_known[month[:4]] = annual_known.get(month[:4], 0) + value
+    year = str(data["period"].year)
+    if revenue is not None:
+        annual_known[year] = annual_known.get(year, 0) + revenue
+    memory["known_calendar_revenue"] = annual_known
+    if any(value > limit for value in annual_known.values()):
+        reasons.append("As receitas consideradas já superam o sublimite em um ano civil. Revise os dados e o recolhimento fora do DAS.")
+        return
+    known_history = sum(value for value in history["series"].values() if value is not None)
+    if known_history > limit:
+        reasons.append("A receita dos doze meses supera o teto da quinta faixa de R$ 3,6 milhões.")
+        return
+    if total is None:
+        reasons.append("Informe o faturamento médio ou complete os doze meses da janela para determinar a faixa.")
+        memory["state"] = "Parcial"
+        return
+    basis = total if total else Decimal(rules["zero_rate_basis"])
+    memory["rate_basis"] = basis
+    annex = data["annex"]
+    selected, annex_origin = [annex], "informada sob condição"
+    if annex == "resale":
+        selected, annex_origin = ["I"], "hipótese de revenda ordinária informada"
+    if annex in ("factor", "software"):
+        payroll = data["payroll"]
+        missing = [key for key, value in payroll.items() if value is None]
+        memory["missing_payroll"] = missing
+        if missing:
+            known = [value for value in payroll.values() if value is not None]
+            floor = sum(known) if known else None
+            memory["known_payroll"] = floor
+            if floor is not None and factor_r(floor, total, rules)["annex"] == "III":
+                selected, annex_origin = ["III"], "derivada do mínimo informado de folha"
+                reasons.append("A parcela conhecida da folha já alcança o limiar do Anexo III. Complete a folha para obter o Fator R exato.")
+            else:
+                selected, annex_origin = ["III", "V"], "hipotética"
+                reasons.append("Complete os quatro totais da folha para identificar qual cenário se aplica pelo Fator R.")
+        else:
+            fs12 = memory["fs12"] = sum(payroll.values())
+            factor = memory["factor"] = factor_r(fs12, total, rules)
+            selected, annex_origin = [factor["annex"]], "derivada do Fator R sob as condições informadas"
+    for name in selected:
+        band = band_for(basis, annexes[name])
+        memory["scenarios"].append(scenario(name, basis, revenue, band, rules, annex_origin))
+    if revenue is None:
+        reasons.append("A alíquota já está disponível. Informe a receita de março ou a média para estimar o DAS.")
+        memory["state"] = "Parcial"
+    else:
+        memory["state"] = "Cenários hipotéticos" if len(selected) == 2 else "Estimativa condicional"

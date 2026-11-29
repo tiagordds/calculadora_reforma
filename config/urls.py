@@ -5,6 +5,8 @@ from web.middleware import COMPARISON_PATH, OPERATION_PATH, SERVICES_PATH, TRADI
 from web.middleware import MIXED_COMPARISON_PATH, MIXED_PATH, SERVICE_COMPARISON_PATH
 from web.mixed import mixed
 from web.mixed_comparison import mixed_comparison
+from web.middleware import QUICK_PATH
+from web.quick import quick_view
 from web.service_comparison import service_comparison
 from web.services import services
 from web.traditional_view import traditional
@@ -13,6 +15,7 @@ from web.views import home, pen
 
 urlpatterns = [
     path("", home, name="home"),
+    path(QUICK_PATH.lstrip("/"), quick_view, name="quick"),
     path(OPERATION_PATH.lstrip("/"), pen, name="pen"),
     path(TRADITIONAL_PATH.lstrip("/"), traditional, name="traditional"),
     path(COMPARISON_PATH.lstrip("/"), comparison, name="comparison"),

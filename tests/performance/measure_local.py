@@ -21,7 +21,7 @@ PARTIAL = dict(TRADITIONAL, edition="comparison-04-01", accept_history="on", his
                refund="unknown", supplier="unknown", credit_rule="unknown", credit_origin="unknown",
                buyer="unknown")
 CASES = {
-    "home": ("/", None, "Como os tributos da loja mudam?"),
+    "home": ("/", None, "Iniciar simulação rápida"),
     "traditional": ("/simples/tradicional/", TRADITIONAL, "R$ 8.825,00"),
     "complete": ("/simples/comparar/", {"example": "middle"}, "R$ 14.202,31"),
     "partial": ("/simples/comparar/", PARTIAL, "Comparação após créditos em aberto"),

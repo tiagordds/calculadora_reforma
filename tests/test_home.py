@@ -25,14 +25,14 @@ def test_home(client):
         '<html lang="pt-BR">',
         "<title>Simulação tributária</title>",
         "<h1>Simulação tributária</h1>",
-        'href="#calculadora">Conhecer a calculadora',
+        'href="/simular/">Iniciar simulação rápida',
         'id="calculadora"',
         "Florianópolis",
-        "revende",
+        "revenda",
         "Março de 2027",
         "Simples Nacional tradicional",
-        "estimar o DAS bruto de março",
-        "Apuração regular de IBS e CBS",
+        "Calculadoras detalhadas",
+        "Comparar Simples tradicional e híbrido",
         'href="/operacao/caneta/">Calcular a revenda de uma caneta',
     ):
         assert fragment in html

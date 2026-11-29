@@ -41,3 +41,5 @@
 !docs/evidencias/mistas01/*.json
 !docs/evidencias/mistas-hibrido01/
 !docs/evidencias/mistas-hibrido01/*.json
+!docs/evidencias/rapida01/
+!docs/evidencias/rapida01/refinado.json
