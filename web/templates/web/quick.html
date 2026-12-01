@@ -21,17 +21,29 @@
         <h2 id="result-heading" tabindex="-1" autofocus>{{ memory.state }}</h2>
         {% for s in memory.scenarios %}
         <section class="quick-case">
-            <h3>Anexo {{ s.annex }} · faixa {{ s.band.number }}</h3>
+            <h3>Anexo {{ s.annex }} · {% if s.band %}faixa {{ s.band.number }}{% else %}faixa em aberto{% endif %}</h3>
             <p>Escolha do anexo: {{ s.annex_origin }}.</p>
-            {% if memory.state == "Cenários hipotéticos" %}<p>{% if s.annex == "III" %}Se o Fator R atingir 28%{% else %}Se o Fator R ficar abaixo de 28%{% endif %}</p>{% endif %}
+            {% if memory.scenarios|length == 2 %}<p>{% if s.annex == "III" %}Se o Fator R atingir 28%{% else %}Se o Fator R ficar abaixo de 28%{% endif %}</p>{% endif %}
             {% if s.amounts %}<div class="summary"><p>DAS bruto estimado no mês <strong>{{ s.amounts.monthly|reais }}</strong></p></div>{% endif %}
-            <p>Alíquota efetiva de {{ s.effective|percent }} sobre a receita do mês.</p>
+            {% if s.effective != None %}<p>Alíquota efetiva do DAS: {{ s.effective|percent }}.</p>{% endif %}
+            {% if s.federal_rate != None %}<p>Alíquota da parcela federal: {{ s.federal_rate|percent }}.</p>{% endif %}
+            {% if s.federal_subtotal != None %}
+            <p>{% if s.federal_only_das %}DAS estimado sob o impedimento informado{% else %}Parcela federal estimada no DAS{% endif %}: <strong>{{ s.federal_subtotal|reais }}</strong>. {% if not s.federal_only_das %}DAS integral em aberto.{% endif %}</p>
+            <details><summary>Composição da parcela federal</summary>
+                <dl class="amounts">{% for row in s.federal_rows %}<div><dt>{{ row.tax }}</dt><dd>{{ row.displayed|reais }}</dd></div>{% endfor %}</dl>
+            </details>{% endif %}
+            {% if s.annex == "II" %}<p>A partilha inclui o IPI da receita industrial ordinária. Confirme se a venda de produção própria atende a esse tratamento.</p>{% endif %}
+            {% if s.external %}<p>A contribuição patronal do Anexo IV é recolhida fora do DAS. O total abrange o DAS e as parcelas patronais identificadas. FGTS, descontos dos segurados e outros encargos ficam fora da estimativa.</p>
+            {% for label, value in s.external.components.items %}<p>{{ label }}: {{ value|reais }}.</p>{% endfor %}{% endif %}
+            {% for item in s.pending %}<p>Em aberto · {{ item }}</p>{% endfor %}
+            {% if s.calculated_total != None %}<p>Total das obrigações calculadas: <strong>{{ s.calculated_total|reais }}</strong>{% if not s.complete %} (parcial){% endif %}.</p>{% endif %}
+            {% if s.covered_percent != None %}<p>Carga efetiva das obrigações abrangidas: {{ s.covered_percent|percent }} da receita de março.</p>{% endif %}
             {% if s.amounts %}
             <details><summary>Composição do DAS e projeção anual</summary>
                 <dl class="amounts">{% for row in s.amounts.rows %}<div><dt>{{ row.tax }}</dt><dd>{{ row.displayed|reais }}</dd></div>{% endfor %}</dl>
                 {% if s.amounts.iss_capped %}<p>ISS limitado a 5% da receita, com repartição do excedente.</p>{% endif %}
                 <p>Diferença entre a soma das parcelas arredondadas e o DAS bruto: {{ s.amounts.residue|reais }}.</p>
-                {% if s.annual != None %}<p>Projeção anual simplificada: <b>{{ s.annual|reais }}</b>. {{ assumptions.projection }}</p>
+                {% if s.annual != None %}<p>Projeção anual simplificada do DAS: <b>{{ s.annual|reais }}</b>. {{ assumptions.projection }}</p>
                 {% else %}<p>Projeção anual em aberto. Repetir a receita do mês ultrapassaria o sublimite anual.</p>{% endif %}
             </details>{% endif %}
         </section>
@@ -43,14 +55,16 @@
         </dl>
         <p>Fev/2026 a jan/2027 · {{ memory.history.known_months }} de 12 meses informados.</p>
         {% endif %}
+        {% if memory.known_calendar_revenue %}<p>Receita considerada por ano civil (meses disponíveis, incluindo estimativas):
+            {% for year, value in memory.known_calendar_revenue.items %}{{ year }} · {{ value|reais }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
         {% if memory.factor %}<p>Folha dos 12 meses: {{ memory.fs12|reais }}. Fator R: {{ memory.factor.percent|percent }}. {{ memory.factor.rule }}</p>{% endif %}
         {% if memory.known_payroll != None %}<p>Subtotal de folha informado: {{ memory.known_payroll|reais }}. O total da folha permanece em aberto.</p>{% endif %}
         {% for reason in memory.reasons %}<p>{{ reason }}</p>{% endfor %}
-        {% if memory.scenarios %}<p>{{ memory.eligibility }}. O enquadramento e os limites dependem de conferência. A guia e os tributos fora do DAS ficam em aberto.</p>{% endif %}
+        {% if memory.scenarios %}<p>{{ memory.eligibility }}. O enquadramento e os limites dependem de conferência. A estimativa abrange somente os componentes identificados. A guia depende da apuração oficial.</p>{% endif %}
         <details><summary>Memória de cálculo, premissas e fontes</summary>
             <p>{{ assumptions.scope }} {{ assumptions.exclusions }} {{ assumptions.estimate }}</p>
             <p>A faixa usa a receita dos 12 meses. A alíquota efetiva resulta da receita histórica vezes a alíquota nominal, menos a dedução, dividida pela receita histórica. Com receita histórica zero, a base da alíquota é R$ 1,00.</p>
-            <p>O DAS aplica essa alíquota à receita do mês. Os valores exibidos são arredondados ao centavo, com metade para cima e mínimo positivo de R$ 0,01. A memória inclui a partilha antes do arredondamento.</p>
+            <p>O DAS aplica essa alíquota à receita do mês. Na sexta faixa, o quadro fornece a parcela federal. O tratamento dos demais tributos depende também dos acumulados anuais. Os valores exibidos são arredondados ao centavo, com metade para cima e mínimo positivo de R$ 0,01. A memória inclui a partilha antes do arredondamento.</p>
             <pre>{{ replay }}</pre>
         </details>
     </section>
@@ -69,6 +83,20 @@
             {% include 'web/traditional_field.html' with field=form.revenue %}
             <div class="field-grid">{% for field in months %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
         </details>
+        <details><summary>Conferir limites e sublimite</summary>
+            <p>A RBT12 define a faixa. Confira separadamente a receita de janeiro a dezembro de 2026 e a acumulada desde janeiro de 2027, inclusive fevereiro. No ano de abertura, os limites são proporcionais aos meses de atividade.</p>
+            <p>Para empresa já estabelecida, excesso anual de até 20% em regra produz efeitos no ano seguinte; acima de 20%, no mês seguinte ao excesso. O limite de permanência é R$ 4,8 milhões. O sublimite de R$ 3,6 milhões alcança ICMS ou ISS e IBS.</p>
+            {% include 'web/traditional_field.html' with field=form.local_status %}
+        </details>
+        {% if show_employer %}<details {% if form.errors %}open{% endif %}><summary>Refinar a contribuição patronal de março</summary>
+            <p>Use as bases previdenciárias da competência, incluindo apenas remunerações tributáveis. Preencha zero quando souber que a base foi zero. Para CPRB, obra com substituição, exposição especial ou atividade concomitante, deixe o tratamento em aberto.</p>
+            <div class="field-grid">
+                {% include 'web/traditional_field.html' with field=form.employer_profile %}
+                {% include 'web/traditional_field.html' with field=form.employee_base %}
+                {% include 'web/traditional_field.html' with field=form.individual_base %}
+                {% include 'web/traditional_field.html' with field=form.rat_percent %}
+            </div>
+        </details>{% endif %}
         {% if show_payroll %}<details {% if form.errors %}open{% endif %}><summary>Informar folha e pró-labore</summary>
             <p>Some os valores elegíveis da empresa de fevereiro de 2026 a janeiro de 2027 em cada campo. Exclua lucros e aluguéis. Informe zero quando conhecido. A folha define o anexo apenas na opção de serviço sujeito ao Fator R.</p>
             <div class="field-grid">{% for field in payroll %}{% include 'web/traditional_field.html' %}{% endfor %}</div>

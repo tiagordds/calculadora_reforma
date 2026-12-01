@@ -1,0 +1,268 @@
+{
+  "revision": "sn-quick-2027-02",
+  "start": "2027-01-01",
+  "end": "2028-12-31",
+  "consulted": "2026-12-01",
+  "sources": {
+    "tables": [
+      "Resolução CGSN 196/2026, DOU 24/11/2026, seção 1, pp. 39–42, quadros 2027–28",
+      "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+    ],
+    "activity": [
+      "LC 123, arts. 3º, 13, 13-A, 18 §§ 4º e 5º-C e anexos I–V",
+      "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+    ],
+    "limits": [
+      "Res. CGSN 140, arts. 9–12 e 21–24, redação aplicável a 2027",
+      "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278"
+    ],
+    "payroll": [
+      "Lei 8.212, art. 22, I a III",
+      "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm"
+    ],
+    "payroll_scope": [
+      "IN RFB 2110/2022, arts. 170–171",
+      "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=126687"
+    ],
+    "rat": [
+      "Lei 8.212, art. 22, II, e Decreto 3.048/1999, arts. 202 e 202-A, grau de risco e ajuste do estabelecimento",
+      "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm"
+    ]
+  },
+  "annual_limit": "4800000",
+  "ordinary_cpp_percent": "20",
+  "iv_capped_remainder_percent": {
+    "IRPJ": "31.33",
+    "CSLL": "32",
+    "CBS": "36.27",
+    "IBS": "0.40"
+  },
+  "annexes": {
+    "II": [
+      {
+        "number": 1,
+        "above": "0",
+        "through": "180000",
+        "nominal": "4.5",
+        "deduction": "0",
+        "shares": {
+          "IRPJ": "5.50",
+          "CSLL": "3.50",
+          "CBS": "13.85",
+          "CPP": "37.50",
+          "IPI": "7.50",
+          "ICMS": "32.00",
+          "IBS": "0.15"
+        }
+      },
+      {
+        "number": 2,
+        "above": "180000",
+        "through": "360000",
+        "nominal": "7.8",
+        "deduction": "5940",
+        "shares": {
+          "IRPJ": "5.50",
+          "CSLL": "3.50",
+          "CBS": "13.85",
+          "CPP": "37.50",
+          "IPI": "7.50",
+          "ICMS": "32.00",
+          "IBS": "0.15"
+        }
+      },
+      {
+        "number": 3,
+        "above": "360000",
+        "through": "720000",
+        "nominal": "10",
+        "deduction": "13860",
+        "shares": {
+          "IRPJ": "5.50",
+          "CSLL": "3.50",
+          "CBS": "13.85",
+          "CPP": "37.50",
+          "IPI": "7.50",
+          "ICMS": "32.00",
+          "IBS": "0.15"
+        }
+      },
+      {
+        "number": 4,
+        "above": "720000",
+        "through": "1800000",
+        "nominal": "11.2",
+        "deduction": "22500",
+        "shares": {
+          "IRPJ": "5.50",
+          "CSLL": "3.50",
+          "CBS": "13.85",
+          "CPP": "37.50",
+          "IPI": "7.50",
+          "ICMS": "32.00",
+          "IBS": "0.15"
+        }
+      },
+      {
+        "number": 5,
+        "above": "1800000",
+        "through": "3600000",
+        "nominal": "14.7",
+        "deduction": "85500",
+        "shares": {
+          "IRPJ": "5.50",
+          "CSLL": "3.50",
+          "CBS": "13.85",
+          "CPP": "37.50",
+          "IPI": "7.50",
+          "ICMS": "32.00",
+          "IBS": "0.15"
+        }
+      }
+    ],
+    "IV": [
+      {
+        "number": 1,
+        "above": "0",
+        "through": "180000",
+        "nominal": "4.5",
+        "deduction": "0",
+        "shares": {
+          "IRPJ": "18.80",
+          "CSLL": "15.20",
+          "CBS": "21.26",
+          "ISS": "44.50",
+          "IBS": "0.24"
+        }
+      },
+      {
+        "number": 2,
+        "above": "180000",
+        "through": "360000",
+        "nominal": "9",
+        "deduction": "8100",
+        "shares": {
+          "IRPJ": "19.80",
+          "CSLL": "15.20",
+          "CBS": "24.73",
+          "ISS": "40",
+          "IBS": "0.27"
+        }
+      },
+      {
+        "number": 3,
+        "above": "360000",
+        "through": "720000",
+        "nominal": "10.2",
+        "deduction": "12420",
+        "shares": {
+          "IRPJ": "20.80",
+          "CSLL": "15.20",
+          "CBS": "23.74",
+          "ISS": "40",
+          "IBS": "0.26"
+        }
+      },
+      {
+        "number": 4,
+        "above": "720000",
+        "through": "1800000",
+        "nominal": "14",
+        "deduction": "39780",
+        "shares": {
+          "IRPJ": "17.80",
+          "CSLL": "19.20",
+          "CBS": "22.75",
+          "ISS": "40",
+          "IBS": "0.25"
+        }
+      },
+      {
+        "number": 5,
+        "above": "1800000",
+        "through": "3600000",
+        "nominal": "22",
+        "deduction": "183780",
+        "shares": {
+          "IRPJ": "18.80",
+          "CSLL": "19.20",
+          "CBS": "21.76",
+          "ISS": "40",
+          "IBS": "0.24"
+        }
+      }
+    ]
+  },
+  "federal_sixth": {
+    "I": {
+      "number": 6,
+      "above": "3600000",
+      "through": "4800000",
+      "nominal": "18.90",
+      "deduction": "378000",
+      "shares": {
+        "IRPJ": "13.58",
+        "CSLL": "10.06",
+        "CBS": "34.02",
+        "CPP": "42.34"
+      }
+    },
+    "II": {
+      "number": 6,
+      "above": "3600000",
+      "through": "4800000",
+      "nominal": "29.90",
+      "deduction": "720000",
+      "shares": {
+        "IRPJ": "8.53",
+        "CSLL": "7.53",
+        "CBS": "25.22",
+        "CPP": "23.59",
+        "IPI": "35.13"
+      }
+    },
+    "III": {
+      "number": 6,
+      "above": "3600000",
+      "through": "4800000",
+      "nominal": "32.90",
+      "deduction": "648000",
+      "shares": {
+        "IRPJ": "35.09",
+        "CSLL": "15.04",
+        "CBS": "19.29",
+        "CPP": "30.58"
+      }
+    },
+    "IV": {
+      "number": 6,
+      "above": "3600000",
+      "through": "4800000",
+      "nominal": "32.90",
+      "deduction": "828000",
+      "shares": {
+        "IRPJ": "53.71",
+        "CSLL": "21.59",
+        "CBS": "24.70"
+      }
+    },
+    "V": {
+      "number": 6,
+      "above": "3600000",
+      "through": "4800000",
+      "nominal": "30.40",
+      "deduction": "540000",
+      "shares": {
+        "IRPJ": "35.10",
+        "CSLL": "15.54",
+        "CBS": "19.78",
+        "CPP": "29.58"
+      }
+    }
+  },
+  "rat_percent_with_neutral_factor": [
+    "1",
+    "2",
+    "3"
+  ]
+}

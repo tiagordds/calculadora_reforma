@@ -46,6 +46,26 @@ def run(origin, output):
             assert memory["fs12"] == "330400" and memory["inputs"]["history"]["2026-02"] == "80000"
             assert page.locator("html").evaluate("e => e.scrollWidth === e.clientWidth")
             (output / f"refinado-{width}.json").write_text(raw + "\n", encoding="utf-8")
+            page.get_by_label("Anexo do Simples").select_option("industry")
+            submit(page, "Recalcular estimativa", 200)
+            expect(page.locator(".quick-case h3")).to_have_text("Anexo II · faixa 4")
+            assert json.loads(page.locator("pre").text_content())["history"]["total"] == "1180000.00"
+            page.get_by_label("Anexo do Simples").select_option("legal")
+            submit(page, "Recalcular estimativa", 200)
+            expect(page.locator("#result-heading")).to_have_text("Parcial")
+            page.get_by_text("Refinar a contribuição patronal de março", exact=True).click()
+            page.locator("#id_employer_profile").select_option("ordinary")
+            page.locator("#id_employee_base").fill("0")
+            page.locator("#id_individual_base").fill("3000")
+            submit(page, "Recalcular estimativa", 200)
+            expect(page.locator("#result-heading")).to_have_text("Estimativa condicional")
+            case, = json.loads(page.locator("pre").text_content())["scenarios"]
+            assert case["complete"] and case["external"]["components"]["RAT sobre empregados e avulsos"] == "0.00"
+            (output / f"advocacia-{width}.json").write_text(page.locator("pre").text_content() + "\n", encoding="utf-8")
+            page.get_by_label("Faturamento da empresa").fill("350000")
+            submit(page, "Recalcular estimativa", 200)
+            expect(page.locator(".quick-case h3")).to_have_text("Anexo IV · faixa 6")
+            expect(page.get_by_text("DAS integral em aberto.", exact=False).first).to_be_visible()
             print(f"Chrome {browser.version} · {width}px · fluxo completo · JavaScript desligado")
             ctx.close()
         browser.close()

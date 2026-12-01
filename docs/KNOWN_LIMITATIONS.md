@@ -1,5 +1,7 @@
 # Limitações de cobertura em 19/11/2026
 
+[DOCUMENTADO] Em 01/12/2026, a sexta faixa passa a expor a parcela federal. ICMS ou ISS e IBS dependem da situação do estabelecimento. CPP substituída ou concomitante, adicionais e RAT com ajuste específico permanecem pendentes. As guias oficiais de março/2027 e a homologação profissional ainda são necessárias. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
+
 [DOCUMENTADO] Na calculadora rápida de 28/11/2026, o DAS corresponde a uma receita homogênea, ordinária e doméstica, ao menos no 14º mês, dentro dos limites anuais. A empresa assume ICMS ou ISS ordinário integral no DAS, conforme o anexo. Anexos II/IV, sexta faixa, condições locais especiais, receitas mistas e datas diferentes de março/2027 exigem outra qualificação. A média pode mudar o Fator R. Projeção e elegibilidade são condicionais e a guia depende de conciliação. [Cobertura por regime](QUICK_CALCULATOR_01.md)
 
 [DOCUMENTADO] Em 27/11/2026, o ensaio híbrido do C09 cobre a empresa madura, o par de atividades e o município qualificados, em março/2027. A estimativa depende da CBS do cenário, da composição de cada preço, da situação da opção e dos eventos de crédito. A NFS-e do software ainda exige qualificação documental e a obrigação empresarial depende de confronto fiscal independente. [Casos completos e parciais](SIMPLES_MIXED_HYBRID_01.md)

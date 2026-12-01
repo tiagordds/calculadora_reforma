@@ -1,5 +1,7 @@
 # Roadmap
 
+[DECISÃO] Em 01/12/2026, a segunda entrega rápida habilitou os cinco anexos de março/2027, com subtotal federal na sexta faixa. A próxima fatia proposta é transformar as segregações do C09 em grupos de receita com histórico empresarial comum. Depende de nova autorização. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
+
 [DECISÃO][CÓDIGO] Em 28/11/2026, a entrada principal passou a ser a simulação rápida por faturamento, com refinamento de histórico, folha e anexo. O primeiro recorte agregado cobre o Simples tradicional ordinário de março/2027. A prioridade de produto passa a ser aprofundar essa jornada antes de ampliar operações documentais. A próxima fatia depende de autorização. [Matriz de cobertura e aceite interno](QUICK_CALCULATOR_01.md)
 
 **Posição em 27/11/2026.** [CÓDIGO] O C09 permite estimar o DAS empresarial e comparar a opção regular ao mesmo preço e volume por atividade. O ensaio técnico interno cobre históricos, partilha, débitos e créditos no CNPJ. A homologação depende de conciliar as duas segregações com o PGDAS-D e as contas assistidas de março/2027, com revisão profissional. A publicação depende de autorização própria. [Tradicional](SIMPLES_MIXED_01.md) · [Comparação e evidências](SIMPLES_MIXED_HYBRID_01.md)

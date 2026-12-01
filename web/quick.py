@@ -23,10 +23,13 @@ class QuickForm(forms.Form):
         ("presumed", "Lucro Presumido · futuro"), ("actual", "Lucro Real · futuro")], "traditional")
     annex = choice("Anexo do Simples", [
         ("unknown", "Não sei informar"), ("I", "Anexo I · comércio"), ("III", "Anexo III · serviços"),
-        ("V", "Anexo V · serviços"), ("factor", "Não sei o anexo · meu serviço está sujeito ao Fator R"),
+        ("II", "Anexo II · indústria"), ("IV", "Anexo IV · serviços"), ("V", "Anexo V · serviços"), ("factor", "Não sei o anexo · meu serviço está sujeito ao Fator R"),
         ("software", "Não sei · desenvolvo software sob encomenda no meu estabelecimento"),
         ("resale", "Não sei · revendo mercadorias nacionais adquiridas de terceiros"),
-        ("II", "Anexo II · indústria"), ("IV", "Anexo IV · serviços")], "unknown")
+        ("industry", "Fabrico e vendo produtos próprios no mercado interno"),
+        ("legal", "Presto exclusivamente serviços de advocacia"),
+        ("service", "Presto serviços e preciso identificar o tipo de serviço"),
+        ("mixed", "Tenho atividades com receitas de tipos diferentes")], "unknown")
     period = MonthField(label="Competência da simulação", initial=PERIOD.strftime("%Y-%m"))
     accepted = forms.ChoiceField(required=False, choices=[("yes", "Aceito")])
     revenue = AmountField(label="Receita real da competência (R$)")
@@ -34,6 +37,21 @@ class QuickForm(forms.Form):
     pro_labore = AmountField(label="Pró-labore pago (R$)")
     cpp = AmountField(label="CPP efetivamente recolhida (R$)")
     fgts = AmountField(label="FGTS efetivamente recolhido (R$)")
+
+    local_status = forms.ChoiceField(required=False, label="Situação de ICMS ou ISS e IBS em março",
+        choices=[("", "Uso a hipótese aceita de recolhimento integral no DAS"),
+                 ("outside", "Há impedimento vigente de recolhimento no DAS"),
+                 ("unknown", "Preciso conferir os efeitos do sublimite")])
+    employer_profile = forms.ChoiceField(required=False, label="Tratamento previdenciário em março",
+        choices=[("", "Ainda não confirmado ou há tratamento especial"),
+                 ("ordinary", "Somente Anexo IV, contribuição integral sobre folha, sem CPRB, adicionais ou substituição")])
+    rat_percent = forms.ChoiceField(required=False, label="RAT do estabelecimento em março",
+        choices=[("", "Desconhecido, fator diferente de 1 ou mais de um estabelecimento"),
+                 ("1", "1% · um estabelecimento e fator de ajuste igual a 1"),
+                 ("2", "2% · um estabelecimento e fator de ajuste igual a 1"),
+                 ("3", "3% · um estabelecimento e fator de ajuste igual a 1")])
+    employee_base = AmountField(label="Base de março de empregados e avulsos (R$)")
+    individual_base = AmountField(label="Base de março de contribuintes individuais, incluindo pró-labore (R$)")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -78,4 +96,6 @@ def quick_view(request):
         months=[form["month_" + month] for month in form.months],
         payroll=[form[key] for key in PAYROLL],
         show_payroll=form["annex"].value() in ("factor", "software") or any(form[key].value() for key in PAYROLL),
+        show_employer=form["annex"].value() in ("IV", "legal") or any(
+            form[key].value() for key in ("employer_profile", "employee_base", "individual_base", "rat_percent")),
         replay=json.dumps(memory, ensure_ascii=False, default=str, indent=2)), status=status)

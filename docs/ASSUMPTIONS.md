@@ -1,5 +1,7 @@
 # Premissas e calculadora rápida
 
+[HIPÓTESE] Na edição rapida-02, a estimativa inicial admite uma receita ordinária homogênea. No II, a partilha inclui IPI. No IV, o DAS independe da folha. A contribuição externa só usa bases mensais declaradas sob tratamento previdenciário confirmado. A folha histórica do Fator R tem outra finalidade. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
+
 [HIPÓTESE][CÓDIGO] A edição `rapida-01` reúne o aceite de receita ordinária homogênea, maturidade, limites e uso da média. Os meses preenchidos, inclusive zeros, prevalecem sobre a estimativa. Um total anual é distribuído em centavos antes das substituições. A folha dos doze meses admite quatro totais conhecidos, parciais ou desconhecidos. Um subtotal que já alcance o limiar restringe os cenários possíveis. A razão exata exige os quatro componentes. [Premissas versionadas](../parameters/quick_assumptions.json) · [Exemplos](QUICK_CALCULATOR_01.md)
 
 [HIPÓTESE] Na 04 o usuário pode aceitar a igualdade dos doze meses iniciais ou informar histórico próprio. A composição do preço exige total e origem de X. Uma taxa de CBS de cenário exige aceite individual. O material sintético parte de R$ 30.000 de base identificada nas compras e varia a parte que satisfaz os requisitos em março. O potencial informado, o valor elegível e o utilizado podem diferir. [Valores e condições dos exemplos](../parameters/comparison_assumptions.json) · [Resultados e limites](PHASE_04.md)

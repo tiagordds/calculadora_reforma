@@ -2,7 +2,7 @@
 
 Projeto independente para ajudar empresas brasileiras a estimar tributos e comparar cenários. Na página inicial, escolha **Iniciar simulação rápida**. Informe o faturamento médio mensal ou total anual, confira o regime, a competência e o anexo, e aceite as condições aplicáveis. Quem desconhece o anexo pode indicar a atividade. O cálculo roda no servidor, sem cadastro.
 
-A jornada rápida cobre o DAS bruto ordinário do Simples tradicional em março de 2027, anexos I, III e V, faixas 1 a 5. Troque a média pelos meses reais e, em atividade sujeita ao Fator R, informe a folha para refinar o resultado. A área de **calculadoras detalhadas e exemplos técnicos** reúne as jornadas de revenda, software e atividades mistas em Florianópolis e a operação por item com o motor oficial. [Abrir simulação rápida local](http://127.0.0.1:8005/simular/) · [Cobertura, exemplos e replay](docs/QUICK_CALCULATOR_01.md)
+A jornada rápida cobre o DAS bruto ordinário do Simples tradicional em março de 2027, anexos I a V, faixas 1 a 5. No Anexo IV, o DAS sai mesmo com folha desconhecida, e a contribuição patronal pode ser refinada à parte. Na sexta faixa, consulte a parcela federal e as pendências do sublimite. Troque a média pelos meses reais e, em atividade sujeita ao Fator R, informe a folha para refinar o resultado. A área de **calculadoras detalhadas e exemplos técnicos** reúne as jornadas de revenda, software e atividades mistas em Florianópolis e a operação por item com o motor oficial. [Abrir simulação rápida local](http://127.0.0.1:8005/simular/) · [Cobertura, exemplos e replay](docs/QUICK_CALCULATOR_02.md)
 
 ## Executar localmente
 

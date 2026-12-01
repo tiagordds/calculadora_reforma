@@ -1,0 +1,9 @@
+{
+  "revision": "rapida-02",
+  "qualified_period": "2027-03",
+  "reviewed": "2026-12-01",
+  "scope": "Empresa ao menos no 14º mês, optante do Simples tradicional em março de 2027. Receita nacional por competência, com um único tratamento ordinário. Considere o limite anual da empresa, inclusive proporcional no ano da abertura. Para estimar o DAS integral, o ICMS ou ISS e o IBS devem estar no DAS, sem impedimento vigente.",
+  "exclusions": "Exclui MEI, exportações, receitas mistas, retenção de ISS, substituição tributária, monofasia, benefícios, imunidades, valores fixos e ajustes de caixa. Na indústria, considere venda de produtos de fabricação própria com a partilha integral de IPI do Anexo II.",
+  "estimate": "Usar a média para março e para cada mês da janela sem valor informado. Cada receita real substitui a estimativa daquele mês.",
+  "projection": "Doze repetições do DAS mensal exibido se faturamento, histórico, alíquota, enquadramento, partilha e demais condições permanecerem iguais."
+}

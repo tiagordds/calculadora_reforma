@@ -1,5 +1,7 @@
 # Especificação do produto
 
+[CÓDIGO] A empresa pode estimar o Simples tradicional de março/2027 por um dos cinco anexos ou pela descrição da atividade. O resultado distingue DAS, previdência patronal externa e valores em aberto. A sexta faixa admite subtotal federal em um envio. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
+
 [CÓDIGO] O gestor começa por faturamento, regime, competência e anexo ou uma atividade reconhecível em `/simular/`. Vê o DAS bruto mensal e pode substituir um mês da média pela receita real. Para um serviço sujeito ao Fator R, vê os cenários III e V e pode informar os quatro componentes da folha para identificar o ramo aplicável. A classificação e a elegibilidade fiscal continuam sujeitas à conferência. [Jornada e limites](QUICK_CALCULATOR_01.md)
 
 [CÓDIGO] A partir da apuração mista, o gestor pode comparar a obrigação mensal do CNPJ nas duas modalidades, verificar como os históricos alteram o anexo do serviço e identificar o que falta para fechar as contas de IBS e CBS. [Comparação mista de março de 2027](SIMPLES_MIXED_HYBRID_01.md)
