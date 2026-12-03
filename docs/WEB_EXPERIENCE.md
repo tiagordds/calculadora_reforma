@@ -1,5 +1,7 @@
 # Experiência da calculadora rápida
 
+[CÓDIGO] Escolher receitas de tipos diferentes abre duas linhas editáveis. Adicionar ou remover uma linha mantém os demais valores. Selecionar um anexo único conserva os grupos no formulário para eventual retomada, sem armazenamento. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [CÓDIGO] A edição de 01/12/2026 oferece indústria e advocacia como hipóteses condicionais. Serviço genérico pede esclarecimento. Receitas mistas pedem segregação. Os refinamentos de folha da competência e de sublimite aparecem depois do primeiro envio e preservam as entradas anteriores. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [CÓDIGO] A partir de 28/11/2026, **Iniciar simulação rápida** abre o formulário geral. O primeiro envio mostra o DAS e a alíquota por cenário. **Informar receitas reais** substitui os valores mês a mês. **Informar folha e pró-labore** aparece para serviços sujeitos ao fator. **Recalcular estimativa** preserva os campos na aba. O usuário também pode corrigir o anexo, consultar composição, projeção, premissas e memória. Os perfis documentais ficam na área secundária da página inicial. [Roteiro e resultados em Chrome](QUICK_CALCULATOR_01.md)

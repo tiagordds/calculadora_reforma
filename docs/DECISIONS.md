@@ -1,5 +1,7 @@
 # Decisões
 
+[DECISÃO] Conservar uma única janela e folha por empresa. Receitas informadas em reais, com identificadores estáveis. Aplicar a tabela à receita segregada e reunir tratamentos equivalentes antes dos centavos. Previdência concomitante permanece pendente. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [DECISÃO] Prompt 15, 01/12/2026. Separar a parcela federal da sexta faixa, o DAS bruto e a contribuição patronal externa do IV. Aceitar refinamento previdenciário apenas no regime ordinário explicitamente informado. Preservar a edição anterior para replay. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [DECISÃO] O Prompt 14 autoriza o DAS agregado nacional condicionado a um único tratamento ordinário. Aplicar as tabelas dos anexos I, III e V a receitas homogêneas nas faixas 1 a 5, mantendo a competência de março/2027 e o aceite das condições territoriais e de elegibilidade. A incidência sobre o produto, a classificação da atividade e a guia dependem de fatos adicionais. [Fundamentação e evidências](QUICK_CALCULATOR_01.md)

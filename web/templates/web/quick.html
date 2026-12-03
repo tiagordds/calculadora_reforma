@@ -19,6 +19,7 @@
     {% elif memory %}
     <section class="result">
         <h2 id="result-heading" tabindex="-1" autofocus>{{ memory.state }}</h2>
+        {% if memory.company_cases or memory.external %}{% include 'web/group_results.html' %}{% endif %}
         {% for s in memory.scenarios %}
         <section class="quick-case">
             <h3>Anexo {{ s.annex }} · {% if s.band %}faixa {{ s.band.number }}{% else %}faixa em aberto{% endif %}</h3>
@@ -71,9 +72,22 @@
     {% endif %}
     <form method="post" class="scenario" autocomplete="off" novalidate>
         {% csrf_token %}{{ form.edition }}
+        {% if form.group_rows %}<button type="submit" hidden>Recalcular</button>{% endif %}
         <fieldset><legend>{% if form.is_bound %}Refinar a simulação{% else %}Dados da empresa{% endif %}</legend>
             <div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
         </fieldset>
+        {% if form.with_groups and form.annex.value == "mixed" or form.group_rows %}
+        <fieldset><legend>Receitas por atividade</legend>
+            {% if form.annex.value != "mixed" %}<p>Os grupos estão guardados neste formulário. Selecione receitas de tipos diferentes para usá-los novamente.</p>{% endif %}
+            <p>Informe os valores de março em reais. O histórico e a folha pertencem à empresa inteira. Para conferir a soma, informe a receita real da competência em “Informar receitas reais”.</p>
+            {{ form.group_ids }}
+            {% for key, row in form.group_rows %}
+            <fieldset><legend>Grupo {{ key }}</legend><div class="field-grid">
+            {% for field in row %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+            <button name="edit" value="{{ key }}">Remover grupo {{ key }}</button></fieldset>
+            {% endfor %}
+            {% if form.group_rows|length < 12 %}<button name="edit" value="add">Adicionar grupo</button>{% endif %}
+        </fieldset>{% endif %}
         <p>{{ assumptions.scope }} {{ assumptions.exclusions }}</p>
         <label class="tick" for="id_accepted"><input type="checkbox" id="id_accepted" name="accepted" value="yes"{% if form.accepted.value == 'yes' %} checked{% endif %}>
             <span>Aceito simular nessas condições e usar a média nos meses sem receita informada, inclusive na competência escolhida.</span></label>
@@ -89,7 +103,7 @@
             {% include 'web/traditional_field.html' with field=form.local_status %}
         </details>
         {% if show_employer %}<details {% if form.errors %}open{% endif %}><summary>Refinar a contribuição patronal de março</summary>
-            <p>Use as bases previdenciárias da competência, incluindo apenas remunerações tributáveis. Preencha zero quando souber que a base foi zero. Para CPRB, obra com substituição, exposição especial ou atividade concomitante, deixe o tratamento em aberto.</p>
+            <p>Use as bases previdenciárias da competência, incluindo apenas remunerações tributáveis. Preencha zero quando souber que a base foi zero. Os valores deste painel só entram no cálculo de uma empresa exclusivamente no IV. Para CPRB, obra com substituição, exposição especial ou atividade concomitante, deixe o tratamento em aberto.</p>
             <div class="field-grid">
                 {% include 'web/traditional_field.html' with field=form.employer_profile %}
                 {% include 'web/traditional_field.html' with field=form.employee_base %}
@@ -98,7 +112,7 @@
             </div>
         </details>{% endif %}
         {% if show_payroll %}<details {% if form.errors %}open{% endif %}><summary>Informar folha e pró-labore</summary>
-            <p>Some os valores elegíveis da empresa de fevereiro de 2026 a janeiro de 2027 em cada campo. Exclua lucros e aluguéis. Informe zero quando conhecido. A folha define o anexo apenas na opção de serviço sujeito ao Fator R.</p>
+            <p>Some os valores elegíveis da empresa de fevereiro de 2026 a janeiro de 2027 em cada campo. Exclua lucros e aluguéis. Informe zero quando conhecido. A folha empresarial define o anexo dos serviços sujeitos ao Fator R, inclusive nos grupos de uma simulação segregada.</p>
             <div class="field-grid">{% for field in payroll %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
         </details>{% endif %}
         {% endif %}

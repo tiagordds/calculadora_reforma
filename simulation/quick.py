@@ -15,7 +15,7 @@ def software_digest():
     root = Path(__file__).resolve().parents[1]
     digest = sha256()
     for name in ("parameters/catalog.py", "parameters/quick.py", "parameters/retail.py",
-                 "parameters/services.py", "simulation/history.py", "simulation/quick.py",
+                 "parameters/services.py", "simulation/history.py", "simulation/groups.py", "simulation/mixed.py", "web/group_form.py", "simulation/quick.py",
                  "tax/quick.py", "tax/services.py", "tax/traditional.py", "web/traditional_form.py", "web/quick.py"):
         digest.update(name.encode() + b"\0" + (root / name).read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
@@ -81,6 +81,10 @@ def simulate_quick(data):
     memory["input_origins"]["edition"] = "revisão fixada pelo servidor"
     memory["input_origins"]["annex"] = "desconhecida" if data["annex"] == "unknown" else "informada"
     memory["rounding"] = "Decimal, 34 dígitos, metade para cima ao centavo e mínimo positivo de R$ 0,01."
+    current = data["edition"] == quick.GROUP_REVISION
+    grouped = current and data["annex"] == "mixed"
+    if current:
+        memory.update(software="quick-03.1", editions={quick.GROUP_REVISION: quick.GROUP_DIGEST})
     if not legacy:
         memory.update(nature="Estimativa condicional", completeness="Sem valor calculado")
         memory["input_origins"]["local_status"] = "informada" if data["local_status"] else "hipótese do recorte"
@@ -101,7 +105,7 @@ def simulate_quick(data):
             "mixed": "Separe a receita do mês por atividade. O exemplo misto detalhado cobre revenda e software em Florianópolis.",
             "unknown": "Selecione a descrição que corresponde à receita da empresa ou confirme o anexo com a contabilidade.",
         }
-        if not legacy and data["annex"] in activity_questions:
+        if not legacy and not grouped and data["annex"] in activity_questions:
             reasons.append(activity_questions[data["annex"]])
             memory["state"] = "Parcial"
             return memory
@@ -125,7 +129,10 @@ def simulate_quick(data):
                                           zero_rate_basis=rules["zero_rate_basis"], threshold=rules["threshold"])
         memory["sources"]["national"] = {k: rules["sources"][k] for k in ("activity", "history", "exceptions", "transition", "tables")}
         annexes = rules["annexes"].copy()
-        if annex in ("I", "resale"):
+        if grouped:
+            from simulation.groups import reconcile
+            reconcile(data, history, memory)
+        if annex in ("I", "resale") or grouped:
             trade = retail.load_retail(data["period"])
             annexes["I"] = trade["bands"]
             memory["editions"].update({retail.BASE: DIGESTS[retail.BASE], retail.REVISION: retail.DIGEST})
@@ -159,6 +166,8 @@ def calculate(data, history, annexes, rules, memory):
         if value is not None:
             annual_known[month[:4]] = annual_known.get(month[:4], 0) + value
     year = str(data["period"].year)
+    if "group_reconciliation" in memory:
+        revenue = memory["group_reconciliation"]["screening_revenue"]
     if revenue is not None:
         annual_known[year] = annual_known.get(year, 0) + revenue
     memory["known_calendar_revenue"] = annual_known
@@ -182,6 +191,10 @@ def calculate(data, history, annexes, rules, memory):
         reasons.append("A receita dos doze meses supera o teto da quinta faixa de R$ 3,6 milhões.")
         return
     if total is None:
+        if data["annex"] == "mixed":
+            from simulation.groups import company_contributions
+            memory["external"] = company_contributions(data, data["groups"], rules)
+            memory["completeness"] = "Parcial"
         if tables and data["annex"] in ("IV", "legal") and data["employer_profile"] == "ordinary":
             external = employer_contributions(data, tables)
             if external["components"]:
@@ -195,32 +208,11 @@ def calculate(data, history, annexes, rules, memory):
         return
     basis = total if total else Decimal(rules["zero_rate_basis"])
     memory["rate_basis"] = basis
-    annex = data["annex"]
-    selected, annex_origin = [annex], "informada sob condição"
-    if annex == "resale":
-        selected, annex_origin = ["I"], "hipótese de revenda ordinária informada"
-    if annex == "industry":
-        selected, annex_origin = ["II"], "hipótese de venda ordinária de produção própria"
-    if annex == "legal":
-        selected, annex_origin = ["IV"], "hipótese de prestação exclusiva de serviços advocatícios"
-    if annex in ("factor", "software"):
-        payroll = data["payroll"]
-        missing = [key for key, value in payroll.items() if value is None]
-        memory["missing_payroll"] = missing
-        if missing:
-            known = [value for value in payroll.values() if value is not None]
-            floor = sum(known) if known else None
-            memory["known_payroll"] = floor
-            if floor is not None and factor_r(floor, total, rules)["annex"] == "III":
-                selected, annex_origin = ["III"], "derivada do mínimo informado de folha"
-                reasons.append("A parcela conhecida da folha já alcança o limiar do Anexo III. Complete a folha para obter o Fator R exato.")
-            else:
-                selected, annex_origin = ["III", "V"], "hipotética"
-                reasons.append("Complete os quatro totais da folha para identificar qual cenário se aplica pelo Fator R.")
-        else:
-            fs12 = memory["fs12"] = sum(payroll.values())
-            factor = memory["factor"] = factor_r(fs12, total, rules)
-            selected, annex_origin = [factor["annex"]], "derivada do Fator R sob as condições informadas"
+    if data["annex"] == "mixed":
+        from simulation.groups import calculate_groups
+        calculate_groups(data, history, memory, basis, annexes, rules, calendar_excess)
+        return
+    selected, annex_origin = select_annex(data["annex"], data, total, rules, memory)
     for name in selected:
         band = band_for(basis, annexes[name])
         case = scenario(name, basis, revenue, band, rules, annex_origin)
@@ -242,7 +234,7 @@ def calculate(data, history, annexes, rules, memory):
             memory["state"] = "Parcial"
 
 
-def summarize_case(case, data, revenue, rules, basis, calendar_excess):
+def summarize_case(case, data, revenue, rules, basis, calendar_excess, include_employer=True):
     annex = case["annex"]
     sixth = case["band"]["number"] == 6
     local_tax = "ICMS" if annex in ("I", "II") else "ISS"
@@ -270,6 +262,8 @@ def summarize_case(case, data, revenue, rules, basis, calendar_excess):
             if amounts:
                 case["federal_rows"] = amounts["rows"]
                 subtotal = amounts["monthly"]
+        if not include_employer and sixth and amounts:
+            case["federal_gross"] = amounts["gross"]
         case.update(federal_subtotal=subtotal, federal_only_das=data["local_status"] == "outside")
         for key in ("effective", "amounts", "annual"):
             case.pop(key, None)
@@ -277,7 +271,7 @@ def summarize_case(case, data, revenue, rules, basis, calendar_excess):
         subtotal = amounts["monthly"]
     if revenue is None:
         pending.append("Receita de março para estimar o valor em reais.")
-    if annex == "IV":
+    if annex == "IV" and include_employer:
         external = employer_contributions(data, rules["tables"])
         case["external"] = external
         pending.extend(external["pending"])
@@ -285,3 +279,33 @@ def summarize_case(case, data, revenue, rules, basis, calendar_excess):
             subtotal = (subtotal or Decimal(0)) + sum(external["components"].values())
     case.update(pending=pending, calculated_total=subtotal, complete=not pending,
                 covered_percent=100 * subtotal / revenue if not pending and revenue else None)
+
+
+def select_annex(annex, data, total, rules, memory):
+    reasons = memory["reasons"]
+    selected, annex_origin = [annex], "informada sob condição"
+    if annex == "resale":
+        selected, annex_origin = ["I"], "hipótese de revenda ordinária informada"
+    if annex == "industry":
+        selected, annex_origin = ["II"], "hipótese de venda ordinária de produção própria"
+    if annex == "legal":
+        selected, annex_origin = ["IV"], "hipótese de prestação exclusiva de serviços advocatícios"
+    if annex in ("factor", "software"):
+        payroll = data["payroll"]
+        missing = [key for key, value in payroll.items() if value is None]
+        memory["missing_payroll"] = missing
+        if missing:
+            known = [value for value in payroll.values() if value is not None]
+            floor = sum(known) if known else None
+            memory["known_payroll"] = floor
+            if floor is not None and factor_r(floor, total, rules)["annex"] == "III":
+                selected, annex_origin = ["III"], "derivada do mínimo informado de folha"
+                reasons.append("A parcela conhecida da folha já alcança o limiar do Anexo III. Complete a folha para obter o Fator R exato.")
+            else:
+                selected, annex_origin = ["III", "V"], "hipotética"
+                reasons.append("Complete os quatro totais da folha para identificar qual cenário se aplica pelo Fator R.")
+        else:
+            fs12 = memory["fs12"] = sum(payroll.values())
+            factor = memory["factor"] = factor_r(fs12, total, rules)
+            selected, annex_origin = [factor["annex"]], "derivada do Fator R sob as condições informadas"
+    return selected, annex_origin

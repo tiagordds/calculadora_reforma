@@ -6,7 +6,9 @@ A jornada rápida cobre o DAS bruto ordinário do Simples tradicional em março 
 
 ## Executar localmente
 
-Para estimar o DAS de um mesmo CNPJ com comércio e serviços, abra **Estimar o DAS de atividades mistas** na página inicial. O exemplo sintético permite alterar as receitas de março, as receitas históricas segregadas e a folha de cada mês. [C09, memórias e comandos de replay](docs/SIMPLES_MIXED_01.md)
+Para separar as receitas na calculadora rápida, selecione **Tenho atividades com receitas de tipos diferentes**. Informe em reais a receita de cada grupo. A calculadora usa a mesma RBT12 para todos os anexos e permite refinar a folha empresarial. [Exemplos e cobertura da apuração empresarial](docs/QUICK_CALCULATOR_03.md)
+
+Para explorar o exemplo detalhado C09 de um CNPJ com comércio e serviços, abra **Estimar o DAS de atividades mistas** na página inicial. O exemplo sintético permite alterar as receitas de março, as receitas históricas segregadas e a folha de cada mês. [C09, memórias e comandos de replay](docs/SIMPLES_MIXED_01.md)
 
 No mesmo formulário, **Comparar usando estes dados** leva a empresa e o histórico tradicional ao comparador de março/2027. Informe o histórico híbrido, as exclusões e os créditos por tributo ou explore o exemplo de R$ 60 mil de comércio e R$ 40 mil de serviços. [Comparação mista, cinco memórias e reprodução](docs/SIMPLES_MIXED_HYBRID_01.md)
 

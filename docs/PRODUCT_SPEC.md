@@ -1,5 +1,7 @@
 # Especificação do produto
 
+[CÓDIGO] Na calculadora rápida, o gestor pode manter uma atividade ou estimar até doze grupos dos cinco anexos, com uma única empresa, competência e situação territorial. Cada cenário apresenta DAS por atividade e a parcela consolidada disponível. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [CÓDIGO] A empresa pode estimar o Simples tradicional de março/2027 por um dos cinco anexos ou pela descrição da atividade. O resultado distingue DAS, previdência patronal externa e valores em aberto. A sexta faixa admite subtotal federal em um envio. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [CÓDIGO] O gestor começa por faturamento, regime, competência e anexo ou uma atividade reconhecível em `/simular/`. Vê o DAS bruto mensal e pode substituir um mês da média pela receita real. Para um serviço sujeito ao Fator R, vê os cenários III e V e pode informar os quatro componentes da folha para identificar o ramo aplicável. A classificação e a elegibilidade fiscal continuam sujeitas à conferência. [Jornada e limites](QUICK_CALCULATOR_01.md)

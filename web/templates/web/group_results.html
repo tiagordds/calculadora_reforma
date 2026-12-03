@@ -1,0 +1,25 @@
+{% load traditional %}
+<p>Soma das receitas de março informadas nos grupos: {{ memory.group_reconciliation.known|reais }}.</p>
+{% for c in memory.company_cases %}
+<section class="quick-case">
+<h3>Empresa{% if c.branch %} · serviços sujeitos ao Fator R no Anexo {{ c.branch }}{% endif %}</h3>
+{% if c.das != None %}<p class="summary">DAS consolidado <strong>{{ c.das|reais }}</strong></p>
+{% elif c.amounts %}<p>Subtotal das parcelas calculáveis: <strong>{{ c.amounts.monthly|reais }}</strong>. DAS integral em aberto.</p>
+{% else %}<p>DAS em aberto.</p>{% endif %}
+{% for g in c.groups %}
+<p><b>Grupo {{ g.id }}{% if g.description %} · {{ g.description }}{% endif %}</b> · receita {% if g.revenue != None %}{{ g.revenue|reais }}{% else %}em aberto{% endif %}.
+{% if g.band %}Anexo {{ g.annex }}, faixa {{ g.band.number }} ({{ g.annex_origin }}).
+{% if g.effective != None %}Alíquota {{ g.effective|percent }}.{% else %}Alíquota federal {{ g.federal_rate|percent }}.{% endif %}{% endif %}
+{% if g.amounts %}DAS {{ g.amounts.monthly|reais }}.{% elif g.federal_subtotal != None %}Parcela federal {{ g.federal_subtotal|reais }}.{% endif %}
+{% for item in g.pending %}{{ item }} {% endfor %}</p>
+{% endfor %}
+{% if c.amounts %}<details><summary>Composição consolidada por tributo</summary>
+<dl class="amounts">{% for row in c.amounts.rows %}<div><dt>{{ row.tax }}</dt><dd>{{ row.displayed|reais }}</dd></div>{% endfor %}</dl>
+<p>Diferença da soma exibida por grupo: {{ c.amounts.activity_residue|reais }}. Por tributo: {{ c.amounts.residue|reais }}.</p></details>{% endif %}
+{% if c.total != None %}<p>Total das obrigações abrangidas: {{ c.total|reais }}{% if c.percent != None %} · {{ c.percent|percent }} da receita{% endif %}.</p>{% endif %}
+{% if c.annual != None %}<p>Projeção simplificada do DAS: {{ c.annual|reais }} em doze meses com as mesmas condições.</p>{% endif %}
+</section>{% endfor %}
+{% if memory.external %}<h3>Contribuições patronais da empresa fora do DAS</h3>
+{% for label, value in memory.external.components.items %}<p>{{ label }}: {{ value|reais }}</p>{% endfor %}
+{% for item in memory.external.pending %}<p>{{ item }}</p>{% endfor %}{% endif %}
+<p>{{ memory.eligibility }}. {{ memory.validation }}.</p>

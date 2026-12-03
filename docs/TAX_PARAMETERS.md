@@ -1,5 +1,7 @@
 # Catálogo versionado de parâmetros tributários
 
+[CÓDIGO] A rapida-03 fixa novas premissas de segregação e reutiliza as tabelas nacionais da edição 02. As bases da faixa, do Fator R e da triagem anual pertencem à empresa. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [OFICIAL][CÓDIGO] A edição sn-quick-2027-02 registra a tabela do II, a do IV, os pesos do teto de ISS do IV, a parcela federal da faixa 6 de cada anexo e os parâmetros da contribuição patronal ordinária. Os quadros de repartição valem em 2027–28. A interface qualifica março/2027. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [CÓDIGO] O C09 híbrido combina os Anexos I, III e V das edições abaixo com as taxas e janelas de opção de `comparison-04-02`. A referência à revenda no catálogo regular descreve o canário comercial. O destino, o ISS e a base do serviço seguem a qualificação específica do C08. A CBS do exemplo é hipótese registrada na entrada. [Conferência e identidades reproduzíveis](SIMPLES_MIXED_HYBRID_01.md)

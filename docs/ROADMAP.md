@@ -1,5 +1,7 @@
 # Roadmap
 
+[DECISÃO] Prompt 16, 01/12/2026. Segregação empresarial tradicional entregue para março/2027. A próxima expansão proposta é o Simples Híbrido generalista, com bases por grupo e créditos empresariais. Exige autorização própria. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [DECISÃO] Em 01/12/2026, a segunda entrega rápida habilitou os cinco anexos de março/2027, com subtotal federal na sexta faixa. A próxima fatia proposta é transformar as segregações do C09 em grupos de receita com histórico empresarial comum. Depende de nova autorização. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [DECISÃO][CÓDIGO] Em 28/11/2026, a entrada principal passou a ser a simulação rápida por faturamento, com refinamento de histórico, folha e anexo. O primeiro recorte agregado cobre o Simples tradicional ordinário de março/2027. A prioridade de produto passa a ser aprofundar essa jornada antes de ampliar operações documentais. A próxima fatia depende de autorização. [Matriz de cobertura e aceite interno](QUICK_CALCULATOR_01.md)

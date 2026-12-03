@@ -1,5 +1,7 @@
 # Casos de referência e validação
 
+[EXECUTADO] A suíte empresarial confronta I+III/V do C09, II+IV, cinco anexos simultâneos e partilhas repetidas inclusive abaixo de um centavo. Exercita folha parcial, edição sem JavaScript e replay. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [EXECUTADO] A expansão de 01/12/2026 cobre fronteiras dos anexos II e IV, partilha federal na sexta faixa, teto de ISS, incidência de CPP por base, RAT condicionado, resultados parciais e replay entre edições. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [EXECUTADO] Em 28/11/2026, a jornada rápida confrontou as quinze combinações de anexo e faixa com aritmética racional independente, inclusive os limites superiores e o primeiro centavo seguinte. O roteiro exercita substituição parcial e integral de histórico, folha desconhecida, zero, fronteira do fator, regimes futuros, recusa do aceite, privacidade e replay. [Suíte](../tests/test_quick.py) · [Campanha Windows, Compose e navegador](QUICK_CALCULATOR_01.md)

@@ -1,0 +1,10 @@
+{
+  "revision": "rapida-03",
+  "qualified_period": "2027-03",
+  "reviewed": "2026-12-01",
+  "scope": "Empresa ao menos no 14º mês, optante do Simples tradicional em março de 2027. Receita nacional por competência, com tratamento identificado por grupo. Considere o limite anual da empresa, inclusive proporcional no ano da abertura. Para estimar o DAS integral, o ICMS ou ISS e o IBS devem estar no DAS, sem impedimento vigente. Considere uma única situação territorial de sublimite para os grupos.",
+  "exclusions": "Exclui MEI, exportações, retenção de ISS, substituição tributária, monofasia, benefícios, imunidades, valores fixos e ajustes de caixa. Na indústria, considere venda de produtos de fabricação própria com a partilha integral de IPI do Anexo II.",
+  "estimate": "Usar a média para março e para cada mês da janela sem valor informado. Cada receita real substitui a estimativa daquele mês.",
+  "projection": "Doze repetições do DAS mensal exibido se faturamento, histórico, alíquota, enquadramento, partilha e demais condições permanecerem iguais.",
+  "distribution": "Informe em reais as receitas de março de cada grupo. A média não distribui a receita entre grupos."
+}

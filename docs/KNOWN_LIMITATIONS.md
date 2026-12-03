@@ -1,5 +1,7 @@
 # Limitações de cobertura em 19/11/2026
 
+[DOCUMENTADO] Na jornada segregada de março/2027, os tratamentos especiais deixam a parcela afetada pendente. A previdência concomitante depende da vinculação dos trabalhadores e das bases por categoria. O subtotal conhecido e o DAS integral têm indicações distintas. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [DOCUMENTADO] Em 01/12/2026, a sexta faixa passa a expor a parcela federal. ICMS ou ISS e IBS dependem da situação do estabelecimento. CPP substituída ou concomitante, adicionais e RAT com ajuste específico permanecem pendentes. As guias oficiais de março/2027 e a homologação profissional ainda são necessárias. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [DOCUMENTADO] Na calculadora rápida de 28/11/2026, o DAS corresponde a uma receita homogênea, ordinária e doméstica, ao menos no 14º mês, dentro dos limites anuais. A empresa assume ICMS ou ISS ordinário integral no DAS, conforme o anexo. Anexos II/IV, sexta faixa, condições locais especiais, receitas mistas e datas diferentes de março/2027 exigem outra qualificação. A média pode mudar o Fator R. Projeção e elegibilidade são condicionais e a guia depende de conciliação. [Cobertura por regime](QUICK_CALCULATOR_01.md)

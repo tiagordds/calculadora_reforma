@@ -10,11 +10,12 @@ from parameters.services import PERIOD
 from simulation.quick import simulate_quick
 from tax.services import PAYROLL
 from tax.traditional import history_window
+from web import group_form
 from web.traditional_form import AmountField, MonthField, choice
 
 
 class QuickForm(forms.Form):
-    edition = forms.ChoiceField(choices=[(quick.REVISION, quick.REVISION)], initial=quick.REVISION,
+    edition = forms.ChoiceField(choices=[(v, v) for v in (quick.REVISION, quick.GROUP_REVISION)], initial=quick.GROUP_REVISION,
                                 widget=forms.HiddenInput, error_messages={"invalid_choice": "Reabra a edição atual da calculadora."})
     income = AmountField(label="Faturamento da empresa (R$)")
     unit = choice("Esse valor corresponde a", [("monthly", "Média mensal"), ("annual", "Total anual")], "monthly")
@@ -55,6 +56,10 @@ class QuickForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.group_rows = []
+        self.with_groups = not self.is_bound or self.data.get("edition") == quick.GROUP_REVISION
+        if self.with_groups:
+            group_form.add_fields(self)
         self.months = history_window(PERIOD)
         for month in self.months:
             self.fields["month_" + month] = AmountField(label=f"Receita de {month[5:]}/{month[:4]} (R$)")
@@ -64,10 +69,17 @@ class QuickForm(forms.Form):
         if set(self.data) - (set(self.fields) | {"csrfmiddlewaretoken"}) or any(
                 len(values) != 1 for _, values in self.data.lists()):
             raise forms.ValidationError("Envie cada campo do formulário uma única vez.")
+        if self.with_groups:
+            if self.data.get("group_ids", "") != ",".join(self.group_ids):
+                raise forms.ValidationError("Lista de grupos inválida, duplicada ou acima do limite de 12.")
+            if cleaned.get("edit") == "add" and len(self.group_ids) >= group_form.LIMIT:
+                raise forms.ValidationError("A estimativa admite até 12 grupos.")
         return cleaned
 
     def scenario(self):
         data = self.cleaned_data.copy()
+        if self.with_groups:
+            data["groups"] = group_form.unpack(data, self.group_ids)
         data["history"] = {month: data.pop("month_" + month) for month in self.months}
         data["payroll"] = {key: data.pop(key) for key in PAYROLL}
         data["accepted"] = data["accepted"] == "yes"
@@ -81,6 +93,10 @@ def quick_view(request):
     status = 200
     if form.is_bound:
         if form.is_valid():
+            edited = group_form.edit_rows(form) if form.with_groups else None
+            if edited is not None:
+                form = QuickForm(edited)
+                form.is_valid()
             memory = simulate_quick(form.scenario())
             if memory["state"] == "Parâmetros indisponíveis":
                 status = 503
@@ -95,7 +111,7 @@ def quick_view(request):
         fields=[form[key] for key in ("income", "unit", "regime", "annex", "period")],
         months=[form["month_" + month] for month in form.months],
         payroll=[form[key] for key in PAYROLL],
-        show_payroll=form["annex"].value() in ("factor", "software") or any(form[key].value() for key in PAYROLL),
-        show_employer=form["annex"].value() in ("IV", "legal") or any(
+        show_payroll=form["annex"].value() in ("factor", "software", "mixed") or any(form[key].value() for key in PAYROLL),
+        show_employer=form["annex"].value() in ("IV", "legal") or (memory and memory.get("external") and all(g["annex"] == "IV" for g in memory["inputs"]["groups"])) or any(
             form[key].value() for key in ("employer_profile", "employee_base", "individual_base", "rat_percent")),
         replay=json.dumps(memory, ensure_ascii=False, default=str, indent=2)), status=status)

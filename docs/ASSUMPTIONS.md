@@ -1,5 +1,7 @@
 # Premissas e calculadora rápida
 
+[HIPÓTESE] Na rapida-03, a distribuição por atividade é informada em reais. A média pode estimar o histórico empresarial, mas não atribui receita a nenhum grupo. O recorte pressupõe uma única situação territorial para todos os grupos. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
+
 [HIPÓTESE] Na edição rapida-02, a estimativa inicial admite uma receita ordinária homogênea. No II, a partilha inclui IPI. No IV, o DAS independe da folha. A contribuição externa só usa bases mensais declaradas sob tratamento previdenciário confirmado. A folha histórica do Fator R tem outra finalidade. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
 
 [HIPÓTESE][CÓDIGO] A edição `rapida-01` reúne o aceite de receita ordinária homogênea, maturidade, limites e uso da média. Os meses preenchidos, inclusive zeros, prevalecem sobre a estimativa. Um total anual é distribuído em centavos antes das substituições. A folha dos doze meses admite quatro totais conhecidos, parciais ou desconhecidos. Um subtotal que já alcance o limiar restringe os cenários possíveis. A razão exata exige os quatro componentes. [Premissas versionadas](../parameters/quick_assumptions.json) · [Exemplos](QUICK_CALCULATOR_01.md)

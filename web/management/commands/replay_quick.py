@@ -7,6 +7,7 @@ from django.http import QueryDict
 from parameters import quick
 from parameters.catalog import unique_keys
 from simulation.quick import SOFTWARE_HASH, simulate_quick
+from web.group_form import FIELDS
 from web.quick import QuickForm
 
 
@@ -19,11 +20,16 @@ class Command(BaseCommand):
     def handle(self, file, **options):
         try:
             with file.open("rb") as stream:
-                raw = stream.read(131073)
-            if len(raw) > 131072:
+                raw = stream.read(1048577)
+            if len(raw) > 1048576:
                 raise ValueError
             saved = json.loads(raw, object_pairs_hook=unique_keys)
             inputs = saved["inputs"].copy()
+            if inputs["edition"] == quick.GROUP_REVISION:
+                groups = inputs.pop("groups")
+                inputs["group_ids"] = ",".join(g["id"] for g in groups)
+                for group in groups:
+                    inputs.update({group["id"] + "_" + name: group[name] for name in FIELDS})
             inputs.update(inputs.pop("payroll"))
             inputs.update({"month_" + month: value for month, value in inputs.pop("history").items()})
             inputs["period"] = inputs["period"][:7]
@@ -48,9 +54,12 @@ class Command(BaseCommand):
                 if saved["software_sha256"] != original:
                     raise CommandError("Assinatura de software divergente da revisão c3c58fb.")
                 saved["software_sha256"] = SOFTWARE_HASH
+            previous = inputs["edition"] == quick.REVISION and saved["software_sha256"] == "26c524150eae188bd8392b581c23f6cbee860a5a03cf4a32a1ef3244fd9c9bc3"
+            if previous:
+                saved["software_sha256"] = SOFTWARE_HASH
             if actual != json.dumps(saved, sort_keys=True):
                 raise CommandError("A memória divergiu. Confira entradas e revisões.")
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
             raise CommandError("Memória rápida inválida.") from exc
-        self.stdout.write("Memória histórica conferida com a implementação atual." if legacy
+        self.stdout.write("Memória histórica conferida com a implementação atual." if legacy or previous
                           else "Memória rápida reproduzida integralmente.")
