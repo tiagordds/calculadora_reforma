@@ -1,5 +1,7 @@
 # Casos de referência e validação
 
+[EXECUTADO] Em 02/12/2026, a jornada rápida híbrida reproduziu valores dos comparadores de comércio, serviços e atividade mista. Os ensaios incluem o teto de ISS, parcela federal da sexta faixa, opção empresarial, excesso de créditos sem compensação cruzada, doze grupos sujeitos ao mesmo Fator R e preservação das entradas. [Valores esperados, comandos e replays](QUICK_CALCULATOR_04.md)
+
 [EXECUTADO] A suíte empresarial confronta I+III/V do C09, II+IV, cinco anexos simultâneos e partilhas repetidas inclusive abaixo de um centavo. Exercita folha parcial, edição sem JavaScript e replay. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
 
 [EXECUTADO] A expansão de 01/12/2026 cobre fronteiras dos anexos II e IV, partilha federal na sexta faixa, teto de ISS, incidência de CPP por base, RAT condicionado, resultados parciais e replay entre edições. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)

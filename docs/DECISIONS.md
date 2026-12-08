@@ -1,5 +1,7 @@
 # Decisões
 
+[DECISÃO] Em 02/12/2026, adotamos receita fiscal como convenção inicial do híbrido. O gestor pode escolher preço final ou informar a base e as exclusões. A hipótese inicial de base máxima e CBS incidente de 10% exige aceite. Os históricos ficam separados por trajetória e as apropriações pertencem à empresa. [Critérios e exemplos](QUICK_CALCULATOR_04.md)
+
 [DECISÃO] Conservar uma única janela e folha por empresa. Receitas informadas em reais, com identificadores estáveis. Aplicar a tabela à receita segregada e reunir tratamentos equivalentes antes dos centavos. Previdência concomitante permanece pendente. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
 
 [DECISÃO] Prompt 15, 01/12/2026. Separar a parcela federal da sexta faixa, o DAS bruto e a contribuição patronal externa do IV. Aceitar refinamento previdenciário apenas no regime ordinário explicitamente informado. Preservar a edição anterior para replay. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)

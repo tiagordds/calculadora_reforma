@@ -25,7 +25,7 @@ class Command(BaseCommand):
                 raise ValueError
             saved = json.loads(raw, object_pairs_hook=unique_keys)
             inputs = saved["inputs"].copy()
-            if inputs["edition"] == quick.GROUP_REVISION:
+            if inputs["edition"] in (quick.GROUP_REVISION, quick.HYBRID_REVISION):
                 groups = inputs.pop("groups")
                 inputs["group_ids"] = ",".join(g["id"] for g in groups)
                 for group in groups:
@@ -55,6 +55,8 @@ class Command(BaseCommand):
                     raise CommandError("Assinatura de software divergente da revisão c3c58fb.")
                 saved["software_sha256"] = SOFTWARE_HASH
             previous = inputs["edition"] == quick.REVISION and saved["software_sha256"] == "26c524150eae188bd8392b581c23f6cbee860a5a03cf4a32a1ef3244fd9c9bc3"
+            previous = previous or (inputs["edition"] == quick.GROUP_REVISION and saved["software_sha256"] ==
+                                    "2c9698bd0ad4551e06763408bf40b2fbbfdbb568b3c262b2129aec4403bc3dfe")
             if previous:
                 saved["software_sha256"] = SOFTWARE_HASH
             if actual != json.dumps(saved, sort_keys=True):

@@ -1,5 +1,9 @@
 # Fontes tributárias e vigências
 
+[OFICIAL] Reconsulta em 06/12/2026. A Comissão de Assuntos Econômicos pautou o cálculo da referência da CBS de 2027 para 08/12. O cenário rápido continua dependendo de uma hipótese de taxa incidente. [Pauta divulgada pelo Senado](https://www12.senado.leg.br/noticias/materias/2026/12/04/calculo-da-aliquota-da-cbs-e-emprestimos-externos-estao-na-pauta-da-cae)
+
+[OFICIAL] Em 02/12/2026, o Senado registrava o AVS 1/2026 em tramitação. O Acórdão TCU 2933/2026 calculou a referência da CBS em 11,3%. A aplicação provisória depende das condições temporais do art. 349, § 2º, da LC 214. O catálogo registra a data da consulta e a incerteza para março/2027. [Tramitação no Senado](https://www25.senado.leg.br/web/atividade/materias/-/materia/176221) · [Catálogo e fontes](QUICK_CALCULATOR_04.md)
+
 [OFICIAL] Consulta do C09 em 27/11/2026. A Res. CGSN 196/2026, art. 3º, DOU de 24/11/2026, seção 1, traz os quadros de 2027–28 usados para a revenda (p. 39) e software sob encomenda (pp. 40 e 42). [Dispositivos, hashes e fontes primárias](SIMPLES_MIXED_01.md)
 
 [OFICIAL] Atualização do C08 em 24/11/2026. A Res. CGSN 196 de 16/11/2026 substitui as tabelas da Res. 190 e altera o tratamento documental e a transição de caixa. Para março/2027, conferir quadros III e V do período 2027–28, especialmente CBS de 16,41% na faixa 4 do III. [Texto do DOU](https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719) · [Edições, páginas e limites](SIMPLES_SERVICES_01.md)

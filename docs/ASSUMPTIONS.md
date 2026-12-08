@@ -1,5 +1,7 @@
 # Premissas e calculadora rápida
 
+[HIPÓTESE] A edição rapida-04 permite usar a média como estimativa mensal da receita fiscal histórica híbrida. A base máxima assume exclusões iguais a zero. A CBS incidente de 10% e as sensibilidades de 0%, 25% e 50% sobre os débitos exigem leitura como cenários. A apropriação empresarial desconhecida mantém a obrigação após créditos em aberto. [Premissas e refinamentos](QUICK_CALCULATOR_04.md)
+
 [HIPÓTESE] Na rapida-03, a distribuição por atividade é informada em reais. A média pode estimar o histórico empresarial, mas não atribui receita a nenhum grupo. O recorte pressupõe uma única situação territorial para todos os grupos. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
 
 [HIPÓTESE] Na edição rapida-02, a estimativa inicial admite uma receita ordinária homogênea. No II, a partilha inclui IPI. No IV, o DAS independe da folha. A contribuição externa só usa bases mensais declaradas sob tratamento previdenciário confirmado. A folha histórica do Fator R tem outra finalidade. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)

@@ -10,17 +10,17 @@ from parameters.services import PERIOD
 from simulation.quick import simulate_quick
 from tax.services import PAYROLL
 from tax.traditional import history_window
-from web import group_form
+from web import group_form, hybrid_form
 from web.traditional_form import AmountField, MonthField, choice
 
 
 class QuickForm(forms.Form):
-    edition = forms.ChoiceField(choices=[(v, v) for v in (quick.REVISION, quick.GROUP_REVISION)], initial=quick.GROUP_REVISION,
+    edition = forms.ChoiceField(choices=[(v, v) for v in (quick.REVISION, quick.GROUP_REVISION, quick.HYBRID_REVISION)], initial=quick.HYBRID_REVISION,
                                 widget=forms.HiddenInput, error_messages={"invalid_choice": "Reabra a edição atual da calculadora."})
     income = AmountField(label="Faturamento da empresa (R$)")
     unit = choice("Esse valor corresponde a", [("monthly", "Média mensal"), ("annual", "Total anual")], "monthly")
     regime = choice("Regime tributário atual", [
-        ("traditional", "Simples Nacional tradicional"), ("hybrid", "Simples Híbrido · futuro"),
+        ("traditional", "Simples Nacional tradicional"), ("hybrid", "Simples Híbrido · IBS e CBS regulares"),
         ("presumed", "Lucro Presumido · futuro"), ("actual", "Lucro Real · futuro")], "traditional")
     annex = choice("Anexo do Simples", [
         ("unknown", "Não sei informar"), ("I", "Anexo I · comércio"), ("III", "Anexo III · serviços"),
@@ -57,12 +57,16 @@ class QuickForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.group_rows = []
-        self.with_groups = not self.is_bound or self.data.get("edition") == quick.GROUP_REVISION
+        self.current = not self.is_bound or self.data.get("edition") == quick.HYBRID_REVISION
+        self.with_groups = self.current or self.data.get("edition") == quick.GROUP_REVISION
         if self.with_groups:
             group_form.add_fields(self)
         self.months = history_window(PERIOD)
         for month in self.months:
             self.fields["month_" + month] = AmountField(label=f"Receita de {month[5:]}/{month[:4]} (R$)")
+
+        if self.current:
+            hybrid_form.attach(self)
 
     def clean(self):
         cleaned = super().clean()
@@ -95,6 +99,10 @@ def quick_view(request):
         if form.is_valid():
             edited = group_form.edit_rows(form) if form.with_groups else None
             if edited is not None:
+                removed = form.cleaned_data["edit"]
+                if removed in form.group_ids:
+                    for prefix in ("hy_value_", "hy_exclusion_", "hy_base_"):
+                        edited.pop(prefix + removed, None)
                 form = QuickForm(edited)
                 form.is_valid()
             memory = simulate_quick(form.scenario())

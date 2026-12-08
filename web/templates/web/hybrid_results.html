@@ -1,0 +1,31 @@
+{% load traditional comparison %}
+<p>{{ memory.eligibility }} · {{ memory.nature }}. CBS incidente {% if memory.cbs_percent != None %}{{ memory.cbs_percent|percent }}{% else %}em aberto{% endif %} ({{ memory.cbs_origin }}). IBS estadual {{ memory.ibs_state|percent }} e municipal {{ memory.ibs_city|percent }}.</p>
+<p>RBT12 fiscal híbrida: {% if memory.hybrid_history.total != None %}{{ memory.hybrid_history.total|money }} · {{ memory.hybrid_history.origin }}{% else %}em aberto{% endif %}.</p>
+{% for c in memory.hybrid_cases %}<section class="quick-case"><h3>Obrigação empresarial de março{% if c.branch %} · Fator R no Anexo {{ c.branch }}{% endif %}</h3>
+<dl class="amounts">
+<div><dt>DAS remanescente</dt><dd>{% if c.das != None %}{{ c.retained.displayed|money }}{% elif c.retained %}Subtotal {{ c.retained.displayed|money }}{% else %}Em aberto{% endif %}</dd></div>
+{% for tax, a in c.accounts.items %}<div><dt>{{ tax|upper }} bruto</dt><dd>{% if a.debit != None %}{{ a.debit|money }}{% else %}Em aberto{% endif %}</dd></div>{% endfor %}
+<div><dt>DAS + CBS + IBS antes dos créditos</dt><dd>{% if c.gross != None %}{{ c.gross|money }}{% else %}Em aberto{% endif %}</dd></div>
+<div><dt>Após créditos empresariais</dt><dd>{% if c.net != None %}{{ c.net|money }}{% else %}Em aberto{% endif %}</dd></div></dl>
+{% if c.gross_percent != None %}<p>Carga bruta dos três componentes sobre o preço final de {{ c.price|money }}: {{ c.gross_percent|percent }}.</p>{% endif %}
+{% if c.territorial_pending %}<p>Tributos territoriais adicionais em aberto. O subtotal exibido cobre apenas os componentes identificados.</p>{% endif %}
+{% if memory.external %}<p>Contribuição patronal fora do DAS: {% if c.external != None %}{{ c.external|money }}{% else %}em aberto{% endif %}.
+{% if c.covered_gross != None %}Total bruto com contribuição patronal: {{ c.covered_gross|money }}.{% endif %}
+{% if c.covered_net != None %}Total após créditos com contribuição patronal: {{ c.covered_net|money }}.{% endif %}</p>
+{% for msg in memory.external.pending %}<p>{{ msg }}</p>{% endfor %}{% endif %}
+{% for tax,a in c.accounts.items %}{% if a.used != None %}<p>{{ tax|upper }} · crédito utilizado {{ a.used|money }}, saldo credor {{ a.closing|money }}.</p>{% endif %}
+{% if a.error %}<p>{{ tax|upper }} · {{ a.error }}</p>{% endif %}{% endfor %}
+{% if c.sensitivities %}<details><summary>Simular hipóteses de créditos</summary><p>Sensibilidades matemáticas sobre os débitos de cada tributo. O direito ao crédito depende de apropriação.</p>
+{% for s in c.sensitivities %}<p>{{ s.percent|percent }}: crédito CBS {{ s.credits.cbs|money }} e IBS {{ s.credits.ibs|money }}. DAS e débitos após esses créditos: {{ s.obligation|money }}.</p>{% endfor %}</details>{% endif %}
+<details><summary>DAS remanescente por atividade</summary>{% for g in c.groups %}<p>Grupo {{ g.id }} · Anexo {{ g.annex }}{% if g.band %}, faixa {{ g.band.number }}{% endif %}.
+{% if g.retained %}Parcela calculada: {{ g.retained.displayed|money }}.{% endif %} {% for msg in g.pending %}{{ msg }} {% endfor %}</p>{% endfor %}</details></section>{% endfor %}
+<details><summary>Preço, receita fiscal e débitos por atividade</summary>{% for k,r in memory.regular.items %}
+<p>Grupo {{ k }} {{ r.description }} · Preço {% if r.price != None %}{{ r.price|money }}{% else %}em aberto{% endif %}, receita fiscal {% if r.revenue != None %}{{ r.revenue|money }}{% else %}em aberto{% endif %}, base regular {% if r.base != None %}{{ r.base|money }}{% else %}em aberto{% endif %}.
+{% if r.iss_assumed_percent != None %}ISS hipotético: {{ r.iss_assumed_percent|percent }} sobre a receita fiscal. Demais exclusões:{% else %}Exclusões:{% endif %} {% if r.exclusion != None %}{{ r.exclusion|money }}{% else %}em aberto{% endif %} ({{ r.exclusion_origin }}).
+{% if r.cbs != None %}CBS {{ r.cbs|money }}.{% endif %} {% if r.ibs != None %}IBS estadual {{ r.state|money }} e municipal {{ r.city|money }}.{% endif %}</p>{% endfor %}</details>
+{% for k,r in memory.regular.items %}{% for msg in r.pending %}<p>Grupo {{ k }} · {{ msg }}</p>{% endfor %}{% endfor %}
+{% if memory.reference %}<details><summary>Referência tradicional ao mesmo preço final e volume</summary>
+{% for s in memory.reference.scenarios %}<p>DAS tradicional{% if s.branch %} no cenário {{ s.branch }}{% endif %}:
+{% if s.das != None %}{{ s.das|money }}{% else %}em aberto{% endif %}.</p>{% endfor %}
+{{ memory.reference.reason }} {% for reason in memory.reference.reasons %}{{ reason }} {% endfor %}</details>{% endif %}
+<p>Estimativa anterior a pagamentos e demais extinções. Guia oficial em aberto.</p>

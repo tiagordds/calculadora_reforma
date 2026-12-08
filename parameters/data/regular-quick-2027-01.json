@@ -1,0 +1,15 @@
+{
+  "revision": "regular-quick-2027-01",
+  "extends": "comparison-04-02",
+  "reviewed": "2026-12-02",
+  "qualified_period": "2027-03",
+  "tcu_reference_percent": "11.3",
+  "cbs_applicable": null,
+  "status": "AVS 1/2026 em tramitação, incluído na pauta da CAE em 02/12. Resolução de fixação definitiva para o PA não identificada nesta consulta.",
+  "fallback": "LC 214, art. 349, § 2º: verificar ultrapassagem de 22 de dezembro e vigência para uso temporário do cálculo do TCU.",
+  "sources": {
+    "senate": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176221",
+    "tcu": "https://legis.senado.leg.br/sdleg-getter/documento/download/e618b27c-0ccd-465d-99b6-ef35ef497900",
+    "election": "https://www8.receita.fazenda.gov.br/simplesnacional/Arquivos/manual/Manual%20op%C3%A7%C3%A3o%20regime%20regular%20IBS%20e%20CBS%20no%20Simples%20Nacional.pdf"
+  }
+}

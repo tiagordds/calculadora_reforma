@@ -19,7 +19,8 @@
     {% elif memory %}
     <section class="result">
         <h2 id="result-heading" tabindex="-1" autofocus>{{ memory.state }}</h2>
-        {% if memory.company_cases or memory.external %}{% include 'web/group_results.html' %}{% endif %}
+        {% if memory.hybrid_cases %}{% include 'web/hybrid_results.html' %}{% endif %}
+        {% if memory.company_cases or memory.external and not memory.hybrid_cases %}{% include 'web/group_results.html' %}{% endif %}
         {% for s in memory.scenarios %}
         <section class="quick-case">
             <h3>Anexo {{ s.annex }} · {% if s.band %}faixa {{ s.band.number }}{% else %}faixa em aberto{% endif %}</h3>
@@ -65,7 +66,7 @@
         <details><summary>Memória de cálculo, premissas e fontes</summary>
             <p>{{ assumptions.scope }} {{ assumptions.exclusions }} {{ assumptions.estimate }}</p>
             <p>A faixa usa a receita dos 12 meses. A alíquota efetiva resulta da receita histórica vezes a alíquota nominal, menos a dedução, dividida pela receita histórica. Com receita histórica zero, a base da alíquota é R$ 1,00.</p>
-            <p>O DAS aplica essa alíquota à receita do mês. Na sexta faixa, o quadro fornece a parcela federal. O tratamento dos demais tributos depende também dos acumulados anuais. Os valores exibidos são arredondados ao centavo, com metade para cima e mínimo positivo de R$ 0,01. A memória inclui a partilha antes do arredondamento.</p>
+            <p>{% if memory.hybrid_cases %}No híbrido, aplicar a faixa à receita fiscal, repartir os tributos e retirar IBS e CBS do DAS. Apurar os débitos sobre a base regular de cada grupo e consolidar uma conta por tributo.{% else %}O DAS aplica essa alíquota à receita do mês. Na sexta faixa, o quadro fornece a parcela federal. O tratamento dos demais tributos depende também dos acumulados anuais.{% endif %} Os valores exibidos são arredondados ao centavo, com metade para cima e mínimo positivo de R$ 0,01. A memória inclui a partilha antes do arredondamento.</p>
             <pre>{{ replay }}</pre>
         </details>
     </section>
@@ -88,11 +89,16 @@
             {% endfor %}
             {% if form.group_rows|length < 12 %}<button name="edit" value="add">Adicionar grupo</button>{% endif %}
         </fieldset>{% endif %}
+        {% if form.current %}
+        <details {% if form.regime.value == "hybrid" %}open{% endif %}><summary>Simples Híbrido · cenário inicial com CBS hipotética de 10% e base sem exclusões</summary>
+        <p>{{ assumptions.hybrid }} O cenário considera vendas privadas sem valores cobrados à parte além de IBS e CBS.</p>
+        {% include 'web/traditional_field.html' with field=form.meaning %}
+        </details>{% endif %}
         <p>{{ assumptions.scope }} {{ assumptions.exclusions }}</p>
         <label class="tick" for="id_accepted"><input type="checkbox" id="id_accepted" name="accepted" value="yes"{% if form.accepted.value == 'yes' %} checked{% endif %}>
             <span>Aceito simular nessas condições e usar a média nos meses sem receita informada, inclusive na competência escolhida.</span></label>
         {% if form.is_bound %}
-        <details {% if form.errors %}open{% endif %}><summary>Informar receitas reais</summary>
+        <details {% if form.errors %}open{% endif %}><summary>Informar receitas reais{% if form.regime.value == "hybrid" %} do tradicional{% endif %}</summary>
             <p>Preencha os meses conhecidos. Zero indica um mês sem receita. Um campo vazio usa a média aceita, quando disponível.</p>
             {% include 'web/traditional_field.html' with field=form.revenue %}
             <div class="field-grid">{% for field in months %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
@@ -110,6 +116,14 @@
                 {% include 'web/traditional_field.html' with field=form.individual_base %}
                 {% include 'web/traditional_field.html' with field=form.rat_percent %}
             </div>
+        </details>{% endif %}
+        {% if form.current %}<details><summary>Refinar a trajetória híbrida, opção e créditos</summary>
+        <p>Use os valores próprios da trajetória híbrida. Para grupos sem valor próprio, o cenário usa os valores de março dos grupos na convenção escolhida. O histórico mensal tradicional fica reservado à outra trajetória.</p>
+        <p>As exclusões são valores legalmente excluíveis já contidos na receita fiscal, como ICMS, ISS ou IPI. A repartição do DAS por si só não comprova esses valores. Registre compras para contexto e créditos apropriados separadamente por tributo.</p>
+        <p>Para um único serviço ordinário, você pode testar uma proporção explícita de ISS sobre a receita fiscal. Nesse caso, informe apenas as demais exclusões no campo em reais.</p>
+        <div class="field-grid">{% for field in form.hy_refinements %}{% include 'web/traditional_field.html' %}{% endfor %}
+        {% for field in form.hy_groups %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+        <details><summary>Histórico fiscal mensal próprio do híbrido</summary><div class="field-grid">{% for field in form.hy_months %}{% include 'web/traditional_field.html' %}{% endfor %}</div></details>
         </details>{% endif %}
         {% if show_payroll %}<details {% if form.errors %}open{% endif %}><summary>Informar folha e pró-labore</summary>
             <p>Some os valores elegíveis da empresa de fevereiro de 2026 a janeiro de 2027 em cada campo. Exclua lucros e aluguéis. Informe zero quando conhecido. A folha empresarial define o anexo dos serviços sujeitos ao Fator R, inclusive nos grupos de uma simulação segregada.</p>

@@ -15,7 +15,8 @@ def software_digest():
     root = Path(__file__).resolve().parents[1]
     digest = sha256()
     for name in ("parameters/catalog.py", "parameters/quick.py", "parameters/retail.py",
-                 "parameters/services.py", "simulation/history.py", "simulation/groups.py", "simulation/mixed.py", "web/group_form.py", "simulation/quick.py",
+                 "parameters/services.py", "simulation/history.py", "simulation/quick_hybrid.py", "tax/regular.py", "tax/option.py",
+                 "tax/service_regular.py", "tax/credits.py", "parameters/comparison.py", "web/hybrid_form.py", "simulation/groups.py", "simulation/mixed.py", "web/group_form.py", "simulation/quick.py",
                  "tax/quick.py", "tax/services.py", "tax/traditional.py", "web/traditional_form.py", "web/quick.py"):
         digest.update(name.encode() + b"\0" + (root / name).read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
@@ -70,6 +71,9 @@ def scenario(annex, basis, revenue, band, rules, annex_origin):
 
 
 def simulate_quick(data):
+    if data["edition"] == quick.HYBRID_REVISION:
+        from simulation.quick_hybrid import simulate_current
+        return simulate_current(data)
     legacy = data["edition"] == quick.LEGACY_REVISION
     memory = dict(inputs=data, software="quick-01.1" if legacy else "quick-02.1", software_sha256=SOFTWARE_HASH, engines=[],
                   input_origins={k: origin(v) for k, v in data.items() if k not in ("history", "payroll")},

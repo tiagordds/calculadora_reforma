@@ -1,5 +1,7 @@
 # Experiência da calculadora rápida
 
+[EXECUTADO] Em /simular/, a opção Simples Híbrido calcula os três componentes já no primeiro envio ordinário. Depois é possível alterar o significado do faturamento, informar bases e créditos e alternar com a trajetória tradicional preservando o formulário. O mesmo percurso foi exercitado sem JavaScript em 320 e 1366 px. [Passo a passo e valores de referência](QUICK_CALCULATOR_04.md)
+
 [CÓDIGO] Escolher receitas de tipos diferentes abre duas linhas editáveis. Adicionar ou remover uma linha mantém os demais valores. Selecionar um anexo único conserva os grupos no formulário para eventual retomada, sem armazenamento. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
 
 [CÓDIGO] A edição de 01/12/2026 oferece indústria e advocacia como hipóteses condicionais. Serviço genérico pede esclarecimento. Receitas mistas pedem segregação. Os refinamentos de folha da competência e de sublimite aparecem depois do primeiro envio e preservam as entradas anteriores. [Matriz, critérios e evidências](QUICK_CALCULATOR_02.md)
