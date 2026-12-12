@@ -1,5 +1,7 @@
 # Apuração empresarial e comparação
 
+[CÓDIGO] No Lucro Presumido do primeiro trimestre completo, o adicional incide uma vez sobre a base consolidada. A conta mensal regular recebe os débitos dos grupos e os créditos de cada tributo no CNPJ. [Fórmulas e exemplos](QUICK_CALCULATOR_05.md)
+
 [OFICIAL][CÓDIGO] No C09 tradicional, somar as receitas comercial e de serviços em cada competência da janela empresarial. Usar a RBT12 comum para as faixas, a FS12 empresarial para o enquadramento do serviço e a receita de março de cada grupo para sua incidência. A soma das parcelas analíticas produz o DAS bruto da empresa. [Fundamentos e exemplo de março/2027](SIMPLES_MIXED_01.md)
 
 [OFICIAL][CÓDIGO] No primeiro serviço, a redação da Res. 196/2026 dos anexos e do art. 21, III, da Res. 140 fundamenta a partilha com ISS, IBS e CBS. O art. 144-C trata da inclusão dos recebíveis de transição no PA dezembro/2026. O exemplo exige faturamento fiscal já conciliado. [Regras para FS12, zeros, ISS e alíquota efetiva do C08](SIMPLES_SERVICES_01.md)

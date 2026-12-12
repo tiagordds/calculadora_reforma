@@ -9,7 +9,7 @@
 <header class="masthead"><div class="container masthead-inner"><span class="mark" aria-hidden="true"></span><a href="{% url 'home' %}">Planejamento tributário</a></div></header>
 <main class="container operation traditional">
     <h1>Simulação rápida</h1>
-    <p class="lead">Estime o DAS mensal a partir do faturamento. Depois, ajuste a receita e o enquadramento da empresa.</p>
+    <p class="lead">Estime os tributos a partir do faturamento e refine os dados da empresa.</p>
     {% if unavailable %}<h2>Parâmetros indisponíveis</h2><p>{{ unavailable }}</p>{% else %}
     {% if form.errors %}
     <section class="result"><h2 tabindex="-1" autofocus>Revise os dados do formulário</h2>
@@ -71,11 +71,15 @@
         </details>
     </section>
     {% endif %}
-    <form method="post" class="scenario" autocomplete="off" novalidate>
+    <form method="post" class="scenario quick-entry" autocomplete="off" novalidate>
         {% csrf_token %}{{ form.edition }}
         {% if form.group_rows %}<button type="submit" hidden>Recalcular</button>{% endif %}
         <fieldset><legend>{% if form.is_bound %}Refinar a simulação{% else %}Dados da empresa{% endif %}</legend>
             <div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+            {% if form.current %}<div class="presumed-entry">
+            {% include 'web/traditional_field.html' with field=form.activity %}
+            {% include 'web/presumed_premises.html' %}
+            <label>{{ form.lp_accept }} Aceito as premissas do Lucro Presumido</label></div>{% endif %}
         </fieldset>
         {% if form.with_groups and form.annex.value == "mixed" or form.group_rows %}
         <fieldset><legend>Receitas por atividade</legend>

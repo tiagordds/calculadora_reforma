@@ -1,5 +1,7 @@
 # Decisões
 
+[DECISÃO] Em 07/12/2026, adotamos o coeficiente majorado do IRPJ da LC 239/2026 apenas sobre o excedente proporcional. A CSLL no trimestre de transição fica em aberto quando o excedente altera seu valor. [Fundamento e alcance](QUICK_CALCULATOR_05.md)
+
 [DECISÃO] Em 02/12/2026, adotamos receita fiscal como convenção inicial do híbrido. O gestor pode escolher preço final ou informar a base e as exclusões. A hipótese inicial de base máxima e CBS incidente de 10% exige aceite. Os históricos ficam separados por trajetória e as apropriações pertencem à empresa. [Critérios e exemplos](QUICK_CALCULATOR_04.md)
 
 [DECISÃO] Conservar uma única janela e folha por empresa. Receitas informadas em reais, com identificadores estáveis. Aplicar a tabela à receita segregada e reunir tratamentos equivalentes antes dos centavos. Previdência concomitante permanece pendente. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)

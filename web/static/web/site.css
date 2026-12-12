@@ -130,3 +130,8 @@ summary { cursor: pointer; color: var(--green); font-weight: 650; padding-block:
     .intro { gap: 2.25rem; }
     .options { gap: 1.5rem; }
 }
+.quick-entry:has(#id_regime option:checked:not([value="presumed"])) .presumed-entry,
+.quick-entry:has(#id_regime option[value="presumed"]:checked) .field:has(#id_annex),
+.quick-entry:has(#id_regime option[value="presumed"]:checked) > fieldset ~ :not(.quick-submit) {
+    display: none;
+}

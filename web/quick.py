@@ -21,7 +21,7 @@ class QuickForm(forms.Form):
     unit = choice("Esse valor corresponde a", [("monthly", "Média mensal"), ("annual", "Total anual")], "monthly")
     regime = choice("Regime tributário atual", [
         ("traditional", "Simples Nacional tradicional"), ("hybrid", "Simples Híbrido · IBS e CBS regulares"),
-        ("presumed", "Lucro Presumido · futuro"), ("actual", "Lucro Real · futuro")], "traditional")
+        ("presumed", "Lucro Presumido"), ("actual", "Lucro Real · futuro")], "traditional")
     annex = choice("Anexo do Simples", [
         ("unknown", "Não sei informar"), ("I", "Anexo I · comércio"), ("III", "Anexo III · serviços"),
         ("II", "Anexo II · indústria"), ("IV", "Anexo IV · serviços"), ("V", "Anexo V · serviços"), ("factor", "Não sei o anexo · meu serviço está sujeito ao Fator R"),
@@ -67,6 +67,9 @@ class QuickForm(forms.Form):
 
         if self.current:
             hybrid_form.attach(self)
+            from web.presumed_form import PresumedForm
+            self.fields["activity"] = PresumedForm.base_fields["activity"]
+            self.fields["lp_accept"] = forms.BooleanField(required=False)
 
     def clean(self):
         cleaned = super().clean()
@@ -82,6 +85,8 @@ class QuickForm(forms.Form):
 
     def scenario(self):
         data = self.cleaned_data.copy()
+        data.pop("activity", None)
+        data.pop("lp_accept", None)
         if self.with_groups:
             data["groups"] = group_form.unpack(data, self.group_ids)
         data["history"] = {month: data.pop("month_" + month) for month in self.months}
@@ -92,11 +97,17 @@ class QuickForm(forms.Form):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def quick_view(request):
+    from web.presumed import presumed_view, start_presumed
+
+    if request.method == "POST" and request.POST.get("edition") == "rapida-05":
+        return presumed_view(request)
     form = QuickForm(request.POST if request.method == "POST" else None)
     memory = None
     status = 200
     if form.is_bound:
         if form.is_valid():
+            if form.current and form.cleaned_data["regime"] == "presumed":
+                return start_presumed(request, form.cleaned_data)
             edited = group_form.edit_rows(form) if form.with_groups else None
             if edited is not None:
                 removed = form.cleaned_data["edit"]

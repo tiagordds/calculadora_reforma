@@ -1,5 +1,7 @@
 # Especificação do produto
 
+[CÓDIGO] A empresa ordinária pode estimar o Lucro Presumido com faturamento, atividade e competência, e substituir a média pelos meses reais mantendo os demais dados. [Cobertura tributária e jornada](QUICK_CALCULATOR_05.md)
+
 [CÓDIGO] Em março/2027, o empresário pode selecionar Simples Híbrido, obter a carga bruta com a média mensal ou anual e refinar as entradas no mesmo formulário. Cada grupo tem receita fiscal, preço, base e débitos próprios. A empresa tem uma opção, uma RBT12 híbrida e duas contas de créditos. O resultado apresenta a parcela calculável e identifica a informação que falta. [Escopo por atividade](QUICK_CALCULATOR_04.md)
 
 [CÓDIGO] Na calculadora rápida, o gestor pode manter uma atividade ou estimar até doze grupos dos cinco anexos, com uma única empresa, competência e situação territorial. Cada cenário apresenta DAS por atividade e a parcela consolidada disponível. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)

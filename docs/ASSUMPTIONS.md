@@ -1,5 +1,7 @@
 # Premissas e calculadora rápida
 
+[HIPÓTESE] Na edição rapida-05, a média estima cada mês ausente por atividade. A base regular inicial máxima admite exclusões declaradas e a CBS incidente de 10% pode ser substituída ou deixada em aberto. [Convenções e limites](QUICK_CALCULATOR_05.md)
+
 [HIPÓTESE] A edição rapida-04 permite usar a média como estimativa mensal da receita fiscal histórica híbrida. A base máxima assume exclusões iguais a zero. A CBS incidente de 10% e as sensibilidades de 0%, 25% e 50% sobre os débitos exigem leitura como cenários. A apropriação empresarial desconhecida mantém a obrigação após créditos em aberto. [Premissas e refinamentos](QUICK_CALCULATOR_04.md)
 
 [HIPÓTESE] Na rapida-03, a distribuição por atividade é informada em reais. A média pode estimar o histórico empresarial, mas não atribui receita a nenhum grupo. O recorte pressupõe uma única situação territorial para todos os grupos. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)

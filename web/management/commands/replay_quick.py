@@ -25,6 +25,18 @@ class Command(BaseCommand):
                 raise ValueError
             saved = json.loads(raw, object_pairs_hook=unique_keys)
             inputs = saved["inputs"].copy()
+            if inputs["edition"] == "rapida-05":
+                from simulation.presumed import simulate
+                from web.presumed_form import PresumedForm
+                post = QueryDict(mutable=True)
+                inputs["period"] = inputs["period"][:7]
+                for key, value in inputs.items():
+                    post[key] = "" if value is None or value is False else str(value)
+                form = PresumedForm(post)
+                if not form.is_valid() or json.loads(json.dumps(simulate(form.cleaned_data), default=str)) != saved:
+                    raise CommandError("A memória do Lucro Presumido divergiu.")
+                self.stdout.write("Memória rápida reproduzida integralmente.")
+                return
             if inputs["edition"] in (quick.GROUP_REVISION, quick.HYBRID_REVISION):
                 groups = inputs.pop("groups")
                 inputs["group_ids"] = ",".join(g["id"] for g in groups)
@@ -59,6 +71,9 @@ class Command(BaseCommand):
                                     "2c9698bd0ad4551e06763408bf40b2fbbfdbb568b3c262b2129aec4403bc3dfe")
             if previous:
                 saved["software_sha256"] = SOFTWARE_HASH
+            if inputs["edition"] == quick.HYBRID_REVISION and saved["software_sha256"] == "7fa1bc46c4c0e9f07d62acc2827648b1306f7d4c7e49f055da738168c3dd628a":
+                saved["software_sha256"] = SOFTWARE_HASH
+                previous = True
             if actual != json.dumps(saved, sort_keys=True):
                 raise CommandError("A memória divergiu. Confira entradas e revisões.")
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:

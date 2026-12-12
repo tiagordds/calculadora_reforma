@@ -6,6 +6,8 @@ register = template.Library()
 
 @register.filter
 def reais(value):
+    if value is None or value == "":
+        return "Em aberto"
     return "R$ " + format(Decimal(value), ",.2f").translate(str.maketrans(",.", ".,"))
 
 

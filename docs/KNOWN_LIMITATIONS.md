@@ -1,5 +1,7 @@
 # Limitações de cobertura em 19/11/2026
 
+[DOCUMENTADO] A jornada do Lucro Presumido abrange o trimestre completo de janeiro a março de 2027. CSLL com excedente no trimestre de transição, tratamentos especiais, ajustes anuais, retenções e compensações exigem qualificação adicional. [Limites fiscais e técnicos](QUICK_CALCULATOR_05.md)
+
 [DOCUMENTADO] Atualização de 02/12/2026 para o híbrido. Março/2027 cobre vendas privadas domésticas a taxas integrais. A CBS aplicável, a elegibilidade efetiva, a comprovação dos créditos e as guias oficiais precisam de conferência. Tratamentos especiais, sublimites e previdência concomitante podem deixar parcelas em aberto. [Cobertura e exemplos parciais](QUICK_CALCULATOR_04.md)
 
 [DOCUMENTADO] Na jornada segregada de março/2027, os tratamentos especiais deixam a parcela afetada pendente. A previdência concomitante depende da vinculação dos trabalhadores e das bases por categoria. O subtotal conhecido e o DAS integral têm indicações distintas. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)

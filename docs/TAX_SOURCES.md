@@ -1,5 +1,9 @@
 # Fontes tributárias e vigências
 
+[OFICIAL] A IN RFB 2.305/2025 regulamentou a redução de benefícios e o tratamento do excedente. A leitura para o primeiro trimestre de 2027 exige também a redação posterior da LC 239/2026. [Publicação da Receita Federal e acesso à instrução](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-edita-norma-que-dispoe-sobre-a-reducao-de-beneficios-tributarios)
+
+[OFICIAL] Consulta de 07/12/2026 para março/2027. A LC 239/2026 altera a majoração relativa prevista pela LC 224/2025. O AVS 1/2026 requer acompanhamento até a fixação da CBS. [Dispositivos, datas e fontes primárias](QUICK_CALCULATOR_05.md)
+
 [OFICIAL] Reconsulta em 06/12/2026. A Comissão de Assuntos Econômicos pautou o cálculo da referência da CBS de 2027 para 08/12. O cenário rápido continua dependendo de uma hipótese de taxa incidente. [Pauta divulgada pelo Senado](https://www12.senado.leg.br/noticias/materias/2026/12/04/calculo-da-aliquota-da-cbs-e-emprestimos-externos-estao-na-pauta-da-cae)
 
 [OFICIAL] Em 02/12/2026, o Senado registrava o AVS 1/2026 em tramitação. O Acórdão TCU 2933/2026 calculou a referência da CBS em 11,3%. A aplicação provisória depende das condições temporais do art. 349, § 2º, da LC 214. O catálogo registra a data da consulta e a incerteza para março/2027. [Tramitação no Senado](https://www25.senado.leg.br/web/atividade/materias/-/materia/176221) · [Catálogo e fontes](QUICK_CALCULATOR_04.md)

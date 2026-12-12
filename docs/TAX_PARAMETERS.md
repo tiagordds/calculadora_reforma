@@ -1,5 +1,7 @@
 # Catálogo versionado de parâmetros tributários
 
+[CÓDIGO] A edição rapida-05 separa os coeficientes de IRPJ e CSLL, o limite trimestral empresarial, o adicional de IRPJ e as taxas de consumo. [Parâmetros decimais](../parameters/presumed.py) · [Vigência e exceções](QUICK_CALCULATOR_05.md)
+
 [CÓDIGO] A edição regular-quick-2027-01 estende comparison-04-02 e registra a consulta de 02/12/2026 para março/2027. O IBS estadual e o municipal são de 0,05% cada. O campo oficial de CBS incidente permanece nulo. A hipótese ajustável de CBS e as sensibilidades pertencem a rapida-04. [Vigências, redução e regra provisória](QUICK_CALCULATOR_04.md)
 
 [CÓDIGO] A rapida-03 fixa novas premissas de segregação e reutiliza as tabelas nacionais da edição 02. As bases da faixa, do Fator R e da triagem anual pertencem à empresa. [Relatório da apuração empresarial](QUICK_CALCULATOR_03.md)
