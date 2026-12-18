@@ -1,5 +1,7 @@
 # Especificação do produto
 
+[CÓDIGO] Para planejar o Lucro Real trimestral, o gestor vê as sensibilidades por margem e pode substituí-las pelo resultado contábil ajustado ou pela formação simplificada. O cálculo indica separadamente quanto depende dos saldos fiscais anteriores. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [CÓDIGO] A empresa ordinária pode estimar o Lucro Presumido com faturamento, atividade e competência, e substituir a média pelos meses reais mantendo os demais dados. [Cobertura tributária e jornada](QUICK_CALCULATOR_05.md)
 
 [CÓDIGO] Em março/2027, o empresário pode selecionar Simples Híbrido, obter a carga bruta com a média mensal ou anual e refinar as entradas no mesmo formulário. Cada grupo tem receita fiscal, preço, base e débitos próprios. A empresa tem uma opção, uma RBT12 híbrida e duas contas de créditos. O resultado apresenta a parcela calculável e identifica a informação que falta. [Escopo por atividade](QUICK_CALCULATOR_04.md)

@@ -1,5 +1,7 @@
 # Fontes tributárias e vigências
 
+[OFICIAL] Em 12/12/2026, a Resolução do Senado 61/2026 fixava referência de 10,5% para 2027. A leitura conjunta dos arts. 14, 344 e 347 da LC 214 fundamenta a taxa derivada no recorte privado ordinário. [Resolução](https://legis.senado.gov.br/norma/44612226) · [LC 214 consolidada](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm) [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [OFICIAL] A IN RFB 2.305/2025 regulamentou a redução de benefícios e o tratamento do excedente. A leitura para o primeiro trimestre de 2027 exige também a redação posterior da LC 239/2026. [Publicação da Receita Federal e acesso à instrução](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-edita-norma-que-dispoe-sobre-a-reducao-de-beneficios-tributarios)
 
 [OFICIAL] Consulta de 07/12/2026 para março/2027. A LC 239/2026 altera a majoração relativa prevista pela LC 224/2025. O AVS 1/2026 requer acompanhamento até a fixação da CBS. [Dispositivos, datas e fontes primárias](QUICK_CALCULATOR_05.md)

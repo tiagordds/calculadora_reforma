@@ -78,8 +78,10 @@
             <div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
             {% if form.current %}<div class="presumed-entry">
             {% include 'web/traditional_field.html' with field=form.activity %}
-            {% include 'web/presumed_premises.html' %}
-            <label>{{ form.lp_accept }} Aceito as premissas do Lucro Presumido</label></div>{% endif %}
+            <div class="lp-terms">{% include 'web/presumed_premises.html' with updated=form.updated %}
+            <label>{{ form.lp_accept }} Aceito as premissas do Lucro Presumido</label></div>
+            {% if form.updated %}<div class="actual-terms">{% include 'web/actual_premises.html' %}
+            <label>{{ form.actual_accept }} Aceito as premissas do Lucro Real trimestral</label></div>{% endif %}</div>{% endif %}
         </fieldset>
         {% if form.with_groups and form.annex.value == "mixed" or form.group_rows %}
         <fieldset><legend>Receitas por atividade</legend>
@@ -94,7 +96,7 @@
             {% if form.group_rows|length < 12 %}<button name="edit" value="add">Adicionar grupo</button>{% endif %}
         </fieldset>{% endif %}
         {% if form.current %}
-        <details {% if form.regime.value == "hybrid" %}open{% endif %}><summary>Simples Híbrido · cenário inicial com CBS hipotética de 10% e base sem exclusões</summary>
+        <details {% if form.regime.value == "hybrid" %}open{% endif %}><summary>Simples Híbrido · cenário inicial com CBS {% if form.updated %}ordinária de 10,4%{% else %}hipotética de 10%{% endif %} e base sem exclusões</summary>
         <p>{{ assumptions.hybrid }} O cenário considera vendas privadas sem valores cobrados à parte além de IBS e CBS.</p>
         {% include 'web/traditional_field.html' with field=form.meaning %}
         </details>{% endif %}

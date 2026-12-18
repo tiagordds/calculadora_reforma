@@ -1,5 +1,7 @@
 # Catálogo versionado de parâmetros tributários
 
+[CÓDIGO] A edição rapida-06 registra actual-2027-q1-01 e regular-quick-2027-02. A CBS ordinária derivada de 10,4% abrange Híbrido, Presumido e Real na jornada rápida. As edições 04 e 05 mantêm a hipótese de 10%. [Parâmetros](../parameters/quarter.py) [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [CÓDIGO] A edição rapida-05 separa os coeficientes de IRPJ e CSLL, o limite trimestral empresarial, o adicional de IRPJ e as taxas de consumo. [Parâmetros decimais](../parameters/presumed.py) · [Vigência e exceções](QUICK_CALCULATOR_05.md)
 
 [CÓDIGO] A edição regular-quick-2027-01 estende comparison-04-02 e registra a consulta de 02/12/2026 para março/2027. O IBS estadual e o municipal são de 0,05% cada. O campo oficial de CBS incidente permanece nulo. A hipótese ajustável de CBS e as sensibilidades pertencem a rapida-04. [Vigências, redução e regra provisória](QUICK_CALCULATOR_04.md)

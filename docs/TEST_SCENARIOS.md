@@ -1,5 +1,7 @@
 # Casos de referência e validação
 
+[EXECUTADO] O Prompt 19 inclui os casos A a F de margens, perdas, compensações, bases distintas, receitas mistas e CBS, além das fronteiras do adicional e da edição histórica. [Testes de software](../tests/test_actual.py) [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [EXECUTADO] Comércio, indústria, serviços, atividade mista, fronteiras, créditos, folha, elegibilidade e replay do primeiro trimestre foram exercitados com dados sintéticos. [Campanha e valores esperados](QUICK_CALCULATOR_05.md)
 
 [EXECUTADO] Em 02/12/2026, a jornada rápida híbrida reproduziu valores dos comparadores de comércio, serviços e atividade mista. Os ensaios incluem o teto de ISS, parcela federal da sexta faixa, opção empresarial, excesso de créditos sem compensação cruzada, doze grupos sujeitos ao mesmo Fator R e preservação das entradas. [Valores esperados, comandos e replays](QUICK_CALCULATOR_04.md)

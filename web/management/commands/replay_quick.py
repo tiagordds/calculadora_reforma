@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.http import QueryDict
 
-from parameters import quick
+from parameters import quick, quarter
 from parameters.catalog import unique_keys
 from simulation.quick import SOFTWARE_HASH, simulate_quick
 from web.group_form import FIELDS
@@ -25,19 +25,31 @@ class Command(BaseCommand):
                 raise ValueError
             saved = json.loads(raw, object_pairs_hook=unique_keys)
             inputs = saved["inputs"].copy()
-            if inputs["edition"] == "rapida-05":
-                from simulation.presumed import simulate
+            if inputs["edition"] == "rapida-05" or (
+                    inputs["edition"] == quarter.EDITION and inputs["regime"] in ("actual", "presumed")):
+                from simulation import actual, presumed
+                from web.actual_form import ActualForm
                 from web.presumed_form import PresumedForm
+                real = inputs["regime"] == "actual"
+                producer = actual if real else presumed
                 post = QueryDict(mutable=True)
                 inputs["period"] = inputs["period"][:7]
                 for key, value in inputs.items():
                     post[key] = "" if value is None or value is False else str(value)
-                form = PresumedForm(post)
-                if not form.is_valid() or json.loads(json.dumps(simulate(form.cleaned_data), default=str)) != saved:
-                    raise CommandError("A memória do Lucro Presumido divergiu.")
-                self.stdout.write("Memória rápida reproduzida integralmente.")
+                form = ActualForm(post) if real else PresumedForm(post)
+                previous = (inputs["edition"] == "rapida-05" and saved["software_sha256"] ==
+                            "516a16d14bc9cdacceb6a2cc676b5012e20cd00bb082af2e3571a8bf9205c760")
+                if previous:
+                    saved["software_sha256"] = quarter.digest(presumed.FILES)
+                if not form.is_valid():
+                    raise ValueError
+                actual = json.dumps(producer.simulate(form.cleaned_data), default=str, sort_keys=True)
+                if actual != json.dumps(saved, sort_keys=True):
+                    raise CommandError("A memória trimestral divergiu.")
+                self.stdout.write("Memória histórica conferida com a implementação atual." if previous
+                                  else "Memória rápida reproduzida integralmente.")
                 return
-            if inputs["edition"] in (quick.GROUP_REVISION, quick.HYBRID_REVISION):
+            if inputs["edition"] in (quick.GROUP_REVISION, quick.HYBRID_REVISION, quarter.EDITION):
                 groups = inputs.pop("groups")
                 inputs["group_ids"] = ",".join(g["id"] for g in groups)
                 for group in groups:
@@ -66,14 +78,15 @@ class Command(BaseCommand):
                 if saved["software_sha256"] != original:
                     raise CommandError("Assinatura de software divergente da revisão c3c58fb.")
                 saved["software_sha256"] = SOFTWARE_HASH
-            previous = inputs["edition"] == quick.REVISION and saved["software_sha256"] == "26c524150eae188bd8392b581c23f6cbee860a5a03cf4a32a1ef3244fd9c9bc3"
-            previous = previous or (inputs["edition"] == quick.GROUP_REVISION and saved["software_sha256"] ==
-                                    "2c9698bd0ad4551e06763408bf40b2fbbfdbb568b3c262b2129aec4403bc3dfe")
+            historical = {
+                quick.REVISION: "26c524150eae188bd8392b581c23f6cbee860a5a03cf4a32a1ef3244fd9c9bc3",
+                quick.GROUP_REVISION: "2c9698bd0ad4551e06763408bf40b2fbbfdbb568b3c262b2129aec4403bc3dfe",
+                quick.HYBRID_REVISION: "7fa1bc46c4c0e9f07d62acc2827648b1306f7d4c7e49f055da738168c3dd628a",
+            }
+            previous = inputs["edition"] in historical and saved["software_sha256"] in (
+                historical[inputs["edition"]], "78298ccf1301c757b924f950d3735ea34d3cb2735a4eb6f56f4c2daf525cd5b2")
             if previous:
                 saved["software_sha256"] = SOFTWARE_HASH
-            if inputs["edition"] == quick.HYBRID_REVISION and saved["software_sha256"] == "7fa1bc46c4c0e9f07d62acc2827648b1306f7d4c7e49f055da738168c3dd628a":
-                saved["software_sha256"] = SOFTWARE_HASH
-                previous = True
             if actual != json.dumps(saved, sort_keys=True):
                 raise CommandError("A memória divergiu. Confira entradas e revisões.")
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:

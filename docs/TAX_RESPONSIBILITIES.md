@@ -1,5 +1,7 @@
 # Matriz de responsabilidades tributárias
 
+[CÓDIGO] No Lucro Real, o contribuinte qualifica ajustes fiscais, custos vendidos e disponibilidade dos saldos. A calculadora consolida o trimestre e mantém contas independentes de IRPJ, CSLL, IBS e CBS. A classificação territorial e a incidência por produto dependem de dados próprios. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [CÓDIGO] No Lucro Presumido, as bases e o adicional são empresariais. A segregação define coeficientes. O usuário qualifica a situação territorial, previdenciária e os créditos. [Matriz por atividade e tributo](QUICK_CALCULATOR_05.md)
 
 [DECISÃO] Corte em 19/11/2026. Escopo principal: EPP de comércio no regime único ou com opção regular de IBS/CBS, março/2027. **MR** é o motor regular 1.6.1, **MS** é o motor Simples 0.0.6. **Aplicação** indica responsabilidade futura. Cobertura “metodologia” indica regra especificada e ainda sem implementação empresarial. As fontes abreviadas remetem ao [catálogo oficial](TAX_SOURCES.md). M00 remete aos [ensaios dos motores](OFFICIAL_ENGINES.md).

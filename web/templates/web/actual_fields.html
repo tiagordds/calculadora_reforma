@@ -1,0 +1,24 @@
+<fieldset><legend>Refinar o resultado do trimestre</legend>
+{% include 'web/traditional_field.html' with field=form.mode %}
+<div class="margin-entry">
+<p>A margem tributável já inclui os ajustes fiscais. Use o percentual sobre a receita trimestral antes de compensar saldos. Evite usar margem bruta, operacional, EBITDA ou lucro após impostos.</p>
+{% include 'web/traditional_field.html' with field=form.margin %}
+<p>Deixe em branco para ver as três hipóteses.</p></div>
+<div class="accounting-entry">
+{% include 'web/traditional_field.html' with field=form.accounting %}
+<p>Inclua todos os ganhos e gastos uma vez. Use sinal negativo para prejuízo.</p></div>
+<div class="build-entry">
+<p>Use valores do trimestre inteiro em reais. Informe cada parcela uma vez, inclusive zero quando confirmado. O cálculo parte da receita dos três meses, soma outras receitas e deduz os gastos abaixo.</p>
+<p>Use custos vendidos, sem somar compras. Exclua tributos recuperáveis, créditos de IBS e CBS, IRPJ e CSLL. Informe apenas a folha e os encargos ainda fora de custos ou despesas. A apuração patronal de março é exibida separadamente.</p>
+<div class="field-grid">{% for field in form.build_fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div></div>
+<div class="adjustment-entry">
+<h3>Ajustes fiscais do trimestre</h3>
+<p>Informe adições e exclusões por tributo, inclusive zero, ou confirme que ambos dispensam ajustes.</p>
+<label>{{ form.no_adjustments }} {{ form.no_adjustments.label }}</label>
+<div class="field-grid">{% for field in form.adjustments %}{% include 'web/traditional_field.html' %}{% endfor %}</div></div>
+<p>Somente o modo selecionado determina o resultado.</p></fieldset>
+<details><summary>Compensações e elegibilidade</summary>
+<p>Informe saldos documentados e disponíveis para uso ordinário. Zero confirma ausência de saldo. Em branco, o valor após compensação pode ficar em aberto. A simulação usa o máximo permitido até 30% do resultado positivo de cada tributo.</p>
+<div class="field-grid">{% for field in form.balances %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+{% include 'web/traditional_field.html' with field=form.eligibility %}
+<p>Confira a obrigatoriedade por receita total de 2026 acima de R$ 78 milhões, proporcional ao período de atividade, ou por outras condições do art. 14 da Lei 9.718. A opção e os saldos exigem comprovação.</p></details>

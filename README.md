@@ -1,8 +1,10 @@
 # Plataforma de simulação e planejamento tributário
 
+[CÓDIGO] Em `/simular/`, selecione **Lucro Real trimestral**, informe o faturamento, a atividade e março de 2027 e aceite as premissas. A primeira estimativa mostra três margens hipotéticas. Refine pelo resultado contábil ou por custos e despesas e informe os saldos fiscais de cada tributo. [Exemplos e limites](docs/QUICK_CALCULATOR_06.md)
+
 [CÓDIGO] Em `/simular/`, a opção Lucro Presumido estima IRPJ e CSLL do primeiro trimestre de 2027, a provisão mensal e os tributos de março. Informe faturamento e atividade para começar. [Cobertura, exemplos e refinamento](docs/QUICK_CALCULATOR_05.md)
 
-Para estimar o **Simples Híbrido** de março de 2027, informe faturamento médio mensal ou total anual, escolha o anexo ou atividade e aceite as premissas. A primeira tela de resultado mostra o DAS remanescente e os débitos de CBS e IBS. Depois, você pode informar preço final, exclusões e créditos por tributo. A CBS inicial de 10% é uma hipótese ajustável. [Abrir calculadora local](http://127.0.0.1:8005/simular/) · [Exemplos de cálculo e cobertura](docs/QUICK_CALCULATOR_04.md)
+Para estimar o **Simples Híbrido** de março de 2027, informe faturamento médio mensal ou total anual, escolha o anexo ou atividade e aceite as premissas. A primeira tela de resultado mostra o DAS remanescente e os débitos de CBS e IBS. Depois, você pode informar preço final, exclusões e créditos por tributo. A CBS ordinária inicial de 10,4% pode ser substituída por uma hipótese personalizada. [Abrir calculadora local](http://127.0.0.1:8005/simular/) · [Exemplos de cálculo e cobertura](docs/QUICK_CALCULATOR_04.md)
 
 Projeto independente para ajudar empresas brasileiras a estimar tributos e comparar cenários. Na página inicial, escolha **Iniciar simulação rápida**. Informe o faturamento médio mensal ou total anual, confira o regime, a competência e o anexo, e aceite as condições aplicáveis. Quem desconhece o anexo pode indicar a atividade. O cálculo roda no servidor, sem cadastro.
 

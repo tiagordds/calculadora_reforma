@@ -1,5 +1,7 @@
 # Roadmap
 
+[DECISÃO] Em 12/12/2026, o Prompt 19 completou as quatro jornadas individuais com o Lucro Real trimestral. A próxima expansão proposta é o Prompt 20 — Comparador Generalista dos Quatro Enquadramentos, sujeito a autorização própria. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [DECISÃO] Em 07/12/2026, o Prompt 18 habilitou o Lucro Presumido ordinário de março/2027. A próxima expansão proposta é a calculadora rápida do Lucro Real, dependente de nova autorização. [Entrega e pendências](QUICK_CALCULATOR_05.md)
 
 [DECISÃO] Em 02/12/2026, o Prompt 17 entrega o Simples Híbrido na jornada rápida de março/2027, com apuração empresarial de até doze atividades e refinamento dos créditos. A próxima expansão proposta é a calculadora rápida do Lucro Presumido. A abertura dessa fase depende de autorização. [Entrega, evidências e pendências](QUICK_CALCULATOR_04.md)

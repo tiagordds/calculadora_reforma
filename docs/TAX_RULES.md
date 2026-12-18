@@ -1,5 +1,7 @@
 # Apuração empresarial e comparação
 
+[CÓDIGO] No Lucro Real trimestral, consolidar o resultado da empresa, ajustar cada tributo e limitar a utilização de cada saldo a 30% do respectivo resultado positivo. Aplicar o adicional de IRPJ uma vez após a compensação. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [CÓDIGO] No Lucro Presumido do primeiro trimestre completo, o adicional incide uma vez sobre a base consolidada. A conta mensal regular recebe os débitos dos grupos e os créditos de cada tributo no CNPJ. [Fórmulas e exemplos](QUICK_CALCULATOR_05.md)
 
 [OFICIAL][CÓDIGO] No C09 tradicional, somar as receitas comercial e de serviços em cada competência da janela empresarial. Usar a RBT12 comum para as faixas, a FS12 empresarial para o enquadramento do serviço e a receita de março de cada grupo para sua incidência. A soma das parcelas analíticas produz o DAS bruto da empresa. [Fundamentos e exemplo de março/2027](SIMPLES_MIXED_01.md)

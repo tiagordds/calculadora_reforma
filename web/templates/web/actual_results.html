@@ -1,0 +1,37 @@
+{% load traditional %}
+{% if memory.scenarios %}
+<h3>IRPJ e CSLL · janeiro a março de 2027</h3>
+<p>Receita trimestral <strong>{{ memory.quarter|reais }}</strong> · março {{ memory.march|reais }}.</p>
+{% if memory.accounting != None %}<p>Resultado contábil antes dos tributos sobre o lucro <strong>{{ memory.accounting|reais }}</strong>.</p>{% endif %}
+{% if memory.mode == "margin" %}<p>Margens hipotéticas sobre o faturamento, antes de compensar prejuízos. Cada margem é um cenário de planejamento.</p>{% endif %}
+<p>A provisão gerencial divide o trimestre por três. O pagamento depende de retenções, antecipações e vencimentos.</p>
+{% if memory.scenarios|length > 1 %}
+<table><caption>IRPJ e CSLL antes das compensações</caption>
+<thead><tr><th>Margem</th><th>Base de cada tributo</th><th>Trimestre</th><th>Equivalente mensal</th></tr></thead>
+<tbody>{% for row in memory.scenarios %}<tr>
+<th scope="row">Margem de {{ row.margin|percent }}</th>
+<td><span class="column-label">Base de cada tributo</span>{{ row.accounts.IRPJ.adjusted|reais }}</td>
+<td><span class="column-label">Trimestre</span>{{ row.before.total|reais }}</td>
+<td><span class="column-label">Equivalente mensal</span>{{ row.before.monthly|reais }}</td>
+</tr>{% endfor %}</tbody></table>{% endif %}
+{% for row in memory.scenarios %}
+<details class="quick-case" {% if memory.scenarios|length == 1 %}open{% endif %}>
+<summary>{% if row.margin != None %}Detalhar a margem de {{ row.margin|percent }}{% else %}Apuração por tributo{% endif %}{% if row.after.total != None %} · {{ row.after.total|reais }} após compensações{% endif %}</summary>
+
+<p>Resultado ajustado de IRPJ {{ row.accounts.IRPJ.adjusted|reais }} · CSLL {{ row.accounts.CSLL.adjusted|reais }}.</p>
+<p>Antes das compensações</p>
+<dl class="amounts">
+<div><dt>IRPJ ordinário</dt><dd>{{ row.before.irpj|reais }}</dd></div>
+<div><dt>Adicional de IRPJ</dt><dd>{{ row.before.additional|reais }}</dd></div>
+<div><dt>CSLL</dt><dd>{{ row.before.csll|reais }}</dd></div>
+<div><dt>Total trimestral</dt><dd>{{ row.before.total|reais }}</dd></div>
+<div><dt>Equivalente mensal</dt><dd>{{ row.before.monthly|reais }}</dd></div></dl>
+<p>Após compensações · trimestre <strong>{{ row.after.total|reais }}</strong> · equivalente mensal <strong>{{ row.after.monthly|reais }}</strong>.</p>
+{% if row.subtotal != None %}<p>Subtotal gerencial mensal com as obrigações identificadas de março <strong>{{ row.subtotal|reais }}</strong>{% if row.revenue_percent != None %} · {{ row.revenue_percent|percent }} da receita de março{% endif %}.</p>{% endif %}
+<details><summary>Bases, compensações e tributos após compensar</summary>
+{% for name, account in row.accounts.items %}<h4>{{ name }}</h4>
+<p>Saldo inicial {{ account.opening|reais }} · limite {{ account.limit|reais }} · utilizado {{ account.used|reais }}.</p>
+<p>Base tributável {{ account.base|reais }} · saldo anterior restante {{ account.remaining|reais }} · perda fiscal gerada {{ account.generated|reais }} · saldo final {{ account.closing|reais }}.</p>{% endfor %}
+<p>IRPJ {{ row.after.irpj|reais }} · adicional {{ row.after.additional|reais }} · CSLL {{ row.after.csll|reais }}.</p></details></details>
+{% endfor %}{% endif %}
+<p>{{ memory.nature }} · {{ memory.validation }}.</p>

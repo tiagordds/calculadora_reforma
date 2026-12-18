@@ -1,5 +1,7 @@
 # Decisões
 
+[DECISÃO] Em 12/12/2026, adotamos três modos mutuamente exclusivos para o Lucro Real. A margem tributável representa o resultado ajustado antes das compensações. A nova edição rápida aplica a transição à referência da CBS uma única vez. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [DECISÃO] Em 07/12/2026, adotamos o coeficiente majorado do IRPJ da LC 239/2026 apenas sobre o excedente proporcional. A CSLL no trimestre de transição fica em aberto quando o excedente altera seu valor. [Fundamento e alcance](QUICK_CALCULATOR_05.md)
 
 [DECISÃO] Em 02/12/2026, adotamos receita fiscal como convenção inicial do híbrido. O gestor pode escolher preço final ou informar a base e as exclusões. A hipótese inicial de base máxima e CBS incidente de 10% exige aceite. Os históricos ficam separados por trajetória e as apropriações pertencem à empresa. [Critérios e exemplos](QUICK_CALCULATOR_04.md)

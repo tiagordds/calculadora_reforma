@@ -1,5 +1,7 @@
 # Experiência da calculadora rápida
 
+[CÓDIGO] Em Lucro Real, o quadro de margens abre os cálculos de cada cenário. O modo escolhido define os campos de resultado. A empresa pode trocar de regime, conferir as entradas compartilhadas e aceitar as premissas do destino. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [CÓDIGO] Escolher Lucro Presumido exibe atividade e premissas próprias. A primeira resposta separa o trimestre da provisão mensal e permite editar os meses, grupos e obrigações de março. [Jornada e ensaio sem JavaScript](QUICK_CALCULATOR_05.md)
 
 [EXECUTADO] Em /simular/, a opção Simples Híbrido calcula os três componentes já no primeiro envio ordinário. Depois é possível alterar o significado do faturamento, informar bases e créditos e alternar com a trajetória tradicional preservando o formulário. O mesmo percurso foi exercitado sem JavaScript em 320 e 1366 px. [Passo a passo e valores de referência](QUICK_CALCULATOR_04.md)

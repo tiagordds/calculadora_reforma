@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Estime o DAS mensal da empresa pelo faturamento e refine o cenário com seu histórico de receitas.">
+    <meta name="description" content="Estime os tributos da empresa pelo faturamento e refine os dados de março de 2027.">
     <title>Simulação tributária</title>
     <link rel="stylesheet" href="{% static 'web/site.css' %}">
 </head>
@@ -13,14 +13,14 @@
     <div class="intro">
         <div>
             <h1>Simulação tributária</h1>
-            <p class="lead">Quanto do faturamento da sua empresa pode ir para o DAS? Comece pela média e refine a estimativa com seus dados reais.</p>
+            <p class="lead">Quanto sua empresa pode pagar em tributos? Comece pela média e refine a estimativa com seus dados reais.</p>
             <a class="action" href="{% url 'quick' %}">Iniciar simulação rápida <span aria-hidden="true">→</span></a>
         </div>
         <aside class="profile" aria-labelledby="coverage">
             <h2 id="coverage">Cobertura da estimativa</h2>
-            <p>Receita de comércio ou serviços com um único tratamento tributário ordinário.</p>
-            <dl><div><dt>Regime</dt><dd>Simples Nacional tradicional</dd></div>
-                <div><dt>Anexos</dt><dd>I a V · faixas 1 a 5; parcela federal na 6ª</dd></div>
+            <p>Comércio, indústria e serviços ordinários, com até 12 grupos de receitas.</p>
+            <dl><div><dt>Simples</dt><dd>Simples Nacional tradicional ou híbrido</dd></div>
+                <div><dt>Lucro</dt><dd>Presumido ou Real trimestral</dd></div>
                 <div><dt>Competência</dt><dd>Março de 2027</dd></div></dl>
         </aside>
     </div>

@@ -1,10 +1,12 @@
 {% load static traditional %}<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="{% static 'web/site.css' %}"><title>Lucro Presumido · Simulação rápida</title></head>
-<body><main class="container operation traditional"><h1>Lucro Presumido</h1>
-{% if form.errors %}<h2>Revise os campos indicados</h2>{{ form.errors }}{% endif %}
-{% if memory %}<section class="result"><h2 id="result-heading" tabindex="-1" autofocus>{{ memory.state }}</h2>
+<link rel="stylesheet" href="{% static 'web/site.css' %}"><title>{% if real %}Lucro Real trimestral{% else %}Lucro Presumido{% endif %} · Simulação rápida</title></head>
+<body><main class="container operation traditional"><h1>{% if real %}Lucro Real trimestral{% else %}Lucro Presumido{% endif %}</h1>
+{% if form.errors %}<h2>Revise os campos indicados</h2>{{ form.non_field_errors }}
+{% for field in form %}{% if field.errors %}<p><a href="#{{ field.id_for_label }}">{{ field.label }}</a> · {{ field.errors.as_text }}</p>{% endif %}{% endfor %}{% endif %}
+{% if memory %}<section class="result profit-result"><h2 id="result-heading" tabindex="-1" autofocus>{{ memory.state }}</h2>
 <p>Elegibilidade · {{ memory.eligibility }}.</p>
+{% if real %}{% include 'web/actual_results.html' %}{% else %}
 {% if memory.profit %}<h3>Janeiro a março de 2027</h3><dl class="amounts">
 <div><dt>Receita do trimestre</dt><dd>{{ memory.profit.revenue|reais }}</dd></div>
 <div><dt>Base presumida do IRPJ</dt><dd>{{ memory.profit.irpj_base|reais }}</dd></div>
@@ -15,29 +17,40 @@
 <div><dt>IRPJ e CSLL trimestrais sobre as receitas identificadas</dt><dd>{{ memory.profit.total|reais }}</dd></div></dl>
 <p>Equivalente mensal das parcelas conhecidas de IRPJ e CSLL <strong>{{ memory.profit.known_monthly|reais }}</strong>. Provisão gerencial de um terço do trimestre. O pagamento segue o calendário trimestral.</p>
 {% if memory.annual_projection != None %}<p>Projeção anual simplificada de IRPJ e CSLL · {{ memory.annual_projection|reais }}, repetindo as receitas e condições por quatro trimestres.</p>{% endif %}
-<h3>Tributos de março</h3>{% for tax, row in memory.accounts.items %}<p>{{ tax }} bruto {{ row.debit|reais }} · líquido {{ row.net|reais }} · saldo credor {{ row.closing|reais }}</p>{% endfor %}
+{% endif %}{% endif %}
+{% if memory.accounts or memory.payroll != None or memory.payroll_components %}
+<h3>Tributos de março</h3>
+{% if memory.accounts %}<p>Base regular {{ memory.regular_base|reais }} · CBS {{ memory.cbs_rate|default_if_none:"em aberto" }}{% if memory.cbs_rate != None %}%{% endif %} · {{ memory.cbs_origin|default:"Hipótese da edição histórica" }}.</p>{% endif %}{% for tax, row in memory.accounts.items %}<p>{{ tax }} bruto {{ row.debit|reais }} · créditos utilizados {{ row.used|reais }} · líquido {{ row.net|reais }} · saldo credor {{ row.closing|reais }}</p>{% endfor %}
 {% for tax, values in memory.sensitivity.items %}<p>{{ tax }} líquido com créditos hipotéticos de 0%, 25% e 50%, respectivamente:
 {% for value in values %}{{ value|reais }}{% if not forloop.last %} · {% endif %}{% endfor %}.</p>{% endfor %}
 {% for tax, row in memory.territorial.items %}<p>{{ tax }} · débito {{ row.debit|reais }} · líquido {{ row.due|reais }} · saldo credor {{ row.closing|reais }}</p>{% endfor %}
 <p>Previdência patronal {{ memory.payroll|reais }}</p>{% for name, value in memory.payroll_components.items %}<p>{{ name }} · {{ value|reais }}</p>{% endfor %}
+{% if real %}<p>Subtotal de março das obrigações líquidas e parcelas patronais identificadas <strong>{{ memory.march_known|reais }}</strong>.</p>{% else %}
 <p class="summary">Subtotal mensal conhecido, incluindo provisão trimestral <strong>{{ memory.known|reais }}</strong></p>
-{% if memory.effective != None %}<p>Carga das parcelas abrangidas sobre a receita tributável de março · {{ memory.effective }}%.</p>{% endif %}{% endif %}
+{% if memory.effective != None %}<p>Carga das parcelas abrangidas sobre a receita tributável de março · {{ memory.effective }}%.</p>{% endif %}{% endif %}{% endif %}
 {% for reason in memory.pending %}<p>Em aberto · {{ reason }}</p>{% endfor %}
 <details><summary>Memória de cálculo, premissas e fontes</summary><pre>{{ replay }}</pre></details></section>{% endif %}
-<form method="post" autocomplete="off" class="scenario">{% csrf_token %}{{ form.edition }}{{ form.regime }}
+<form method="post" autocomplete="off" class="scenario profit-form" novalidate>{% csrf_token %}{{ form.edition }}{{ form.regime }}
 <fieldset><legend>Dados da empresa</legend><div class="field-grid">{% for field in form.main %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
-{% include 'web/presumed_premises.html' %}<label>{{ form.accepted }} Aceito as premissas do cenário</label></fieldset>
-<details><summary>Refinar receitas e bases de consumo por atividade</summary>
+{% if real %}{% include 'web/actual_premises.html' %}{% else %}{% include 'web/presumed_premises.html' %}{% endif %}<label>{{ form.accepted }} Aceito as premissas do cenário</label></fieldset>
+{% if real %}{% include 'web/actual_fields.html' %}{% endif %}
+<details {% if form.activity.value == "mixed" %}open{% endif %}><summary>Refinar receitas e bases de consumo por atividade</summary>
 {% for slot, fields in form.rows %}{% if slot == 'single' and form.activity.value != 'mixed' or slot != 'single' and form.activity.value == 'mixed' %}
 <details><summary>{% if slot == 'single' %}Receitas da atividade{% else %}Grupo {{ slot }}{% endif %}</summary><div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div></details>
 {% else %}{% for field in fields %}{{ field.as_hidden }}{% endfor %}{% endif %}{% endfor %}</details>
-<details><summary>Outras receitas e elegibilidade</summary>{{ form.eligibility.as_field_group }}{{ form.prior_income.as_field_group }}{{ form.prior_months.as_field_group }}{{ form.additions.as_field_group }}{{ form.additions_unknown.as_field_group }}
-<p>Confira a receita total do ano anterior, o limite ordinário de R$ 78 milhões, sua proporcionalização e as hipóteses de Lucro Real obrigatório. Com impedimento, os valores representam apenas um cenário condicional.</p></details>
-<details><summary>IBS, CBS e créditos empresariais</summary>{{ form.cbs_rate.as_field_group }}{{ form.cbs_unknown.as_field_group }}{{ form.purchases.as_field_group }}
+{% if not real %}<details><summary>Outras receitas e elegibilidade</summary>{{ form.eligibility.as_field_group }}{{ form.prior_income.as_field_group }}{{ form.prior_months.as_field_group }}{{ form.additions.as_field_group }}{{ form.additions_unknown.as_field_group }}
+<p>Confira a receita total do ano anterior, o limite ordinário de R$ 78 milhões, sua proporcionalização e as hipóteses de Lucro Real obrigatório. Com impedimento, os valores representam apenas um cenário condicional.</p></details>{% endif %}
+<details {% if form.errors %}open{% endif %}><summary>IBS, CBS e créditos empresariais</summary>{{ form.cbs_rate.as_field_group }}{{ form.cbs_unknown.as_field_group }}{{ form.purchases.as_field_group }}
 <p>Informe a apropriação de cada tributo, inclusive zero quando confirmado. Ao informá-la, os movimentos acessórios em branco representam zero. As sensibilidades representam hipóteses gerenciais.</p>
 {% for name, fields in form.accounts %}<fieldset><legend>{{ name }}</legend>{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</fieldset>{% endfor %}</details>
-<details><summary>Tributos territoriais, IPI e folha</summary><p>Informe o líquido apurado ou explore uma base e alíquota aplicáveis. Para ICMS e IPI, informe também os créditos. O valor líquido informado tem prioridade. Confirme a incidência do IPI por produto e o eventual Imposto Seletivo fora do recorte. A folha admite o total patronal já apurado, excluindo FGTS e descontos dos segurados.</p>
+<details {% if form.errors %}open{% endif %}><summary>Tributos territoriais, IPI e folha</summary><p>Informe o líquido apurado ou explore uma base e alíquota aplicáveis. Para ICMS e IPI, informe também os créditos. O valor líquido informado tem prioridade. Confirme a incidência do IPI por produto e o eventual Imposto Seletivo fora do recorte. Para a folha, o total patronal informado tem prioridade. Exclua FGTS e descontos dos segurados.</p>
 {% for name, fields in form.local %}<fieldset><legend>{{ name }}</legend>{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</fieldset>{% endfor %}{{ form.payroll.as_field_group }}
 <fieldset><legend>Calcular componentes patronais</legend>{{ form.ordinary_payroll.as_field_group }}{{ form.employees.as_field_group }}{{ form.individuals.as_field_group }}{{ form.rat.as_field_group }}{{ form.fap.as_field_group }}{{ form.third_parties.as_field_group }}</fieldset></details>
-<button class="action" type="submit">Recalcular estimativa</button></form>
-<form method="post">{% csrf_token %}<input type="hidden" name="edition" value="rapida-04"><input type="hidden" name="income" value="{{ form.income.value|default_if_none:'' }}"><input type="hidden" name="unit" value="{{ form.unit.value }}"><input type="hidden" name="period" value="{{ form.period.value }}"><input type="hidden" name="annex" value="unknown"><label>Trocar regime <select name="regime"><option value="traditional">Simples Nacional tradicional</option><option value="hybrid">Simples Híbrido</option></select></label><button>Usar este faturamento como média no regime escolhido</button></form></main></body></html>
+<button class="action" type="submit">Recalcular estimativa</button>
+<details><summary>Trocar regime</summary>
+<p>Reutilize o faturamento e a competência. Entre os regimes sobre o lucro, confira também as receitas, bases de consumo e obrigações de março antes de aceitar as novas premissas.</p>
+<div class="switch"><button name="switch" value="traditional">Simples Nacional tradicional</button>
+<button name="switch" value="hybrid">Simples Híbrido</button>
+{% if real %}<button name="switch" value="presumed">Lucro Presumido</button>
+{% else %}<button name="switch" value="actual">Lucro Real trimestral</button>{% endif %}</div></details>
+</form></main></body></html>

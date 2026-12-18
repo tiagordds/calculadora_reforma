@@ -1,11 +1,8 @@
 """One company, one complete quarter, domestic ordinary activities."""
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 
 from parameters import presumed as rules
-
-
-def cents(value):
-    return value.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+from tax.money import cents
 
 
 def assess(groups, additions):

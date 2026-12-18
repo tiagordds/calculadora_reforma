@@ -14,7 +14,7 @@ from tax.traditional import POLICY, assess, band_for, das_cents, rate_numerator
 def software_digest():
     root = Path(__file__).resolve().parents[1]
     digest = sha256()
-    for name in ("parameters/catalog.py", "parameters/quick.py", "parameters/retail.py",
+    for name in ("parameters/quarter.py", "parameters/catalog.py", "parameters/quick.py", "parameters/retail.py",
                  "parameters/services.py", "simulation/history.py", "simulation/quick_hybrid.py", "tax/regular.py", "tax/option.py",
                  "tax/service_regular.py", "tax/credits.py", "parameters/comparison.py", "web/hybrid_form.py", "simulation/groups.py", "simulation/mixed.py", "web/group_form.py", "simulation/quick.py",
                  "tax/quick.py", "tax/services.py", "tax/traditional.py", "web/traditional_form.py", "web/quick.py"):
@@ -71,7 +71,7 @@ def scenario(annex, basis, revenue, band, rules, annex_origin):
 
 
 def simulate_quick(data):
-    if data["edition"] == quick.HYBRID_REVISION:
+    if data["edition"] in (quick.HYBRID_REVISION, "rapida-06"):
         from simulation.quick_hybrid import simulate_current
         return simulate_current(data)
     legacy = data["edition"] == quick.LEGACY_REVISION

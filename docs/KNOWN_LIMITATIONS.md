@@ -1,5 +1,7 @@
 # Limitações de cobertura em 19/11/2026
 
+[DOCUMENTADO] O Lucro Real rápido admite somente o primeiro trimestre completo de 2027 no recorte doméstico ordinário. Apuração anual por estimativas, suspensão ou redução, restrições de compensação e tratamentos especiais exigem análise própria. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
+
 [DOCUMENTADO] A jornada do Lucro Presumido abrange o trimestre completo de janeiro a março de 2027. CSLL com excedente no trimestre de transição, tratamentos especiais, ajustes anuais, retenções e compensações exigem qualificação adicional. [Limites fiscais e técnicos](QUICK_CALCULATOR_05.md)
 
 [DOCUMENTADO] Atualização de 02/12/2026 para o híbrido. Março/2027 cobre vendas privadas domésticas a taxas integrais. A CBS aplicável, a elegibilidade efetiva, a comprovação dos créditos e as guias oficiais precisam de conferência. Tratamentos especiais, sublimites e previdência concomitante podem deixar parcelas em aberto. [Cobertura e exemplos parciais](QUICK_CALCULATOR_04.md)

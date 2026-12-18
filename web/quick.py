@@ -4,24 +4,26 @@ from django import forms
 from django.shortcuts import render
 from django.views.decorators.http import require_http_methods
 
-from parameters import quick
+from parameters import quick, quarter
 from parameters.catalog import CatalogError
 from parameters.services import PERIOD
 from simulation.quick import simulate_quick
 from tax.services import PAYROLL
 from tax.traditional import history_window
 from web import group_form, hybrid_form
+from web.company_form import CompanyForm
+from web.presumed import company_view, start_company
 from web.traditional_form import AmountField, MonthField, choice
 
 
 class QuickForm(forms.Form):
-    edition = forms.ChoiceField(choices=[(v, v) for v in (quick.REVISION, quick.GROUP_REVISION, quick.HYBRID_REVISION)], initial=quick.HYBRID_REVISION,
+    edition = forms.ChoiceField(choices=[(v, v) for v in (quick.REVISION, quick.GROUP_REVISION, quick.HYBRID_REVISION, quarter.EDITION)], initial=quarter.EDITION,
                                 widget=forms.HiddenInput, error_messages={"invalid_choice": "Reabra a edição atual da calculadora."})
     income = AmountField(label="Faturamento da empresa (R$)")
     unit = choice("Esse valor corresponde a", [("monthly", "Média mensal"), ("annual", "Total anual")], "monthly")
     regime = choice("Regime tributário atual", [
         ("traditional", "Simples Nacional tradicional"), ("hybrid", "Simples Híbrido · IBS e CBS regulares"),
-        ("presumed", "Lucro Presumido"), ("actual", "Lucro Real · futuro")], "traditional")
+        ("presumed", "Lucro Presumido"), ("actual", "Lucro Real trimestral")], "traditional")
     annex = choice("Anexo do Simples", [
         ("unknown", "Não sei informar"), ("I", "Anexo I · comércio"), ("III", "Anexo III · serviços"),
         ("II", "Anexo II · indústria"), ("IV", "Anexo IV · serviços"), ("V", "Anexo V · serviços"), ("factor", "Não sei o anexo · meu serviço está sujeito ao Fator R"),
@@ -57,7 +59,8 @@ class QuickForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.group_rows = []
-        self.current = not self.is_bound or self.data.get("edition") == quick.HYBRID_REVISION
+        self.current = not self.is_bound or self.data.get("edition") in (quick.HYBRID_REVISION, quarter.EDITION)
+        self.updated = not self.is_bound or self.data.get("edition") == quarter.EDITION
         self.with_groups = self.current or self.data.get("edition") == quick.GROUP_REVISION
         if self.with_groups:
             group_form.add_fields(self)
@@ -67,8 +70,11 @@ class QuickForm(forms.Form):
 
         if self.current:
             hybrid_form.attach(self)
-            from web.presumed_form import PresumedForm
-            self.fields["activity"] = PresumedForm.base_fields["activity"]
+            self.fields["activity"] = CompanyForm.base_fields["activity"]
+            if self.updated:
+                self.fields["hy_cbs_mode"].choices = [("assumed", "Taxa ordinária ou hipótese personalizada"),
+                                                      ("unknown", "Deixar CBS em aberto")]
+                self.fields["actual_accept"] = forms.BooleanField(required=False)
             self.fields["lp_accept"] = forms.BooleanField(required=False)
 
     def clean(self):
@@ -76,6 +82,8 @@ class QuickForm(forms.Form):
         if set(self.data) - (set(self.fields) | {"csrfmiddlewaretoken"}) or any(
                 len(values) != 1 for _, values in self.data.lists()):
             raise forms.ValidationError("Envie cada campo do formulário uma única vez.")
+        if self.updated and self.data.get("actual_accept") not in (None, "", "on", "yes"):
+            self.add_error("actual_accept", "Confirme as premissas do Lucro Real.")
         if self.with_groups:
             if self.data.get("group_ids", "") != ",".join(self.group_ids):
                 raise forms.ValidationError("Lista de grupos inválida, duplicada ou acima do limite de 12.")
@@ -87,6 +95,7 @@ class QuickForm(forms.Form):
         data = self.cleaned_data.copy()
         data.pop("activity", None)
         data.pop("lp_accept", None)
+        data.pop("actual_accept", None)
         if self.with_groups:
             data["groups"] = group_form.unpack(data, self.group_ids)
         data["history"] = {month: data.pop("month_" + month) for month in self.months}
@@ -97,17 +106,25 @@ class QuickForm(forms.Form):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def quick_view(request):
-    from web.presumed import presumed_view, start_presumed
-
-    if request.method == "POST" and request.POST.get("edition") == "rapida-05":
-        return presumed_view(request)
-    form = QuickForm(request.POST if request.method == "POST" else None)
+    post = request.POST if request.method == "POST" else None
+    if post is not None and (post.get("edition") == "rapida-05" or (
+            post.get("edition") == quarter.EDITION and post.get("regime") in ("actual", "presumed") and "annex" not in post)):
+        if post.get("switch") in ("traditional", "hybrid") and all(len(v) == 1 for _, v in post.lists()):
+            shared = {k: post.get(k, "") for k in ("income", "unit", "period", "activity")}
+            post = post.copy()
+            target = post["switch"]
+            post.clear()
+            post.update(dict(shared, regime=target, edition=quarter.EDITION, annex="unknown"))
+        else:
+            return company_view(request, post)
+    form = QuickForm(post)
     memory = None
     status = 200
     if form.is_bound:
         if form.is_valid():
-            if form.current and form.cleaned_data["regime"] == "presumed":
-                return start_presumed(request, form.cleaned_data)
+            if (form.current and form.cleaned_data["regime"] == "presumed"
+                    or form.updated and form.cleaned_data["regime"] == "actual"):
+                return start_company(request, form.cleaned_data)
             edited = group_form.edit_rows(form) if form.with_groups else None
             if edited is not None:
                 removed = form.cleaned_data["edit"]
@@ -125,6 +142,8 @@ def quick_view(request):
         assumptions = memory["assumptions"] if memory and "assumptions" in memory else quick.load_assumptions()
     except CatalogError as exc:
         return render(request, "web/quick.html", {"unavailable": str(exc)}, status=503)
+    if form.updated:
+        assumptions = dict(assumptions, hybrid=quarter.HYBRID_SCOPE)
     return render(request, "web/quick.html", dict(
         form=form, assumptions=assumptions, memory=memory,
         fields=[form[key] for key in ("income", "unit", "regime", "annex", "period")],

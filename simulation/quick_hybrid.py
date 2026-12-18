@@ -1,7 +1,7 @@
 """Monthly private domestic sales under a single regular IBS/CBS election."""
 from decimal import Decimal, localcontext
 
-from parameters import comparison, quick
+from parameters import comparison, quick, quarter
 from parameters.catalog import CatalogError
 from simulation.quick import SOFTWARE_HASH, resolve_revenues, simulate_quick
 from tax.credits import AccountError, account
@@ -216,13 +216,21 @@ def traditional_reference(base, regular, groups):
 
 
 def simulate_current(data):
+    updated = data["edition"] == quarter.EDITION
     base = {k:v for k,v in data.items() if not k.startswith("hy_") and k != "meaning"}
     base["edition"] = quick.GROUP_REVISION
+    def assumptions():
+        premises = quick.load_assumptions(quick.HYBRID_REVISION)
+        if updated:
+            return dict(premises, revision=quarter.EDITION, reviewed=quarter.REVIEWED,
+                        default_cbs=str(quarter.CBS), hybrid=quarter.HYBRID_SCOPE)
+        return premises
+
     if data["regime"] != "hybrid":
         result = simulate_quick(base)
-        result.update(inputs=data, software="quick-04.1")
+        result.update(inputs=data, software="quick-06.1" if updated else "quick-04.1")
         try:
-            result["assumptions"] = quick.load_assumptions(quick.HYBRID_REVISION)
+            result["assumptions"] = assumptions()
         except CatalogError as exc:
             return dict(state="Parâmetros indisponíveis", reasons=[str(exc)], inputs=data)
         result["editions"][quick.HYBRID_REVISION] = quick.HYBRID_DIGEST
@@ -232,18 +240,25 @@ def simulate_current(data):
                   validation="Pendente de homologação fiscal", state="Simulação híbrida parcial", reasons=[],
                   editions={quick.HYBRID_REVISION:quick.HYBRID_DIGEST}, hybrid_cases=[])
     try:
-        premises = memory["assumptions"] = quick.load_assumptions(quick.HYBRID_REVISION)
+        premises = memory["assumptions"] = assumptions()
         if data["period"].strftime("%Y-%m") != premises["qualified_period"] or not data["accepted"]:
             memory["reasons"].append("Selecione março de 2027 e aceite as premissas para calcular o cenário híbrido.")
             return memory
         rules = comparison.regular_rules(data["period"])
-        review = memory["rate_review"] = quick.load_regular_review()
-        if review["extends"] != comparison.REVISION or review["cbs_applicable"] != rules["cbs_applicable"]:
-            raise CatalogError("Revisão da taxa regular incompatível.")
-        memory["editions"][quick.REGULAR_REVIEW] = quick.REVIEW_DIGEST
-        memory["editions"][comparison.REVISION] = comparison.RULE_HASH
-        memory["sources"] = rules["sources"]
-        cbs, origin = comparison.cbs_rate(rules, data["hy_cbs"] if data["hy_cbs"] is not None else Decimal(premises["default_cbs"]), data["hy_cbs_mode"] != "unknown")
+        if updated:
+            cbs, origin = quarter.cbs_rate(data["hy_cbs"], data["hy_cbs_mode"] == "unknown")
+            memory.update(rate_review=quarter.REGULAR, software="quick-06.1",
+                          sources=rules["sources"])
+            memory["editions"][quarter.EDITION] = quarter.digest(("parameters/quarter.py",))
+            memory["editions"][comparison.REVISION] = comparison.RULE_HASH
+        else:
+            review = memory["rate_review"] = quick.load_regular_review()
+            if review["extends"] != comparison.REVISION or review["cbs_applicable"] != rules["cbs_applicable"]:
+                raise CatalogError("Revisão da taxa regular incompatível.")
+            memory["editions"][quick.REGULAR_REVIEW] = quick.REVIEW_DIGEST
+            memory["editions"][comparison.REVISION] = comparison.RULE_HASH
+            memory["sources"] = rules["sources"]
+            cbs, origin = comparison.cbs_rate(rules, data["hy_cbs"] if data["hy_cbs"] is not None else Decimal(premises["default_cbs"]), data["hy_cbs_mode"] != "unknown")
         rates = cbs, Decimal(rules["ibs_state"]), Decimal(rules["ibs_city"])
         memory.update(cbs_percent=cbs, cbs_origin=origin, ibs_state=rates[1], ibs_city=rates[2],
                       option=option_status(data,rules), meaning=data["meaning"] or "fiscal")

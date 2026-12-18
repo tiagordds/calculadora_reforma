@@ -130,8 +130,24 @@ summary { cursor: pointer; color: var(--green); font-weight: 650; padding-block:
     .intro { gap: 2.25rem; }
     .options { gap: 1.5rem; }
 }
-.quick-entry:has(#id_regime option:checked:not([value="presumed"])) .presumed-entry,
-.quick-entry:has(#id_regime option[value="presumed"]:checked) .field:has(#id_annex),
-.quick-entry:has(#id_regime option[value="presumed"]:checked) > fieldset ~ :not(.quick-submit) {
+.quick-entry:has(#id_regime option:checked:not([value="presumed"], [value="actual"])) .presumed-entry,
+.quick-entry:has(#id_regime option:is([value="presumed"], [value="actual"]):checked) .field:has(#id_annex),
+.quick-entry:has(#id_regime option:is([value="presumed"], [value="actual"]):checked) > fieldset ~ :not(.quick-submit) {
     display: none;
 }
+
+.quick-entry:has(#id_regime option[value="actual"]:checked) .lp-terms,
+.quick-entry:has(#id_regime option[value="presumed"]:checked) .actual-terms,
+.profit-form:has(#id_mode option:checked:not([value="margin"])) .margin-entry,
+.profit-form:has(#id_mode option:checked:not([value="accounting"])) .accounting-entry,
+.profit-form:has(#id_mode option:checked:not([value="build"])) .build-entry,
+.profit-form:has(#id_mode option[value="margin"]:checked) .adjustment-entry { display: none; }
+.profit-form input, .profit-form select, .profit-form button { max-width: 100%; }
+.profit-form .field input[type=checkbox] { width: auto; }
+.profit-form .action { margin-block: 1rem; }
+.profit-form details { overflow-wrap: anywhere; }
+.profit-form .switch { display: flex; flex-wrap: wrap; gap: .75rem; }
+.profit-form .switch button { padding: .6rem; font: inherit; color: var(--green); cursor: pointer; }
+.profit-result { overflow-wrap: anywhere; }
+.profit-result details { margin-block: .8rem; }
+.profit-result .amounts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
