@@ -1,5 +1,7 @@
 # Plataforma de simulação e planejamento tributário
 
+[CÓDIGO] Em **Simulação rápida → Comparar os quatro enquadramentos**, informe uma vez a receita mensal ou anual, a atividade e a competência. Os cartões de março de 2027 mostram as parcelas conhecidas do Simples tradicional, Simples híbrido, Lucro Presumido e Lucro Real trimestral. O formulário permite refinar a mesma empresa sem cadastro. [Abrir comparador local](http://127.0.0.1:8005/simular/comparar/) · [Convenções, exemplos e replay](docs/QUICK_COMPARISON.md)
+
 [CÓDIGO] Em `/simular/`, selecione **Lucro Real trimestral**, informe o faturamento, a atividade e março de 2027 e aceite as premissas. A primeira estimativa mostra três margens hipotéticas. Refine pelo resultado contábil ou por custos e despesas e informe os saldos fiscais de cada tributo. [Exemplos e limites](docs/QUICK_CALCULATOR_06.md)
 
 [CÓDIGO] Em `/simular/`, a opção Lucro Presumido estima IRPJ e CSLL do primeiro trimestre de 2027, a provisão mensal e os tributos de março. Informe faturamento e atividade para começar. [Cobertura, exemplos e refinamento](docs/QUICK_CALCULATOR_05.md)

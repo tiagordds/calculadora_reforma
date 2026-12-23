@@ -1,5 +1,7 @@
 # Especificação do produto
 
+[CÓDIGO] A partir de uma entrada econômica comum, o gestor pode comparar os quatro enquadramentos em março de 2027, consultar a origem do preço e da receita de cada regime e substituir estimativas por dados próprios. As parcelas conhecidas aparecem por cenário. A cesta de IBS/CBS identifica expressamente seu perímetro. [Jornada e critérios de equivalência](QUICK_COMPARISON.md)
+
 [CÓDIGO] Para planejar o Lucro Real trimestral, o gestor vê as sensibilidades por margem e pode substituí-las pelo resultado contábil ajustado ou pela formação simplificada. O cálculo indica separadamente quanto depende dos saldos fiscais anteriores. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
 
 [CÓDIGO] A empresa ordinária pode estimar o Lucro Presumido com faturamento, atividade e competência, e substituir a média pelos meses reais mantendo os demais dados. [Cobertura tributária e jornada](QUICK_CALCULATOR_05.md)

@@ -10,6 +10,7 @@
 <main class="container operation traditional">
     <h1>Simulação rápida</h1>
     <p class="lead">Estime os tributos a partir do faturamento e refine os dados da empresa.</p>
+    <p class="detail-links"><a href="{% url 'regimes' %}">Comparar os quatro enquadramentos</a></p>
     {% if unavailable %}<h2>Parâmetros indisponíveis</h2><p>{{ unavailable }}</p>{% else %}
     {% if form.errors %}
     <section class="result"><h2 tabindex="-1" autofocus>Revise os dados do formulário</h2>

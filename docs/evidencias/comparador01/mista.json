@@ -1,0 +1,2482 @@
+{
+  "edition": "comparador-01",
+  "period": "2027-03",
+  "quarter": [
+    "2027-01",
+    "2027-03"
+  ],
+  "inputs": {
+    "income": "100000",
+    "unit": "monthly",
+    "activity": "mixed",
+    "period": "2027-03-01",
+    "accepted": true,
+    "cbs_rate": null,
+    "cbs_unknown": false,
+    "purchases": null,
+    "payroll": null,
+    "ordinary_payroll": false,
+    "employees": null,
+    "individuals": null,
+    "rat": "",
+    "fap": null,
+    "third_parties": null,
+    "edition": "rapida-06",
+    "eligibility": "",
+    "mode": "margin",
+    "margin": null,
+    "accounting": null,
+    "no_adjustments": false,
+    "comparison_edition": "comparador-01",
+    "traditional_rbt": null,
+    "hybrid_rbt": null,
+    "standing": "",
+    "hy_option": "unknown",
+    "single_jan": null,
+    "single_feb": null,
+    "single_mar": null,
+    "single_base": null,
+    "single_exclusion": null,
+    "g1_activity": "commerce",
+    "g1_description": "",
+    "g1_average": "60000",
+    "g1_annual": null,
+    "g1_jan": null,
+    "g1_feb": null,
+    "g1_mar": null,
+    "g1_base": null,
+    "g1_exclusion": null,
+    "g2_activity": "service",
+    "g2_description": "",
+    "g2_average": "40000",
+    "g2_annual": null,
+    "g2_jan": null,
+    "g2_feb": null,
+    "g2_mar": null,
+    "g2_base": null,
+    "g2_exclusion": null,
+    "g3_activity": "",
+    "g3_description": "",
+    "g3_average": null,
+    "g3_annual": null,
+    "g3_jan": null,
+    "g3_feb": null,
+    "g3_mar": null,
+    "g3_base": null,
+    "g3_exclusion": null,
+    "g4_activity": "",
+    "g4_description": "",
+    "g4_average": null,
+    "g4_annual": null,
+    "g4_jan": null,
+    "g4_feb": null,
+    "g4_mar": null,
+    "g4_base": null,
+    "g4_exclusion": null,
+    "g5_activity": "",
+    "g5_description": "",
+    "g5_average": null,
+    "g5_annual": null,
+    "g5_jan": null,
+    "g5_feb": null,
+    "g5_mar": null,
+    "g5_base": null,
+    "g5_exclusion": null,
+    "g6_activity": "",
+    "g6_description": "",
+    "g6_average": null,
+    "g6_annual": null,
+    "g6_jan": null,
+    "g6_feb": null,
+    "g6_mar": null,
+    "g6_base": null,
+    "g6_exclusion": null,
+    "g7_activity": "",
+    "g7_description": "",
+    "g7_average": null,
+    "g7_annual": null,
+    "g7_jan": null,
+    "g7_feb": null,
+    "g7_mar": null,
+    "g7_base": null,
+    "g7_exclusion": null,
+    "g8_activity": "",
+    "g8_description": "",
+    "g8_average": null,
+    "g8_annual": null,
+    "g8_jan": null,
+    "g8_feb": null,
+    "g8_mar": null,
+    "g8_base": null,
+    "g8_exclusion": null,
+    "g9_activity": "",
+    "g9_description": "",
+    "g9_average": null,
+    "g9_annual": null,
+    "g9_jan": null,
+    "g9_feb": null,
+    "g9_mar": null,
+    "g9_base": null,
+    "g9_exclusion": null,
+    "g10_activity": "",
+    "g10_description": "",
+    "g10_average": null,
+    "g10_annual": null,
+    "g10_jan": null,
+    "g10_feb": null,
+    "g10_mar": null,
+    "g10_base": null,
+    "g10_exclusion": null,
+    "g11_activity": "",
+    "g11_description": "",
+    "g11_average": null,
+    "g11_annual": null,
+    "g11_jan": null,
+    "g11_feb": null,
+    "g11_mar": null,
+    "g11_base": null,
+    "g11_exclusion": null,
+    "g12_activity": "",
+    "g12_description": "",
+    "g12_average": null,
+    "g12_annual": null,
+    "g12_jan": null,
+    "g12_feb": null,
+    "g12_mar": null,
+    "g12_base": null,
+    "g12_exclusion": null,
+    "ibs_credit": "0",
+    "ibs_opening": null,
+    "ibs_adjustment": null,
+    "ibs_reversal": null,
+    "cbs_credit": "2500.00",
+    "cbs_opening": null,
+    "cbs_adjustment": null,
+    "cbs_reversal": null,
+    "icms_net": null,
+    "icms_base": null,
+    "icms_rate": null,
+    "icms_credit": null,
+    "iss_net": null,
+    "iss_base": null,
+    "iss_rate": null,
+    "iss_credit": null,
+    "ipi_net": null,
+    "ipi_base": null,
+    "ipi_rate": null,
+    "ipi_credit": null,
+    "other_income": null,
+    "sold": null,
+    "operating": null,
+    "financial": null,
+    "other_expenses": null,
+    "wages": null,
+    "charges": null,
+    "tax_expense": null,
+    "irpj_add": null,
+    "irpj_exclude": null,
+    "irpj_opening": null,
+    "csll_add": null,
+    "csll_exclude": null,
+    "csll_opening": null,
+    "single_annex": "",
+    "single_traditional": null,
+    "g1_annex": "",
+    "g1_traditional": null,
+    "g2_annex": "factor",
+    "g2_traditional": null,
+    "g3_annex": "",
+    "g3_traditional": null,
+    "g4_annex": "",
+    "g4_traditional": null,
+    "g5_annex": "",
+    "g5_traditional": null,
+    "g6_annex": "",
+    "g6_traditional": null,
+    "g7_annex": "",
+    "g7_traditional": null,
+    "g8_annex": "",
+    "g8_traditional": null,
+    "g9_annex": "",
+    "g9_traditional": null,
+    "g10_annex": "",
+    "g10_traditional": null,
+    "g11_annex": "",
+    "g11_traditional": null,
+    "g12_annex": "",
+    "g12_traditional": null,
+    "lp_eligibility": "hypothetical",
+    "lp_prior_income": null,
+    "lp_prior_months": null,
+    "lp_additions": null,
+    "lp_additions_unknown": false,
+    "local_status": "",
+    "employer_profile": "",
+    "fs_wages": "336000",
+    "fs_pro_labore": "0",
+    "fs_cpp": "0",
+    "fs_fgts": "0",
+    "traditional_2026-02": null,
+    "hybrid_2026-02": null,
+    "traditional_2026-03": null,
+    "hybrid_2026-03": null,
+    "traditional_2026-04": null,
+    "hybrid_2026-04": null,
+    "traditional_2026-05": null,
+    "hybrid_2026-05": null,
+    "traditional_2026-06": null,
+    "hybrid_2026-06": null,
+    "traditional_2026-07": null,
+    "hybrid_2026-07": null,
+    "traditional_2026-08": null,
+    "hybrid_2026-08": null,
+    "traditional_2026-09": null,
+    "hybrid_2026-09": null,
+    "traditional_2026-10": null,
+    "hybrid_2026-10": null,
+    "traditional_2026-11": null,
+    "hybrid_2026-11": null,
+    "traditional_2026-12": null,
+    "hybrid_2026-12": null,
+    "traditional_2027-01": null,
+    "hybrid_2027-01": null
+  },
+  "software_sha256": "ecc236b90da9f3f0d5a9707651905caefbe1d81e64d58ad4a93d0bf9c4ec3fd2",
+  "convention": "Receita por competência, após devoluções, cancelamentos e descontos incondicionais, com ICMS ou ISS próprios e sem IBS, CBS ou IPI cobrados por fora. Mesmo volume por atividade nas quatro trajetórias.",
+  "scope": "Receitas ordinárias declaradas.",
+  "rounding": "Síntese mensal e cesta regular em centavos por componente, metade para cima. As memórias individuais conservam valores analíticos e arredondamento próprios.",
+  "history_assumption": "Média nominal estimada separadamente em cada trajetória até informar a janela fiscal própria.",
+  "groups": [
+    {
+      "id": "g1",
+      "activity": "commerce",
+      "description": "",
+      "annex": "I",
+      "fiscal": "60000",
+      "fiscal_origin": "média estimada",
+      "price": "66300.00",
+      "base": "60000",
+      "base_origin": "Derivada",
+      "exclusion": null,
+      "exclusion_origin": "Hipótese aceita de base máxima",
+      "traditional": "66300.00",
+      "traditional_origin": "Mesmo volume e preço · receita fiscal mais débitos de IBS e CBS, ao centavo por grupo",
+      "same_price": true
+    },
+    {
+      "id": "g2",
+      "activity": "service",
+      "description": "",
+      "annex": "factor",
+      "fiscal": "40000",
+      "fiscal_origin": "média estimada",
+      "price": "44200.00",
+      "base": "40000",
+      "base_origin": "Derivada",
+      "exclusion": null,
+      "exclusion_origin": "Hipótese aceita de base máxima",
+      "traditional": "44200.00",
+      "traditional_origin": "Mesmo volume e preço · receita fiscal mais débitos de IBS e CBS, ao centavo por grupo",
+      "same_price": true
+    }
+  ],
+  "same_march_price": true,
+  "cards": [
+    {
+      "regime": "traditional",
+      "title": "Simples Nacional tradicional",
+      "cases": [
+        {
+          "label": "Fator R · Anexo III",
+          "parts": {
+            "DAS": "11610.24"
+          },
+          "subtotal": "11610.24"
+        }
+      ],
+      "completeness": "Completa por cenário",
+      "technical": "Sucesso",
+      "nature": "Estimativa condicional",
+      "eligibility": "A confirmar",
+      "coverage": "Os tributos abrangidos estão na composição do DAS. Previdência patronal externa ao DAS não aplicável neste recorte.",
+      "pending": []
+    },
+    {
+      "regime": "hybrid",
+      "title": "Simples Nacional híbrido",
+      "cases": [
+        {
+          "label": "Fator R · Anexo III",
+          "parts": {
+            "DAS remanescente": "8821.08",
+            "IBS líquido": "100.00",
+            "CBS líquido": "7900.00"
+          },
+          "subtotal": "16821.08"
+        }
+      ],
+      "completeness": "Bruta e após créditos no recorte",
+      "technical": "Sucesso",
+      "nature": "Cenário hipotético",
+      "eligibility": "Situação da opção desconhecida",
+      "coverage": "IBS e CBS têm contas externas ao DAS remanescente. Previdência patronal externa ao DAS não aplicável neste recorte.",
+      "pending": []
+    },
+    {
+      "regime": "presumed",
+      "title": "Lucro Presumido",
+      "cases": [
+        {
+          "label": "Provisão conhecida e obrigações líquidas de março",
+          "subtotal": "12440.00"
+        }
+      ],
+      "completeness": "Parcial",
+      "technical": "Sucesso",
+      "nature": "Estimativa condicional",
+      "eligibility": "Hipotética",
+      "coverage": "Fora da incidência no recorte declarado · IPI.",
+      "pending": [
+        "ICMS depende da incidência e apuração local ou por produto.",
+        "ISS depende da incidência e apuração local ou por produto.",
+        "Contribuições patronais de março em aberto."
+      ]
+    },
+    {
+      "regime": "actual",
+      "title": "Lucro Real trimestral",
+      "cases": [
+        {
+          "label": "Margem hipotética de 10%",
+          "parts": {
+            "Provisão após compensações · parcelas conhecidas": null,
+            "Obrigações identificadas de março": "8000.00"
+          },
+          "subtotal": "8000.00",
+          "before_monthly": "2400.00"
+        },
+        {
+          "label": "Margem hipotética de 20%",
+          "parts": {
+            "Provisão após compensações · parcelas conhecidas": null,
+            "Obrigações identificadas de março": "8000.00"
+          },
+          "subtotal": "8000.00",
+          "before_monthly": "4800.00"
+        },
+        {
+          "label": "Margem hipotética de 30%",
+          "parts": {
+            "Provisão após compensações · parcelas conhecidas": null,
+            "Obrigações identificadas de março": "8000.00"
+          },
+          "subtotal": "8000.00",
+          "before_monthly": "8200.00"
+        }
+      ],
+      "completeness": "Parcial",
+      "technical": "Sucesso",
+      "nature": "Cenário hipotético",
+      "eligibility": "A confirmar",
+      "coverage": "Fora da incidência no recorte declarado · IPI.",
+      "pending": [
+        "Contribuições patronais de março em aberto.",
+        "ICMS depende da incidência e apuração local ou por produto.",
+        "ISS depende da incidência e apuração local ou por produto.",
+        "Informe os saldos fiscais anteriores separadamente. Use zero para declarar inexistência."
+      ]
+    }
+  ],
+  "basket": {
+    "rows": [
+      {
+        "label": "Simples híbrido",
+        "values": {
+          "IBS": "100.00",
+          "CBS": "7900.00"
+        },
+        "subtotal": "8000.00"
+      },
+      {
+        "label": "Lucro Presumido",
+        "values": {
+          "IBS": "100.00",
+          "CBS": "7900.00"
+        },
+        "subtotal": "8000.00"
+      },
+      {
+        "label": "Lucro Real",
+        "values": {
+          "IBS": "100.00",
+          "CBS": "7900.00"
+        },
+        "subtotal": "8000.00"
+      }
+    ],
+    "period": "2027-03",
+    "taxes": [
+      "IBS",
+      "CBS"
+    ],
+    "excluded": "DAS, tributos sobre o lucro, ICMS, ISS, IPI e contribuições patronais.",
+    "basis": "Valores líquidos após créditos"
+  },
+  "producers": {
+    "traditional": {
+      "inputs": {
+        "edition": "rapida-06",
+        "income": "100000",
+        "unit": "monthly",
+        "regime": "traditional",
+        "annex": "mixed",
+        "period": "2027-03-01",
+        "accepted": true,
+        "revenue": null,
+        "local_status": "",
+        "employer_profile": "",
+        "rat_percent": "",
+        "employee_base": null,
+        "individual_base": null,
+        "meaning": "",
+        "hy_month": null,
+        "hy_average": null,
+        "hy_cbs_mode": "",
+        "hy_iss": null,
+        "hy_cbs": null,
+        "hy_base_mode": "",
+        "hy_base": null,
+        "hy_exclusion": null,
+        "hy_reference": "",
+        "hy_option": "",
+        "hy_request": null,
+        "hy_cancel": null,
+        "hy_credit_mode": "",
+        "hy_purchase": null,
+        "hy_purchase_base": null,
+        "hy_supplier": "",
+        "hy_sensitivity": null,
+        "hy_cbs_assessed": null,
+        "hy_cbs_credit": null,
+        "hy_cbs_opening": null,
+        "hy_cbs_adjustment": null,
+        "hy_cbs_reversal": null,
+        "hy_ibs_assessed": null,
+        "hy_ibs_credit": null,
+        "hy_ibs_opening": null,
+        "hy_ibs_adjustment": null,
+        "hy_ibs_reversal": null,
+        "hy_month_2026-02": null,
+        "hy_month_2026-03": null,
+        "hy_month_2026-04": null,
+        "hy_month_2026-05": null,
+        "hy_month_2026-06": null,
+        "hy_month_2026-07": null,
+        "hy_month_2026-08": null,
+        "hy_month_2026-09": null,
+        "hy_month_2026-10": null,
+        "hy_month_2026-11": null,
+        "hy_month_2026-12": null,
+        "hy_month_2027-01": null,
+        "groups": [
+          {
+            "id": "g1",
+            "annex": "I",
+            "description": "",
+            "treatment": "ordinary",
+            "revenue": "66300.00",
+            "origin": "Mesmo volume e preço · receita fiscal mais débitos de IBS e CBS, ao centavo por grupo"
+          },
+          {
+            "id": "g2",
+            "annex": "factor",
+            "description": "",
+            "treatment": "ordinary",
+            "revenue": "44200.00",
+            "origin": "Mesmo volume e preço · receita fiscal mais débitos de IBS e CBS, ao centavo por grupo"
+          }
+        ],
+        "history": {
+          "2026-02": null,
+          "2026-03": null,
+          "2026-04": null,
+          "2026-05": null,
+          "2026-06": null,
+          "2026-07": null,
+          "2026-08": null,
+          "2026-09": null,
+          "2026-10": null,
+          "2026-11": null,
+          "2026-12": null,
+          "2027-01": null
+        },
+        "payroll": {
+          "wages": "336000",
+          "pro_labore": "0",
+          "cpp": "0",
+          "fgts": "0"
+        }
+      },
+      "software": "quick-06.1",
+      "software_sha256": "b69bdacea396d91d366eb46124c1fe7916fb79e5f0bfbce9a88ea45275d19391",
+      "engines": [],
+      "input_origins": {
+        "edition": "revisão fixada pelo servidor",
+        "income": "informada",
+        "unit": "informada",
+        "regime": "informada",
+        "annex": "informada",
+        "period": "informada",
+        "accepted": "informada",
+        "revenue": "desconhecida",
+        "local_status": "hipótese do recorte",
+        "employer_profile": "desconhecida",
+        "rat_percent": "desconhecida",
+        "employee_base": "desconhecida",
+        "individual_base": "desconhecida",
+        "groups": "informada"
+      },
+      "payroll_origins": {
+        "wages": "informada",
+        "pro_labore": "informada",
+        "cpp": "informada",
+        "fgts": "informada"
+      },
+      "history_input_origins": {
+        "2026-02": "desconhecida",
+        "2026-03": "desconhecida",
+        "2026-04": "desconhecida",
+        "2026-05": "desconhecida",
+        "2026-06": "desconhecida",
+        "2026-07": "desconhecida",
+        "2026-08": "desconhecida",
+        "2026-09": "desconhecida",
+        "2026-10": "desconhecida",
+        "2026-11": "desconhecida",
+        "2026-12": "desconhecida",
+        "2027-01": "desconhecida"
+      },
+      "editions": {
+        "rapida-03": "f92c8da557b42c029409c0c03477f6a59dab3d216d75f6b0bc3b98ac48715a69",
+        "sn-services-01": "c2a4a48becc5ba21d4b1f57a4b2c9adb12c8a7a869da762199bee3c34a68e948",
+        "sn-03-02": "f96807afcc2d8899b74a13d62be7f52438672b1e0836ed9985cd452f9bb6f6d8",
+        "sn-retail-2027-01": "ad66937ec83bfd3c177dc1101ced8524373e98e215aa41c93788e4685cc3e9ec",
+        "sn-quick-2027-02": "aa271a64b714391e5cec896e2c63a44d2f0eb580fa4f9b6171eb711cb86b8ddc",
+        "rapida-04": "1c6cbb19643f0f219356fef2ca8943a9eeae47945b3493b25bb401cd74c0ff4d"
+      },
+      "sources": {
+        "national": {
+          "activity": [
+            "LC 123/2006, art. 18, §§ 5º-D, IV, 5º-M e 24–26",
+            "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+          ],
+          "history": [
+            "Res. CGSN 140/2018, arts. 21–22, 25–26 e 45-A, com alterações da Res. 190/2026",
+            "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832"
+          ],
+          "exceptions": [
+            "Res. CGSN 140/2018, art. 21, parágrafo único e art. 26, §§ 2º, 3º e 7º",
+            "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278"
+          ],
+          "transition": [
+            "LC 214/2025, anexos XX e XXII, redação da LC 227/2026, quadros 2027–28",
+            "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          ],
+          "tables": [
+            "Res. CGSN 196/2026, arts. 2º–8º e anexos III e V da Res. 140, DOU de 24/11/2026, seção 1, pp. 38–42",
+            "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+          ]
+        },
+        "retail": {
+          "base": {
+            "prior_sublimit": {
+              "device": "Portaria CGSN 54/2025, art. 1º, sublimite de ICMS e ISS em 2026",
+              "url": "https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx?id=94c10cc2-7eb5-4ef0-bfb2-5479e72caff8"
+            },
+            "table": {
+              "device": "LC 214/2025, Anexo XVIII, Anexo I, tabela de 2027–28",
+              "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-anexo-pl.pdf"
+            },
+            "limits": {
+              "device": "LC 123/2006, arts. 3º, 13-A, 18 e 20",
+              "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+            },
+            "regulation": {
+              "device": "Res. CGSN 140/2018, arts. 2º, 9º, 12, 16, 21–22, 24 e 45-A/B, redação da Res. 190/2026",
+              "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832"
+            }
+          },
+          "table": "Res. CGSN 196/2026, art. 3º, Anexo I, DOU 24/11/2026, seção 1, p. 39",
+          "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719",
+          "base_revision": "sn-03-02",
+          "base_sha256": "f96807afcc2d8899b74a13d62be7f52438672b1e0836ed9985cd452f9bb6f6d8",
+          "consulted": "2026-11-27",
+          "validity": [
+            "2027-01-01",
+            "2028-12-31"
+          ]
+        },
+        "expansion": {
+          "tables": [
+            "Resolução CGSN 196/2026, DOU 24/11/2026, seção 1, pp. 39–42, quadros 2027–28",
+            "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+          ],
+          "activity": [
+            "LC 123, arts. 3º, 13, 13-A, 18 §§ 4º e 5º-C e anexos I–V",
+            "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+          ],
+          "limits": [
+            "Res. CGSN 140, arts. 9–12 e 21–24, redação aplicável a 2027",
+            "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278"
+          ],
+          "payroll": [
+            "Lei 8.212, art. 22, I a III",
+            "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm"
+          ],
+          "payroll_scope": [
+            "IN RFB 2110/2022, arts. 170–171",
+            "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=126687"
+          ],
+          "rat": [
+            "Lei 8.212, art. 22, II, e Decreto 3.048/1999, arts. 202 e 202-A, grau de risco e ajuste do estabelecimento",
+            "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm"
+          ]
+        }
+      },
+      "scenarios": [],
+      "reasons": [],
+      "state": "Estimativa condicional",
+      "eligibility": "Elegibilidade não confirmada",
+      "validation": "Pendente de homologação fiscal",
+      "guide": null,
+      "rounding": "Decimal, 34 dígitos, metade para cima ao centavo e mínimo positivo de R$ 0,01.",
+      "nature": "Estimativa condicional",
+      "completeness": "Completa por cenário",
+      "assumptions": {
+        "revision": "rapida-06",
+        "qualified_period": "2027-03",
+        "reviewed": "2026-12-12",
+        "scope": "Empresa ao menos no 14º mês, optante do Simples Nacional em março de 2027. Receita nacional por competência, com tratamento identificado por grupo. Considere o limite anual da empresa, inclusive proporcional no ano da abertura. Para estimar o DAS integral, o ICMS ou ISS e o IBS devem estar no DAS, sem impedimento vigente. Considere uma única situação territorial de sublimite para os grupos.",
+        "exclusions": "Exclui MEI, exportações, retenção de ISS, substituição tributária, monofasia, benefícios, imunidades, valores fixos e ajustes de caixa. Na indústria, considere venda de produtos de fabricação própria com a partilha integral de IPI do Anexo II.",
+        "estimate": "Usar a média para março e para cada mês da janela sem valor informado. Cada receita real substitui a estimativa daquele mês.",
+        "projection": "Doze repetições do DAS mensal exibido se faturamento, histórico, alíquota, enquadramento, partilha e demais condições permanecerem iguais.",
+        "distribution": "Informe em reais as receitas de março de cada grupo. A média não distribui a receita entre grupos.",
+        "default_cbs": "10.4",
+        "sensitivities": [
+          "0",
+          "25",
+          "50"
+        ],
+        "hybrid": "Opção empresarial simulada e vendas privadas ordinárias a taxas integrais. A média estima a receita fiscal do histórico híbrido. Informe receita sem IBS e CBS ou preço final. CBS incidente de 10,4% após transição, salvo hipótese personalizada. Base máxima com exclusões zero e créditos em aberto até o refinamento."
+      },
+      "history": {
+        "series": {
+          "2026-02": "100000",
+          "2026-03": "100000",
+          "2026-04": "100000",
+          "2026-05": "100000",
+          "2026-06": "100000",
+          "2026-07": "100000",
+          "2026-08": "100000",
+          "2026-09": "100000",
+          "2026-10": "100000",
+          "2026-11": "100000",
+          "2026-12": "100000",
+          "2027-01": "100000"
+        },
+        "origins": {
+          "2026-02": "estimada",
+          "2026-03": "estimada",
+          "2026-04": "estimada",
+          "2026-05": "estimada",
+          "2026-06": "estimada",
+          "2026-07": "estimada",
+          "2026-08": "estimada",
+          "2026-09": "estimada",
+          "2026-10": "estimada",
+          "2026-11": "estimada",
+          "2026-12": "estimada",
+          "2027-01": "estimada"
+        },
+        "total": "1200000",
+        "known_months": 0,
+        "origin": "estimada",
+        "average": "100000",
+        "revenue": "110500.00",
+        "revenue_origin": "soma dos grupos informados"
+      },
+      "legal_parameters": {
+        "origin": "oficial",
+        "start": "2027-01-01",
+        "end": "2028-12-31",
+        "consulted": "2026-11-24",
+        "sublimit": "3600000",
+        "zero_rate_basis": "1.00",
+        "threshold": "0.28",
+        "annual_limit": "4800000",
+        "expansion_consulted": "2026-12-01"
+      },
+      "group_reconciliation": {
+        "known": "110500.00",
+        "summed": true,
+        "mismatch": false,
+        "screening_revenue": "110500.00"
+      },
+      "known_calendar_revenue": {
+        "2026": "1100000",
+        "2027": "210500.00"
+      },
+      "rate_basis": "1200000",
+      "company_cases": [
+        {
+          "branch": "III",
+          "groups": [
+            {
+              "id": "g1",
+              "description": "",
+              "revenue": "66300.00",
+              "annex": "I",
+              "annex_origin": "informada sob condição",
+              "complete": true,
+              "pending": [],
+              "band": {
+                "number": 4,
+                "above": "720000.00",
+                "through": "1800000.00",
+                "nominal": "10.70",
+                "deduction": "22500.00",
+                "shares": {
+                  "IRPJ": "5.50",
+                  "CSLL": "3.50",
+                  "CPP": "42.00",
+                  "ICMS": "33.50",
+                  "CBS": "15.33",
+                  "IBS": "0.17"
+                }
+              },
+              "effective": "8.825",
+              "amounts": {
+                "numerator": "105900.00",
+                "effective_percent": "8.82500",
+                "gross": "5850.9750",
+                "monthly": "5850.98",
+                "rows": [
+                  {
+                    "tax": "IRPJ",
+                    "share": "5.50",
+                    "effective_percent": "0.485375",
+                    "exact": "321.803625",
+                    "displayed": "321.80"
+                  },
+                  {
+                    "tax": "CSLL",
+                    "share": "3.50",
+                    "effective_percent": "0.308875",
+                    "exact": "204.784125",
+                    "displayed": "204.78"
+                  },
+                  {
+                    "tax": "CPP",
+                    "share": "42.00",
+                    "effective_percent": "3.7065",
+                    "exact": "2457.409500",
+                    "displayed": "2457.41"
+                  },
+                  {
+                    "tax": "ICMS",
+                    "share": "33.50",
+                    "effective_percent": "2.956375",
+                    "exact": "1960.076625",
+                    "displayed": "1960.08"
+                  },
+                  {
+                    "tax": "CBS",
+                    "share": "15.33",
+                    "effective_percent": "1.3528725",
+                    "exact": "896.9544675",
+                    "displayed": "896.95"
+                  },
+                  {
+                    "tax": "IBS",
+                    "share": "0.17",
+                    "effective_percent": "0.0150025",
+                    "exact": "9.9466575",
+                    "displayed": "9.95"
+                  }
+                ],
+                "sum_displayed": "5850.97",
+                "residue": "-0.01"
+              },
+              "calculated_total": "5850.98",
+              "covered_percent": "8.825007541478129713423831070889894"
+            },
+            {
+              "id": "g2",
+              "description": "",
+              "revenue": "44200.00",
+              "annex": "III",
+              "annex_origin": "derivada do Fator R sob as condições informadas",
+              "complete": true,
+              "pending": [],
+              "band": {
+                "number": 4,
+                "above": "720000",
+                "through": "1800000",
+                "nominal": "16",
+                "deduction": "35640",
+                "shares": {
+                  "IRPJ": "4",
+                  "CSLL": "3.5",
+                  "CBS": "16.41",
+                  "CPP": "43.4",
+                  "ISS": "32.5",
+                  "IBS": "0.19"
+                }
+              },
+              "effective": "13.03",
+              "amounts": {
+                "numerator": "156360",
+                "effective_percent": "13.0300",
+                "gross": "5759.26",
+                "monthly": "5759.26",
+                "rows": [
+                  {
+                    "tax": "IRPJ",
+                    "share": "4",
+                    "effective_percent": "0.5212",
+                    "exact": "230.3704",
+                    "displayed": "230.37"
+                  },
+                  {
+                    "tax": "CSLL",
+                    "share": "3.5",
+                    "effective_percent": "0.45605",
+                    "exact": "201.5741",
+                    "displayed": "201.57"
+                  },
+                  {
+                    "tax": "CBS",
+                    "share": "16.41",
+                    "effective_percent": "2.138223",
+                    "exact": "945.094566",
+                    "displayed": "945.09"
+                  },
+                  {
+                    "tax": "CPP",
+                    "share": "43.4",
+                    "effective_percent": "5.65502",
+                    "exact": "2499.51884",
+                    "displayed": "2499.52"
+                  },
+                  {
+                    "tax": "ISS",
+                    "share": "32.5",
+                    "effective_percent": "4.23475",
+                    "exact": "1871.7595",
+                    "displayed": "1871.76"
+                  },
+                  {
+                    "tax": "IBS",
+                    "share": "0.19",
+                    "effective_percent": "0.024757",
+                    "exact": "10.942594",
+                    "displayed": "10.94"
+                  }
+                ],
+                "sum_displayed": "5759.25",
+                "residue": "-0.01",
+                "iss_capped": false
+              },
+              "calculated_total": "5759.26",
+              "covered_percent": "13.03"
+            }
+          ],
+          "amounts": {
+            "gross": "11610.2350",
+            "monthly": "11610.24",
+            "rows": [
+              {
+                "tax": "IRPJ",
+                "exact": "552.174025",
+                "displayed": "552.17"
+              },
+              {
+                "tax": "CSLL",
+                "exact": "406.358225",
+                "displayed": "406.36"
+              },
+              {
+                "tax": "CPP",
+                "exact": "4956.928340",
+                "displayed": "4956.93"
+              },
+              {
+                "tax": "ICMS",
+                "exact": "1960.076625",
+                "displayed": "1960.08"
+              },
+              {
+                "tax": "CBS",
+                "exact": "1842.0490335",
+                "displayed": "1842.05"
+              },
+              {
+                "tax": "IBS",
+                "exact": "20.8892515",
+                "displayed": "20.89"
+              },
+              {
+                "tax": "ISS",
+                "exact": "1871.7595",
+                "displayed": "1871.76"
+              }
+            ],
+            "sum_displayed": "11610.24",
+            "residue": "0.00",
+            "activity_residue": "0.00"
+          },
+          "das": "11610.24",
+          "total": "11610.24",
+          "complete": true,
+          "annual": "139322.88",
+          "percent": "10.50700452488687782805429864253394"
+        }
+      ],
+      "missing_payroll": [],
+      "fs12": "336000",
+      "factor": {
+        "ratio": "0.28",
+        "percent": "28.00",
+        "threshold": "0.28",
+        "payroll_threshold": "336000.00",
+        "rule": "FS12 dividida pela RBT12r (art. 26, § 7º, III).",
+        "annex": "III"
+      },
+      "rbt12r": "1200000",
+      "external": null
+    },
+    "hybrid": {
+      "inputs": {
+        "edition": "rapida-06",
+        "income": "100000",
+        "unit": "monthly",
+        "regime": "hybrid",
+        "annex": "mixed",
+        "period": "2027-03-01",
+        "accepted": true,
+        "revenue": null,
+        "local_status": "",
+        "employer_profile": "",
+        "rat_percent": "",
+        "employee_base": null,
+        "individual_base": null,
+        "meaning": "fiscal",
+        "hy_month": null,
+        "hy_average": null,
+        "hy_cbs_mode": "assumed",
+        "hy_iss": null,
+        "hy_cbs": null,
+        "hy_base_mode": "",
+        "hy_base": null,
+        "hy_exclusion": null,
+        "hy_reference": "",
+        "hy_option": "unknown",
+        "hy_request": null,
+        "hy_cancel": null,
+        "hy_credit_mode": "declared",
+        "hy_purchase": null,
+        "hy_purchase_base": null,
+        "hy_supplier": "",
+        "hy_sensitivity": null,
+        "hy_cbs_assessed": null,
+        "hy_cbs_credit": "2500.00",
+        "hy_cbs_opening": null,
+        "hy_cbs_adjustment": null,
+        "hy_cbs_reversal": null,
+        "hy_ibs_assessed": null,
+        "hy_ibs_credit": "0",
+        "hy_ibs_opening": null,
+        "hy_ibs_adjustment": null,
+        "hy_ibs_reversal": null,
+        "hy_month_2026-02": null,
+        "hy_month_2026-03": null,
+        "hy_month_2026-04": null,
+        "hy_month_2026-05": null,
+        "hy_month_2026-06": null,
+        "hy_month_2026-07": null,
+        "hy_month_2026-08": null,
+        "hy_month_2026-09": null,
+        "hy_month_2026-10": null,
+        "hy_month_2026-11": null,
+        "hy_month_2026-12": null,
+        "hy_month_2027-01": null,
+        "groups": [
+          {
+            "id": "g1",
+            "annex": "I",
+            "description": "",
+            "treatment": "ordinary",
+            "revenue": "60000",
+            "origin": "média estimada"
+          },
+          {
+            "id": "g2",
+            "annex": "factor",
+            "description": "",
+            "treatment": "ordinary",
+            "revenue": "40000",
+            "origin": "média estimada"
+          }
+        ],
+        "history": {
+          "2026-02": null,
+          "2026-03": null,
+          "2026-04": null,
+          "2026-05": null,
+          "2026-06": null,
+          "2026-07": null,
+          "2026-08": null,
+          "2026-09": null,
+          "2026-10": null,
+          "2026-11": null,
+          "2026-12": null,
+          "2027-01": null
+        },
+        "payroll": {
+          "wages": "336000",
+          "pro_labore": "0",
+          "cpp": "0",
+          "fgts": "0"
+        },
+        "hy_base_g1": null,
+        "hy_exclusion_g1": null,
+        "hy_base_g2": null,
+        "hy_exclusion_g2": null
+      },
+      "software": "quick-06.1",
+      "software_sha256": "b69bdacea396d91d366eb46124c1fe7916fb79e5f0bfbce9a88ea45275d19391",
+      "engines": [],
+      "guide": null,
+      "nature": "Cenário hipotético",
+      "completeness": "Bruta e após créditos no recorte",
+      "eligibility": "Situação da opção desconhecida",
+      "validation": "Pendente de homologação fiscal",
+      "state": "Estimativa bruta híbrida",
+      "reasons": [],
+      "editions": {
+        "rapida-04": "1c6cbb19643f0f219356fef2ca8943a9eeae47945b3493b25bb401cd74c0ff4d",
+        "rapida-06": "9c271c3cafabaae6bc016ca842967ab30456998fa6e61cb18eb76eca5c620565",
+        "comparison-04-02": "6ec3232f39a16389140c2f13434424b2d17184a2ca4dea5a79cd080aa6522b5e",
+        "rapida-03": "f92c8da557b42c029409c0c03477f6a59dab3d216d75f6b0bc3b98ac48715a69",
+        "sn-services-01": "c2a4a48becc5ba21d4b1f57a4b2c9adb12c8a7a869da762199bee3c34a68e948",
+        "sn-03-02": "f96807afcc2d8899b74a13d62be7f52438672b1e0836ed9985cd452f9bb6f6d8",
+        "sn-retail-2027-01": "ad66937ec83bfd3c177dc1101ced8524373e98e215aa41c93788e4685cc3e9ec",
+        "sn-quick-2027-02": "aa271a64b714391e5cec896e2c63a44d2f0eb580fa4f9b6171eb711cb86b8ddc"
+      },
+      "hybrid_cases": [
+        {
+          "branch": "III",
+          "groups": [
+            {
+              "id": "g1",
+              "annex": "I",
+              "band": {
+                "number": 4,
+                "above": "720000.00",
+                "through": "1800000.00",
+                "nominal": "10.70",
+                "deduction": "22500.00",
+                "shares": {
+                  "IRPJ": "5.50",
+                  "CSLL": "3.50",
+                  "CPP": "42.00",
+                  "ICMS": "33.50",
+                  "CBS": "15.33",
+                  "IBS": "0.17"
+                }
+              },
+              "annex_origin": "informada sob condição",
+              "iss_capped": null,
+              "removed_rows": [
+                {
+                  "tax": "CBS",
+                  "share": "15.33",
+                  "effective_percent": "1.3528725",
+                  "exact": "811.7235",
+                  "displayed": "811.72"
+                },
+                {
+                  "tax": "IBS",
+                  "share": "0.17",
+                  "effective_percent": "0.0150025",
+                  "exact": "9.0015",
+                  "displayed": "9.00"
+                }
+              ],
+              "pending": [],
+              "retained": {
+                "rows": [
+                  {
+                    "tax": "IRPJ",
+                    "share": "5.50",
+                    "effective_percent": "0.485375",
+                    "exact": "291.2250",
+                    "displayed": "291.23"
+                  },
+                  {
+                    "tax": "CSLL",
+                    "share": "3.50",
+                    "effective_percent": "0.308875",
+                    "exact": "185.3250",
+                    "displayed": "185.33"
+                  },
+                  {
+                    "tax": "CPP",
+                    "share": "42.00",
+                    "effective_percent": "3.7065",
+                    "exact": "2223.9000",
+                    "displayed": "2223.90"
+                  },
+                  {
+                    "tax": "ICMS",
+                    "share": "33.50",
+                    "effective_percent": "2.956375",
+                    "exact": "1773.8250",
+                    "displayed": "1773.83"
+                  }
+                ],
+                "exact": "4474.2750",
+                "displayed": "4474.28",
+                "effective_percent": "7.457125",
+                "global_percent": "8.82500",
+                "residue": "0.01"
+              }
+            },
+            {
+              "id": "g2",
+              "annex": "III",
+              "band": {
+                "number": 4,
+                "above": "720000",
+                "through": "1800000",
+                "nominal": "16",
+                "deduction": "35640",
+                "shares": {
+                  "IRPJ": "4",
+                  "CSLL": "3.5",
+                  "CBS": "16.41",
+                  "CPP": "43.4",
+                  "ISS": "32.5",
+                  "IBS": "0.19"
+                }
+              },
+              "annex_origin": "derivada do Fator R sob as condições informadas",
+              "iss_capped": false,
+              "removed_rows": [
+                {
+                  "tax": "CBS",
+                  "share": "16.41",
+                  "effective_percent": "2.138223",
+                  "exact": "855.2892",
+                  "displayed": "855.29"
+                },
+                {
+                  "tax": "IBS",
+                  "share": "0.19",
+                  "effective_percent": "0.024757",
+                  "exact": "9.9028",
+                  "displayed": "9.90"
+                }
+              ],
+              "pending": [],
+              "retained": {
+                "rows": [
+                  {
+                    "tax": "IRPJ",
+                    "share": "4",
+                    "effective_percent": "0.5212",
+                    "exact": "208.48",
+                    "displayed": "208.48"
+                  },
+                  {
+                    "tax": "CSLL",
+                    "share": "3.5",
+                    "effective_percent": "0.45605",
+                    "exact": "182.42",
+                    "displayed": "182.42"
+                  },
+                  {
+                    "tax": "CPP",
+                    "share": "43.4",
+                    "effective_percent": "5.65502",
+                    "exact": "2262.008",
+                    "displayed": "2262.01"
+                  },
+                  {
+                    "tax": "ISS",
+                    "share": "32.5",
+                    "effective_percent": "4.23475",
+                    "exact": "1693.9",
+                    "displayed": "1693.90"
+                  }
+                ],
+                "exact": "4346.808",
+                "displayed": "4346.81",
+                "effective_percent": "10.86702",
+                "global_percent": "13.0300",
+                "residue": "0.00"
+              }
+            }
+          ],
+          "retained": {
+            "rows": [
+              {
+                "tax": "IRPJ",
+                "exact": "499.7050",
+                "displayed": "499.71"
+              },
+              {
+                "tax": "CSLL",
+                "exact": "367.7450",
+                "displayed": "367.75"
+              },
+              {
+                "tax": "CPP",
+                "exact": "4485.9080",
+                "displayed": "4485.91"
+              },
+              {
+                "tax": "ICMS",
+                "exact": "1773.8250",
+                "displayed": "1773.83"
+              },
+              {
+                "tax": "ISS",
+                "exact": "1693.9",
+                "displayed": "1693.90"
+              }
+            ],
+            "exact": "8821.0830",
+            "displayed": "8821.08",
+            "residue": "0.02"
+          },
+          "das": "8821.0830",
+          "accounts": {
+            "ibs": {
+              "debit": "100.00",
+              "opening": "0",
+              "adjustment": "0",
+              "reversal": "0",
+              "appropriated": "0",
+              "available": "0",
+              "used": "0",
+              "net": "100.00",
+              "closing": "0",
+              "extinguished": null,
+              "remaining": null,
+              "reconciliation_required": false,
+              "assessed": null,
+              "credit_origin": "apropriação empresarial declarada"
+            },
+            "cbs": {
+              "debit": "10400.0",
+              "opening": "0",
+              "adjustment": "0",
+              "reversal": "0",
+              "appropriated": "2500.00",
+              "available": "2500.00",
+              "used": "2500.00",
+              "net": "7900.00",
+              "closing": "0.00",
+              "extinguished": null,
+              "remaining": null,
+              "reconciliation_required": false,
+              "assessed": null,
+              "credit_origin": "apropriação empresarial declarada"
+            }
+          },
+          "territorial_pending": false,
+          "gross": "19321.0830",
+          "net": "16821.0830",
+          "sensitivities": [
+            {
+              "percent": "0",
+              "credits": {
+                "ibs": "0.00",
+                "cbs": "0.0"
+              },
+              "obligation": "19321.0830"
+            },
+            {
+              "percent": "25",
+              "credits": {
+                "ibs": "25.00",
+                "cbs": "2600.0"
+              },
+              "obligation": "16696.0830"
+            },
+            {
+              "percent": "50",
+              "credits": {
+                "ibs": "50.00",
+                "cbs": "5200.0"
+              },
+              "obligation": "14071.0830"
+            }
+          ],
+          "price": "110500.00",
+          "external": "0",
+          "gross_percent": "17.48514298642533936651583710407240",
+          "covered_gross": "19321.0830",
+          "covered_net": "16821.0830"
+        }
+      ],
+      "assumptions": {
+        "revision": "rapida-06",
+        "qualified_period": "2027-03",
+        "reviewed": "2026-12-12",
+        "scope": "Empresa ao menos no 14º mês, optante do Simples Nacional em março de 2027. Receita nacional por competência, com tratamento identificado por grupo. Considere o limite anual da empresa, inclusive proporcional no ano da abertura. Para estimar o DAS integral, o ICMS ou ISS e o IBS devem estar no DAS, sem impedimento vigente. Considere uma única situação territorial de sublimite para os grupos.",
+        "exclusions": "Exclui MEI, exportações, retenção de ISS, substituição tributária, monofasia, benefícios, imunidades, valores fixos e ajustes de caixa. Na indústria, considere venda de produtos de fabricação própria com a partilha integral de IPI do Anexo II.",
+        "estimate": "Usar a média para março e para cada mês da janela sem valor informado. Cada receita real substitui a estimativa daquele mês.",
+        "projection": "Doze repetições do DAS mensal exibido se faturamento, histórico, alíquota, enquadramento, partilha e demais condições permanecerem iguais.",
+        "distribution": "Informe em reais as receitas de março de cada grupo. A média não distribui a receita entre grupos.",
+        "default_cbs": "10.4",
+        "sensitivities": [
+          "0",
+          "25",
+          "50"
+        ],
+        "hybrid": "Opção empresarial simulada e vendas privadas ordinárias a taxas integrais. A média estima a receita fiscal do histórico híbrido. Informe receita sem IBS e CBS ou preço final. CBS incidente de 10,4% após transição, salvo hipótese personalizada. Base máxima com exclusões zero e créditos em aberto até o refinamento."
+      },
+      "rate_review": {
+        "revision": "regular-quick-2027-02",
+        "reviewed": "2026-12-12",
+        "qualified_period": "2027-03",
+        "reference_percent": "10.5",
+        "reduction_points": "0.1",
+        "cbs_applicable": "10.4",
+        "ibs_state": "0.05",
+        "ibs_city": "0.05",
+        "scope": "Operações privadas ordinárias, sem lei específica divergente, redução ou regime especial.",
+        "resolution": "https://legis.senado.gov.br/norma/44612226",
+        "law": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+      },
+      "sources": {
+        "regular": {
+          "device": "LC 214/2025 compilada, arts. 12, 14, 27, 41–53, 344, 347 e 349",
+          "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+        },
+        "option": {
+          "device": "Res. CGSN 186/2026 com a redação da Res. 194/2026, primeiro semestre de 2027",
+          "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-194-de-25-de-setembro-de-2026-735097948"
+        },
+        "simples": {
+          "device": "Res. CGSN 140, redação da 190, arts. 2º, 21–22-A, 40-C–E, 45-A/B",
+          "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832"
+        },
+        "reference": {
+          "device": "AVS 1/2026, cálculo de referência em tramitação",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176221"
+        },
+        "amendment": {
+          "device": "Res. CGSN 196/2026, arts. 2º, 3º e 8º. Res. 140, art. 40-D, § 2º",
+          "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+        }
+      },
+      "cbs_percent": "10.4",
+      "cbs_origin": "Derivada da Resolução 61/2026 e da LC 214, arts. 14 e 347",
+      "ibs_state": "0.05",
+      "ibs_city": "0.05",
+      "option": {
+        "status": "Situação da opção desconhecida",
+        "active": null,
+        "start": null,
+        "first_term_end": null,
+        "cancellation_window": null,
+        "new_option_start": "2027-07-01",
+        "new_cancellation_window": [
+          "2027-05-01",
+          "2027-05-31"
+        ],
+        "new_option_status": "Janela aberta, sujeita ao enquadramento e à situação da empresa no Portal.",
+        "can_cancel_on_decision": null,
+        "return_start": null,
+        "return_status": "Retorno depende de confirmar ressarcimentos no ano corrente e anterior.",
+        "continuation": "A escolha persiste nos semestres seguintes até renúncia válida."
+      },
+      "meaning": "fiscal",
+      "regular": {
+        "g1": {
+          "value": "60000",
+          "exclusion": "0",
+          "revenue": "60000",
+          "price": "66300.00",
+          "base": "60000",
+          "cbs": "6240.0",
+          "ibs": "60.00",
+          "pending": [],
+          "state": "30.00",
+          "city": "30.00",
+          "debit": "6300.00",
+          "ibs_rounding_residue": "0.00",
+          "base_origin": "derivada",
+          "id": "g1",
+          "description": "",
+          "annex_input": "I",
+          "value_origin": "média estimada",
+          "exclusion_origin": "hipótese de base máxima"
+        },
+        "g2": {
+          "value": "40000",
+          "exclusion": "0",
+          "revenue": "40000",
+          "price": "44200.00",
+          "base": "40000",
+          "cbs": "4160.0",
+          "ibs": "40.00",
+          "pending": [],
+          "state": "20.00",
+          "city": "20.00",
+          "debit": "4200.00",
+          "ibs_rounding_residue": "0.00",
+          "base_origin": "derivada",
+          "id": "g2",
+          "description": "",
+          "annex_input": "factor",
+          "value_origin": "média estimada",
+          "exclusion_origin": "hipótese de base máxima"
+        }
+      },
+      "hybrid_history": {
+        "series": {
+          "2026-02": "100000",
+          "2026-03": "100000",
+          "2026-04": "100000",
+          "2026-05": "100000",
+          "2026-06": "100000",
+          "2026-07": "100000",
+          "2026-08": "100000",
+          "2026-09": "100000",
+          "2026-10": "100000",
+          "2026-11": "100000",
+          "2026-12": "100000",
+          "2027-01": "100000"
+        },
+        "origins": {
+          "2026-02": "estimada",
+          "2026-03": "estimada",
+          "2026-04": "estimada",
+          "2026-05": "estimada",
+          "2026-06": "estimada",
+          "2026-07": "estimada",
+          "2026-08": "estimada",
+          "2026-09": "estimada",
+          "2026-10": "estimada",
+          "2026-11": "estimada",
+          "2026-12": "estimada",
+          "2027-01": "estimada"
+        },
+        "total": "1200000",
+        "known_months": 0,
+        "origin": "estimada",
+        "average": "100000"
+      },
+      "mismatch": false,
+      "acquisitions": {
+        "potential_cost": null,
+        "purchase_base": null,
+        "supplier": "unknown",
+        "estimated_credit": null
+      },
+      "legal_parameters": {
+        "origin": "oficial",
+        "start": "2027-01-01",
+        "end": "2028-12-31",
+        "consulted": "2026-11-24",
+        "sublimit": "3600000",
+        "zero_rate_basis": "1.00",
+        "threshold": "0.28",
+        "annual_limit": "4800000",
+        "expansion_consulted": "2026-12-01"
+      },
+      "das_sources": {
+        "national": {
+          "activity": [
+            "LC 123/2006, art. 18, §§ 5º-D, IV, 5º-M e 24–26",
+            "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+          ],
+          "history": [
+            "Res. CGSN 140/2018, arts. 21–22, 25–26 e 45-A, com alterações da Res. 190/2026",
+            "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832"
+          ],
+          "exceptions": [
+            "Res. CGSN 140/2018, art. 21, parágrafo único e art. 26, §§ 2º, 3º e 7º",
+            "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278"
+          ],
+          "transition": [
+            "LC 214/2025, anexos XX e XXII, redação da LC 227/2026, quadros 2027–28",
+            "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+          ],
+          "tables": [
+            "Res. CGSN 196/2026, arts. 2º–8º e anexos III e V da Res. 140, DOU de 24/11/2026, seção 1, pp. 38–42",
+            "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+          ]
+        },
+        "retail": {
+          "base": {
+            "prior_sublimit": {
+              "device": "Portaria CGSN 54/2025, art. 1º, sublimite de ICMS e ISS em 2026",
+              "url": "https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx?id=94c10cc2-7eb5-4ef0-bfb2-5479e72caff8"
+            },
+            "table": {
+              "device": "LC 214/2025, Anexo XVIII, Anexo I, tabela de 2027–28",
+              "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-anexo-pl.pdf"
+            },
+            "limits": {
+              "device": "LC 123/2006, arts. 3º, 13-A, 18 e 20",
+              "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+            },
+            "regulation": {
+              "device": "Res. CGSN 140/2018, arts. 2º, 9º, 12, 16, 21–22, 24 e 45-A/B, redação da Res. 190/2026",
+              "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832"
+            }
+          },
+          "table": "Res. CGSN 196/2026, art. 3º, Anexo I, DOU 24/11/2026, seção 1, p. 39",
+          "url": "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719",
+          "base_revision": "sn-03-02",
+          "base_sha256": "f96807afcc2d8899b74a13d62be7f52438672b1e0836ed9985cd452f9bb6f6d8",
+          "consulted": "2026-11-27",
+          "validity": [
+            "2027-01-01",
+            "2028-12-31"
+          ]
+        },
+        "expansion": {
+          "tables": [
+            "Resolução CGSN 196/2026, DOU 24/11/2026, seção 1, pp. 39–42, quadros 2027–28",
+            "https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-196-de-16-de-novembro-de-2026-745832719"
+          ],
+          "activity": [
+            "LC 123, arts. 3º, 13, 13-A, 18 §§ 4º e 5º-C e anexos I–V",
+            "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+          ],
+          "limits": [
+            "Res. CGSN 140, arts. 9–12 e 21–24, redação aplicável a 2027",
+            "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278"
+          ],
+          "payroll": [
+            "Lei 8.212, art. 22, I a III",
+            "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm"
+          ],
+          "payroll_scope": [
+            "IN RFB 2110/2022, arts. 170–171",
+            "https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=126687"
+          ],
+          "rat": [
+            "Lei 8.212, art. 22, II, e Decreto 3.048/1999, arts. 202 e 202-A, grau de risco e ajuste do estabelecimento",
+            "https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm"
+          ]
+        }
+      },
+      "fiscal_groups": [
+        {
+          "id": "g1",
+          "annex": "I",
+          "description": "",
+          "treatment": "ordinary",
+          "revenue": "60000",
+          "origin": "média estimada"
+        },
+        {
+          "id": "g2",
+          "annex": "factor",
+          "description": "",
+          "treatment": "ordinary",
+          "revenue": "40000",
+          "origin": "média estimada"
+        }
+      ],
+      "rbt12r": "1200000",
+      "regular_validity": [
+        "2027-01-01",
+        "2028-12-31"
+      ],
+      "consulted": "2026-12-12",
+      "factor": {
+        "ratio": "0.28",
+        "percent": "28.00",
+        "threshold": "0.28",
+        "payroll_threshold": "336000.00",
+        "rule": "FS12 dividida pela RBT12r (art. 26, § 7º, III).",
+        "annex": "III"
+      },
+      "fs12": "336000",
+      "known_calendar_revenue": {
+        "2026": "1100000",
+        "2027": "200000"
+      },
+      "rate_basis": "1200000",
+      "external": null
+    },
+    "presumed": {
+      "edition": "rapida-06",
+      "software_sha256": "96b1f288efd389743a06e946059fb649d4df6d1622f9623b13823a35f150cf35",
+      "inputs": {
+        "income": "100000",
+        "unit": "monthly",
+        "activity": "mixed",
+        "period": "2027-03-01",
+        "accepted": true,
+        "cbs_rate": null,
+        "cbs_unknown": false,
+        "purchases": null,
+        "payroll": null,
+        "ordinary_payroll": false,
+        "employees": null,
+        "individuals": null,
+        "rat": "",
+        "fap": null,
+        "third_parties": null,
+        "edition": "rapida-06",
+        "regime": "presumed",
+        "eligibility": "hypothetical",
+        "prior_income": null,
+        "prior_months": null,
+        "additions": null,
+        "additions_unknown": false,
+        "single_jan": null,
+        "single_feb": null,
+        "single_mar": null,
+        "single_price": null,
+        "single_base": null,
+        "single_exclusion": null,
+        "g1_activity": "commerce",
+        "g1_description": "",
+        "g1_average": "60000",
+        "g1_annual": null,
+        "g1_jan": null,
+        "g1_feb": null,
+        "g1_mar": null,
+        "g1_price": null,
+        "g1_base": null,
+        "g1_exclusion": null,
+        "g2_activity": "service",
+        "g2_description": "",
+        "g2_average": "40000",
+        "g2_annual": null,
+        "g2_jan": null,
+        "g2_feb": null,
+        "g2_mar": null,
+        "g2_price": null,
+        "g2_base": null,
+        "g2_exclusion": null,
+        "g3_activity": "",
+        "g3_description": "",
+        "g3_average": null,
+        "g3_annual": null,
+        "g3_jan": null,
+        "g3_feb": null,
+        "g3_mar": null,
+        "g3_price": null,
+        "g3_base": null,
+        "g3_exclusion": null,
+        "g4_activity": "",
+        "g4_description": "",
+        "g4_average": null,
+        "g4_annual": null,
+        "g4_jan": null,
+        "g4_feb": null,
+        "g4_mar": null,
+        "g4_price": null,
+        "g4_base": null,
+        "g4_exclusion": null,
+        "g5_activity": "",
+        "g5_description": "",
+        "g5_average": null,
+        "g5_annual": null,
+        "g5_jan": null,
+        "g5_feb": null,
+        "g5_mar": null,
+        "g5_price": null,
+        "g5_base": null,
+        "g5_exclusion": null,
+        "g6_activity": "",
+        "g6_description": "",
+        "g6_average": null,
+        "g6_annual": null,
+        "g6_jan": null,
+        "g6_feb": null,
+        "g6_mar": null,
+        "g6_price": null,
+        "g6_base": null,
+        "g6_exclusion": null,
+        "g7_activity": "",
+        "g7_description": "",
+        "g7_average": null,
+        "g7_annual": null,
+        "g7_jan": null,
+        "g7_feb": null,
+        "g7_mar": null,
+        "g7_price": null,
+        "g7_base": null,
+        "g7_exclusion": null,
+        "g8_activity": "",
+        "g8_description": "",
+        "g8_average": null,
+        "g8_annual": null,
+        "g8_jan": null,
+        "g8_feb": null,
+        "g8_mar": null,
+        "g8_price": null,
+        "g8_base": null,
+        "g8_exclusion": null,
+        "g9_activity": "",
+        "g9_description": "",
+        "g9_average": null,
+        "g9_annual": null,
+        "g9_jan": null,
+        "g9_feb": null,
+        "g9_mar": null,
+        "g9_price": null,
+        "g9_base": null,
+        "g9_exclusion": null,
+        "g10_activity": "",
+        "g10_description": "",
+        "g10_average": null,
+        "g10_annual": null,
+        "g10_jan": null,
+        "g10_feb": null,
+        "g10_mar": null,
+        "g10_price": null,
+        "g10_base": null,
+        "g10_exclusion": null,
+        "g11_activity": "",
+        "g11_description": "",
+        "g11_average": null,
+        "g11_annual": null,
+        "g11_jan": null,
+        "g11_feb": null,
+        "g11_mar": null,
+        "g11_price": null,
+        "g11_base": null,
+        "g11_exclusion": null,
+        "g12_activity": "",
+        "g12_description": "",
+        "g12_average": null,
+        "g12_annual": null,
+        "g12_jan": null,
+        "g12_feb": null,
+        "g12_mar": null,
+        "g12_price": null,
+        "g12_base": null,
+        "g12_exclusion": null,
+        "ibs_credit": "0",
+        "ibs_opening": null,
+        "ibs_adjustment": null,
+        "ibs_reversal": null,
+        "cbs_credit": "2500.00",
+        "cbs_opening": null,
+        "cbs_adjustment": null,
+        "cbs_reversal": null,
+        "icms_net": null,
+        "icms_base": null,
+        "icms_rate": null,
+        "icms_credit": null,
+        "iss_net": null,
+        "iss_base": null,
+        "iss_rate": null,
+        "iss_credit": null,
+        "ipi_net": null,
+        "ipi_base": null,
+        "ipi_rate": null,
+        "ipi_credit": null
+      },
+      "sources": {
+        "income": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm",
+        "quarter": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm",
+        "csll": "https://www.planalto.gov.br/ccivil_03/leis/l7689.htm",
+        "threshold": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm",
+        "uplift": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm",
+        "consumption": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+        "cbs": "https://legis.senado.gov.br/norma/44612226"
+      },
+      "pending": [
+        "ICMS depende da incidência e apuração local ou por produto.",
+        "ISS depende da incidência e apuração local ou por produto.",
+        "Contribuições patronais de março em aberto."
+      ],
+      "engines": [],
+      "state": "Estimativa parcial",
+      "parameters": {
+        "period": "2027-03",
+        "reviewed": "2026-12-07",
+        "threshold": "1250000",
+        "irpj": "0.15",
+        "surtax": "0.10",
+        "surtax_limit": "60000",
+        "csll": "0.09",
+        "irpj_uplift": "0.20",
+        "ibs_state_percent": "0.05",
+        "ibs_city_percent": "0.05",
+        "rounding": "Centavo, metade para cima no tributo consolidado e na provisão."
+      },
+      "eligibility": "Hipotética",
+      "cbs_origin": "Derivada da Resolução 61/2026 e da LC 214, arts. 14 e 347",
+      "rate_review": {
+        "revision": "regular-quick-2027-02",
+        "reviewed": "2026-12-12",
+        "qualified_period": "2027-03",
+        "reference_percent": "10.5",
+        "reduction_points": "0.1",
+        "cbs_applicable": "10.4",
+        "ibs_state": "0.05",
+        "ibs_city": "0.05",
+        "scope": "Operações privadas ordinárias, sem lei específica divergente, redução ou regime especial.",
+        "resolution": "https://legis.senado.gov.br/norma/44612226",
+        "law": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+      },
+      "profit": {
+        "groups": [
+          {
+            "id": "g1",
+            "description": "",
+            "activity": "commerce",
+            "months": [
+              "60000",
+              "60000",
+              "60000"
+            ],
+            "origins": [
+              "média estimada",
+              "média estimada",
+              "média estimada"
+            ],
+            "quarter": "180000",
+            "regular_base": "60000",
+            "debits": {
+              "base": "60000",
+              "cbs": "6240.0",
+              "ibs": "60.00",
+              "state": "30.00",
+              "city": "30.00",
+              "debit": "6300.00",
+              "ibs_rounding_residue": "0.00"
+            },
+            "price": "66300.00",
+            "fiscal_revenue": "60000",
+            "exclusion": null,
+            "base_origin": "Derivada",
+            "price_origin": "Derivado",
+            "excess": "0",
+            "irpj_coefficient": "0.08",
+            "csll_coefficient": "0.12",
+            "irpj_base": "14400.0000",
+            "ordinary_csll_base": "21600.00"
+          },
+          {
+            "id": "g2",
+            "description": "",
+            "activity": "service",
+            "months": [
+              "40000",
+              "40000",
+              "40000"
+            ],
+            "origins": [
+              "média estimada",
+              "média estimada",
+              "média estimada"
+            ],
+            "quarter": "120000",
+            "regular_base": "40000",
+            "debits": {
+              "base": "40000",
+              "cbs": "4160.0",
+              "ibs": "40.00",
+              "state": "20.00",
+              "city": "20.00",
+              "debit": "4200.00",
+              "ibs_rounding_residue": "0.00"
+            },
+            "price": "44200.00",
+            "fiscal_revenue": "40000",
+            "exclusion": null,
+            "base_origin": "Derivada",
+            "price_origin": "Derivado",
+            "excess": "0",
+            "irpj_coefficient": "0.32",
+            "csll_coefficient": "0.32",
+            "irpj_base": "38400.0000",
+            "ordinary_csll_base": "38400.00"
+          }
+        ],
+        "revenue": "300000",
+        "excess": 0,
+        "irpj_base": "52800.0000",
+        "csll_base": "60000.00",
+        "irpj": "7920.00",
+        "additional": "0.00",
+        "csll": "5400.00",
+        "total": "13320.00",
+        "monthly": "4440.00",
+        "known_monthly": "4440.00"
+      },
+      "march": "100000",
+      "annual_projection": "53280.00",
+      "accounts": {
+        "IBS": {
+          "debit": "100.00",
+          "opening": "0",
+          "adjustment": "0",
+          "reversal": "0",
+          "appropriated": "0",
+          "available": "0",
+          "used": "0",
+          "net": "100.00",
+          "closing": "0",
+          "extinguished": null,
+          "remaining": null,
+          "reconciliation_required": false
+        },
+        "CBS": {
+          "debit": "10400.00",
+          "opening": "0",
+          "adjustment": "0",
+          "reversal": "0",
+          "appropriated": "2500.00",
+          "available": "2500.00",
+          "used": "2500.00",
+          "net": "7900.00",
+          "closing": "0.00",
+          "extinguished": null,
+          "remaining": null,
+          "reconciliation_required": false
+        }
+      },
+      "sensitivity": {
+        "IBS": [
+          "100.00",
+          "75.00",
+          "50.00"
+        ],
+        "CBS": [
+          "10400.00",
+          "7800.00",
+          "5200.00"
+        ]
+      },
+      "regular_base": "100000",
+      "cbs_rate": "10.4",
+      "territorial": {
+        "ICMS": {
+          "debit": null,
+          "due": null,
+          "closing": null
+        },
+        "ISS": {
+          "debit": null,
+          "due": null,
+          "closing": null
+        }
+      },
+      "payroll": null,
+      "known": "12440.00",
+      "effective": "12.44"
+    },
+    "actual": {
+      "inputs": {
+        "income": "100000",
+        "unit": "monthly",
+        "activity": "mixed",
+        "period": "2027-03-01",
+        "accepted": true,
+        "cbs_rate": null,
+        "cbs_unknown": false,
+        "purchases": null,
+        "payroll": null,
+        "ordinary_payroll": false,
+        "employees": null,
+        "individuals": null,
+        "rat": "",
+        "fap": null,
+        "third_parties": null,
+        "edition": "rapida-06",
+        "regime": "actual",
+        "eligibility": "",
+        "mode": "margin",
+        "margin": null,
+        "accounting": null,
+        "no_adjustments": false,
+        "single_jan": null,
+        "single_feb": null,
+        "single_mar": null,
+        "single_price": null,
+        "single_base": null,
+        "single_exclusion": null,
+        "g1_activity": "commerce",
+        "g1_description": "",
+        "g1_average": "60000",
+        "g1_annual": null,
+        "g1_jan": null,
+        "g1_feb": null,
+        "g1_mar": null,
+        "g1_price": null,
+        "g1_base": null,
+        "g1_exclusion": null,
+        "g2_activity": "service",
+        "g2_description": "",
+        "g2_average": "40000",
+        "g2_annual": null,
+        "g2_jan": null,
+        "g2_feb": null,
+        "g2_mar": null,
+        "g2_price": null,
+        "g2_base": null,
+        "g2_exclusion": null,
+        "g3_activity": "",
+        "g3_description": "",
+        "g3_average": null,
+        "g3_annual": null,
+        "g3_jan": null,
+        "g3_feb": null,
+        "g3_mar": null,
+        "g3_price": null,
+        "g3_base": null,
+        "g3_exclusion": null,
+        "g4_activity": "",
+        "g4_description": "",
+        "g4_average": null,
+        "g4_annual": null,
+        "g4_jan": null,
+        "g4_feb": null,
+        "g4_mar": null,
+        "g4_price": null,
+        "g4_base": null,
+        "g4_exclusion": null,
+        "g5_activity": "",
+        "g5_description": "",
+        "g5_average": null,
+        "g5_annual": null,
+        "g5_jan": null,
+        "g5_feb": null,
+        "g5_mar": null,
+        "g5_price": null,
+        "g5_base": null,
+        "g5_exclusion": null,
+        "g6_activity": "",
+        "g6_description": "",
+        "g6_average": null,
+        "g6_annual": null,
+        "g6_jan": null,
+        "g6_feb": null,
+        "g6_mar": null,
+        "g6_price": null,
+        "g6_base": null,
+        "g6_exclusion": null,
+        "g7_activity": "",
+        "g7_description": "",
+        "g7_average": null,
+        "g7_annual": null,
+        "g7_jan": null,
+        "g7_feb": null,
+        "g7_mar": null,
+        "g7_price": null,
+        "g7_base": null,
+        "g7_exclusion": null,
+        "g8_activity": "",
+        "g8_description": "",
+        "g8_average": null,
+        "g8_annual": null,
+        "g8_jan": null,
+        "g8_feb": null,
+        "g8_mar": null,
+        "g8_price": null,
+        "g8_base": null,
+        "g8_exclusion": null,
+        "g9_activity": "",
+        "g9_description": "",
+        "g9_average": null,
+        "g9_annual": null,
+        "g9_jan": null,
+        "g9_feb": null,
+        "g9_mar": null,
+        "g9_price": null,
+        "g9_base": null,
+        "g9_exclusion": null,
+        "g10_activity": "",
+        "g10_description": "",
+        "g10_average": null,
+        "g10_annual": null,
+        "g10_jan": null,
+        "g10_feb": null,
+        "g10_mar": null,
+        "g10_price": null,
+        "g10_base": null,
+        "g10_exclusion": null,
+        "g11_activity": "",
+        "g11_description": "",
+        "g11_average": null,
+        "g11_annual": null,
+        "g11_jan": null,
+        "g11_feb": null,
+        "g11_mar": null,
+        "g11_price": null,
+        "g11_base": null,
+        "g11_exclusion": null,
+        "g12_activity": "",
+        "g12_description": "",
+        "g12_average": null,
+        "g12_annual": null,
+        "g12_jan": null,
+        "g12_feb": null,
+        "g12_mar": null,
+        "g12_price": null,
+        "g12_base": null,
+        "g12_exclusion": null,
+        "ibs_credit": "0",
+        "ibs_opening": null,
+        "ibs_adjustment": null,
+        "ibs_reversal": null,
+        "cbs_credit": "2500.00",
+        "cbs_opening": null,
+        "cbs_adjustment": null,
+        "cbs_reversal": null,
+        "icms_net": null,
+        "icms_base": null,
+        "icms_rate": null,
+        "icms_credit": null,
+        "iss_net": null,
+        "iss_base": null,
+        "iss_rate": null,
+        "iss_credit": null,
+        "ipi_net": null,
+        "ipi_base": null,
+        "ipi_rate": null,
+        "ipi_credit": null,
+        "other_income": null,
+        "sold": null,
+        "operating": null,
+        "financial": null,
+        "other_expenses": null,
+        "wages": null,
+        "charges": null,
+        "tax_expense": null,
+        "irpj_add": null,
+        "irpj_exclude": null,
+        "irpj_opening": null,
+        "csll_add": null,
+        "csll_exclude": null,
+        "csll_opening": null
+      },
+      "edition": "rapida-06",
+      "software_sha256": "f2ca7972f32aa77b51c221561c8c42b222c1e2797aaa030394ef529e62488380",
+      "engines": [],
+      "sources": {
+        "income": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm",
+        "quarter": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm",
+        "csll": "https://www.planalto.gov.br/ccivil_03/leis/l7689.htm",
+        "losses": "https://www.planalto.gov.br/ccivil_03/leis/l9065.htm",
+        "adjustments": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del1598.htm",
+        "eligibility": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm",
+        "employer": "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm"
+      },
+      "parameters": {
+        "revision": "actual-2027-q1-01",
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "reviewed": "2026-12-12",
+        "irpj": "0.15",
+        "csll": "0.09",
+        "additional": "0.10",
+        "threshold": "60000",
+        "loss_limit": "0.30",
+        "rounding": "Metade para cima ao centavo por base ajustada, tributo e provisão. Truncar o teto de compensação."
+      },
+      "rate_review": {
+        "revision": "regular-quick-2027-02",
+        "reviewed": "2026-12-12",
+        "qualified_period": "2027-03",
+        "reference_percent": "10.5",
+        "reduction_points": "0.1",
+        "cbs_applicable": "10.4",
+        "ibs_state": "0.05",
+        "ibs_city": "0.05",
+        "scope": "Operações privadas ordinárias, sem lei específica divergente, redução ou regime especial.",
+        "resolution": "https://legis.senado.gov.br/norma/44612226",
+        "law": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+      },
+      "mode": "margin",
+      "pending": [
+        "Contribuições patronais de março em aberto.",
+        "ICMS depende da incidência e apuração local ou por produto.",
+        "ISS depende da incidência e apuração local ou por produto.",
+        "Informe os saldos fiscais anteriores separadamente. Use zero para declarar inexistência."
+      ],
+      "scenarios": [
+        {
+          "accounts": {
+            "IRPJ": {
+              "adjusted": "30000.00",
+              "opening": null,
+              "generated": "0",
+              "limit": "9000.00",
+              "used": null,
+              "base": null,
+              "remaining": null,
+              "closing": null
+            },
+            "CSLL": {
+              "adjusted": "30000.00",
+              "opening": null,
+              "generated": "0",
+              "limit": "9000.00",
+              "used": null,
+              "base": null,
+              "remaining": null,
+              "closing": null
+            }
+          },
+          "before": {
+            "irpj": "4500.00",
+            "additional": "0.00",
+            "csll": "2700.00",
+            "total": "7200.00",
+            "monthly": "2400.00"
+          },
+          "after": {
+            "irpj": null,
+            "additional": null,
+            "csll": null,
+            "total": null,
+            "monthly": null
+          },
+          "margin": "10",
+          "subtotal": null,
+          "revenue_percent": null
+        },
+        {
+          "accounts": {
+            "IRPJ": {
+              "adjusted": "60000.00",
+              "opening": null,
+              "generated": "0",
+              "limit": "18000.00",
+              "used": null,
+              "base": null,
+              "remaining": null,
+              "closing": null
+            },
+            "CSLL": {
+              "adjusted": "60000.00",
+              "opening": null,
+              "generated": "0",
+              "limit": "18000.00",
+              "used": null,
+              "base": null,
+              "remaining": null,
+              "closing": null
+            }
+          },
+          "before": {
+            "irpj": "9000.00",
+            "additional": "0.00",
+            "csll": "5400.00",
+            "total": "14400.00",
+            "monthly": "4800.00"
+          },
+          "after": {
+            "irpj": null,
+            "additional": null,
+            "csll": null,
+            "total": null,
+            "monthly": null
+          },
+          "margin": "20",
+          "subtotal": null,
+          "revenue_percent": null
+        },
+        {
+          "accounts": {
+            "IRPJ": {
+              "adjusted": "90000.00",
+              "opening": null,
+              "generated": "0",
+              "limit": "27000.00",
+              "used": null,
+              "base": null,
+              "remaining": null,
+              "closing": null
+            },
+            "CSLL": {
+              "adjusted": "90000.00",
+              "opening": null,
+              "generated": "0",
+              "limit": "27000.00",
+              "used": null,
+              "base": null,
+              "remaining": null,
+              "closing": null
+            }
+          },
+          "before": {
+            "irpj": "13500.00",
+            "additional": "3000.00",
+            "csll": "8100.00",
+            "total": "24600.00",
+            "monthly": "8200.00"
+          },
+          "after": {
+            "irpj": null,
+            "additional": null,
+            "csll": null,
+            "total": null,
+            "monthly": null
+          },
+          "margin": "30",
+          "subtotal": null,
+          "revenue_percent": null
+        }
+      ],
+      "technical": "Sucesso",
+      "eligibility": "A confirmar",
+      "validation": "Pendente de homologação fiscal",
+      "nature": "Cenário hipotético",
+      "completeness": "Parcial",
+      "state": "Estimativa parcial",
+      "convention": "Receita sem IBS, CBS ou IPI por fora. Ajustes e saldos por tributo. Valores trimestrais antes de retenções.",
+      "payment": null,
+      "cbs_origin": "Derivada da Resolução 61/2026 e da LC 214, arts. 14 e 347",
+      "groups": [
+        {
+          "id": "g1",
+          "description": "",
+          "activity": "commerce",
+          "months": [
+            "60000",
+            "60000",
+            "60000"
+          ],
+          "origins": [
+            "média estimada",
+            "média estimada",
+            "média estimada"
+          ],
+          "quarter": "180000",
+          "regular_base": "60000",
+          "debits": {
+            "base": "60000",
+            "cbs": "6240.0",
+            "ibs": "60.00",
+            "state": "30.00",
+            "city": "30.00",
+            "debit": "6300.00",
+            "ibs_rounding_residue": "0.00"
+          },
+          "price": "66300.00",
+          "fiscal_revenue": "60000",
+          "exclusion": null,
+          "base_origin": "Derivada",
+          "price_origin": "Derivado"
+        },
+        {
+          "id": "g2",
+          "description": "",
+          "activity": "service",
+          "months": [
+            "40000",
+            "40000",
+            "40000"
+          ],
+          "origins": [
+            "média estimada",
+            "média estimada",
+            "média estimada"
+          ],
+          "quarter": "120000",
+          "regular_base": "40000",
+          "debits": {
+            "base": "40000",
+            "cbs": "4160.0",
+            "ibs": "40.00",
+            "state": "20.00",
+            "city": "20.00",
+            "debit": "4200.00",
+            "ibs_rounding_residue": "0.00"
+          },
+          "price": "44200.00",
+          "fiscal_revenue": "40000",
+          "exclusion": null,
+          "base_origin": "Derivada",
+          "price_origin": "Derivado"
+        }
+      ],
+      "months": [
+        "100000",
+        "100000",
+        "100000"
+      ],
+      "march": "100000",
+      "quarter": "300000",
+      "monthly_origin": "Grupos",
+      "payroll": null,
+      "accounts": {
+        "IBS": {
+          "debit": "100.00",
+          "opening": "0",
+          "adjustment": "0",
+          "reversal": "0",
+          "appropriated": "0",
+          "available": "0",
+          "used": "0",
+          "net": "100.00",
+          "closing": "0",
+          "extinguished": null,
+          "remaining": null,
+          "reconciliation_required": false
+        },
+        "CBS": {
+          "debit": "10400.00",
+          "opening": "0",
+          "adjustment": "0",
+          "reversal": "0",
+          "appropriated": "2500.00",
+          "available": "2500.00",
+          "used": "2500.00",
+          "net": "7900.00",
+          "closing": "0.00",
+          "extinguished": null,
+          "remaining": null,
+          "reconciliation_required": false
+        }
+      },
+      "sensitivity": {
+        "IBS": [
+          "100.00",
+          "75.00",
+          "50.00"
+        ],
+        "CBS": [
+          "10400.00",
+          "7800.00",
+          "5200.00"
+        ]
+      },
+      "regular_base": "100000",
+      "cbs_rate": "10.4",
+      "territorial": {
+        "ICMS": {
+          "debit": null,
+          "due": null,
+          "closing": null
+        },
+        "ISS": {
+          "debit": null,
+          "due": null,
+          "closing": null
+        }
+      },
+      "march_known": "8000.00"
+    }
+  },
+  "validation": "Pendente de homologação fiscal"
+}

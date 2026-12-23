@@ -7,6 +7,7 @@ from adapters.regular import BUDGET
 
 OPERATION_PATH = "/operacao/caneta/"
 QUICK_PATH = "/simular/"
+REGIMES_PATH = "/simular/comparar/"
 TRADITIONAL_PATH = "/simples/tradicional/"
 COMPARISON_PATH = "/simples/comparar/"
 SERVICES_PATH = "/simples/servicos/"
@@ -17,7 +18,7 @@ SERVICE_COMPARISON_PATH = SERVICES_PATH + "comparar/"
 
 def private_operation(get_response):
     def middleware(request):
-        if request.path not in (QUICK_PATH, OPERATION_PATH, TRADITIONAL_PATH, COMPARISON_PATH, SERVICES_PATH,
+        if request.path not in (QUICK_PATH, REGIMES_PATH, OPERATION_PATH, TRADITIONAL_PATH, COMPARISON_PATH, SERVICES_PATH,
                                 SERVICE_COMPARISON_PATH, MIXED_PATH, MIXED_COMPARISON_PATH):
             return get_response(request)
         if request.path == OPERATION_PATH:

@@ -1,0 +1,48 @@
+{% load static traditional %}<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar enquadramentos · Simulação rápida</title>
+<link rel="stylesheet" href="{% static 'web/site.css' %}"></head>
+<body><header class="masthead"><div class="container masthead-inner"><a href="{% url 'quick' %}">Simulação rápida</a></div></header>
+<main class="container operation traditional compare-page">
+<h1>Comparar os quatro enquadramentos</h1>
+<p class="lead">Estime março de 2027 para uma empresa. Refine as receitas, a folha e os créditos para ver quais parcelas mudam.</p>
+{% if form.errors %}<section class="result"><h2 tabindex="-1" autofocus>Revise os dados do formulário</h2>
+{{ form.non_field_errors }}{% for field in form %}{% if field.errors %}<p><a href="#{{ field.id_for_label }}">{{ field.label }}</a> · {{ field.errors.as_text }}</p>{% endif %}{% endfor %}</section>{% endif %}
+{% if memory %}{% include 'web/regime_results.html' %}{% endif %}
+<form id="empresa" method="post" class="scenario profit-form regime-form" autocomplete="off" novalidate>
+{% csrf_token %}{{ form.edition }}{{ form.comparison_edition }}
+<fieldset><legend>Dados da empresa</legend><div class="field-grid">{% for field in form.main %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+<p>Informe a receita após devoluções, cancelamentos e descontos incondicionais, com ICMS ou ISS próprios. Exclua IBS, CBS e IPI cobrados por fora. A média preenche os meses sem receita real.</p>
+<details><summary>Premissas da primeira estimativa</summary>
+<p>Empresa madura (ao menos no 14º mês), não financeira, com vendas internas privadas ordinárias por competência. O Simples pressupõe recolhimento territorial no DAS. Confirme o anexo dos serviços e a opção pelo híbrido. Retenções, substituições, monofasia, benefícios, exportações e operações especiais exigem análise própria.</p>
+<p>A base máxima de IBS/CBS assume exclusões zero. A CBS incidente da edição é 10,4%. Em março, o tradicional mantém o volume e, quando conciliável, o preço final com os débitos de IBS/CBS. Na indústria, o IPI por fora requer confirmação do preço. Sem preço conciliado, a receita nominal serve apenas como hipótese.</p>
+<p>Para o histórico do Simples, a média nominal estima separadamente cada trajetória. No Presumido, a projeção inicial considera apenas as receitas identificadas, sem adições. No Real, as margens tributáveis de 10%, 20% e 30% são hipóteses antes de compensar saldos. O trimestre vai de janeiro a março. A provisão gerencial corresponde a um terço das parcelas trimestrais conhecidas.</p></details>
+<label class="tick">{{ form.accepted }} Aceito essas premissas para estimar os quatro cenários.</label></fieldset>
+<button class="action" type="submit">{% if memory %}Recalcular comparação{% else %}Comparar enquadramentos{% endif %}</button>
+<h2>Refinar os dados</h2>
+<details {% if form.activity.value == "mixed" or form.errors %}open{% endif %}><summary>Receita por atividade, anexo e meses reais</summary>
+<p>Em atividades mistas, distribua as receitas entre até doze grupos do mesmo CNPJ. Comércio usa o Anexo I e indústria, o II. Para serviços ordinários, indique o anexo ou a sujeição ao Fator R. Se algum grupo tiver tratamento especial ou incerto, a apuração empresarial aguarda confirmação.</p>
+{% for slot, fields in form.profit_rows %}<details class="{% if slot == 'single' %}single-row{% else %}mixed-row{% endif %}" {% if form.errors %}open{% endif %}>
+<summary>{% if slot == 'single' %}Atividade única{% else %}Grupo {{ slot }}{% endif %}</summary>
+<div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div></details>{% endfor %}</details>
+<details {% if form.errors %}open{% endif %}><summary>Simples · histórico, Fator R e opção</summary>
+<p>A RBT12 informada distribui o total pelos doze meses. Um mês real substitui a estimativa. Sem RBT12 ou janeiro próprios, o híbrido aproveita janeiro do trimestre quando todas as receitas desse mês foram informadas.</p>
+<div class="field-grid">{{ form.traditional_rbt.as_field_group }}{{ form.hybrid_rbt.as_field_group }}</div>
+<details><summary>Histórico de fevereiro de 2026 a janeiro de 2027</summary>
+{% for pair in form.histories %}<div class="field-grid">{% for field in pair %}{% include 'web/traditional_field.html' %}{% endfor %}</div>{% endfor %}</details>
+<h3>Folha dos doze meses para o Fator R</h3><div class="field-grid">{% for field in form.fs_fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div>
+{{ form.standing.as_field_group }}{{ form.hy_option.as_field_group }}{{ form.local_status.as_field_group }}
+{{ form.employer_profile.as_field_group }}<p>Para a previdência do Anexo IV, use as bases de março e o RAT na seção de folha. O recorte de RAT do Simples exige FAP igual a 1.</p></details>
+<details {% if form.errors %}open{% endif %}><summary>IBS e CBS · base, taxa e créditos</summary>
+<p>Informe as exclusões ou a base conciliada na atividade. As contas abaixo valem para a empresa inteira, nas três trajetórias regulares, sob a hipótese de mesmas aquisições e apropriações. Ao declarar uma apropriação, os movimentos acessórios em branco dessa conta são zero. O híbrido adota essa convenção de movimentos acessórios nas duas contas. Cada tributo sem apropriação segue com o líquido em aberto.</p>
+{{ form.cbs_rate.as_field_group }}{{ form.cbs_unknown.as_field_group }}{{ form.purchases.as_field_group }}
+{% for name, fields in form.accounts %}<fieldset><legend>{{ name }}</legend><div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div></fieldset>{% endfor %}</details>
+<details {% if form.errors %}open{% endif %}><summary>ICMS, ISS, IPI e folha de março</summary>
+<p>No Presumido e no Real, informe o líquido por tributo ou os dados para sua apuração. O total patronal apurado tem prioridade sobre a conta por componentes. Use bases empresariais uma única vez.</p>
+{% for name, fields in form.local %}<fieldset><legend>{{ name }}</legend><div class="field-grid">{% for field in fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div></fieldset>{% endfor %}
+{{ form.payroll.as_field_group }}{{ form.ordinary_payroll.as_field_group }}
+<div class="field-grid">{{ form.employees.as_field_group }}{{ form.individuals.as_field_group }}{{ form.rat.as_field_group }}{{ form.fap.as_field_group }}{{ form.third_parties.as_field_group }}</div></details>
+<details {% if form.errors %}open{% endif %}><summary>Lucro Presumido · outras receitas e elegibilidade</summary>
+<div class="field-grid">{% for field in form.lp_fields %}{% include 'web/traditional_field.html' %}{% endfor %}</div></details>
+<details {% if form.errors %}open{% endif %}><summary>Lucro Real · resultado, ajustes e compensações</summary>{% include 'web/actual_fields.html' %}</details>
+<button class="action" type="submit">Aplicar refinamentos</button></form></main></body></html>

@@ -1,5 +1,7 @@
 # Decisões
 
+[DECISÃO] Em 20/12/2026, fixamos a entrada do comparador como receita fiscal por atividade nos regimes regulares. O tradicional pode usar o preço final derivado de março, a receita própria informada ou uma hipótese nominal identificada quando o preço está em aberto. Os históricos fiscais são próprios de cada trajetória. A comparação numérica comum cobre IBS e CBS nas três apurações regulares com bases conciliadas. Cada motor conserva sua edição e seu replay. [Critérios e limites](QUICK_COMPARISON.md)
+
 [DECISÃO] Em 12/12/2026, adotamos três modos mutuamente exclusivos para o Lucro Real. A margem tributável representa o resultado ajustado antes das compensações. A nova edição rápida aplica a transição à referência da CBS uma única vez. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
 
 [DECISÃO] Em 07/12/2026, adotamos o coeficiente majorado do IRPJ da LC 239/2026 apenas sobre o excedente proporcional. A CSLL no trimestre de transição fica em aberto quando o excedente altera seu valor. [Fundamento e alcance](QUICK_CALCULATOR_05.md)

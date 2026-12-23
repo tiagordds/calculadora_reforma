@@ -1,0 +1,5 @@
+{% load traditional %}{% if m.accounts %}<p>Base regular de março {{ m.regular_base|reais }} · {{ m.cbs_origin }}.</p>
+{% for tax, a in m.accounts.items %}<p>{{ tax }} · débito {{ a.debit|reais }}, crédito apropriado {{ a.appropriated|reais }}, utilizado {{ a.used|reais }}, líquido {{ a.net|reais }}.</p>{% endfor %}{% endif %}
+{% for tax, row in m.territorial.items %}<p>{{ tax }} · líquido {{ row.due|reais }}.</p>{% endfor %}
+{% if m.territorial %}<p>Tributos territoriais e IPI aparecem conforme as atividades identificadas.</p>{% endif %}
+<p>Previdência patronal · {{ m.payroll|reais }}.</p>{% for name, value in m.payroll_components.items %}<p>{{ name }} · {{ value|reais }}.</p>{% endfor %}

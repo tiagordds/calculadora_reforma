@@ -1,0 +1,27 @@
+{% load traditional %}<section class="result profit-result"><h2 id="result-heading" tabindex="-1" autofocus>Comparação de março de 2027</h2>
+<p>Os subtotais reúnem as parcelas mensais conhecidas de cada enquadramento. As diferenças de cobertura e as condições de elegibilidade impedem indicar uma economia global.</p>
+<p><a href="#empresa">Voltar aos dados da empresa</a></p>
+<div class="regime-cards">{% for card in memory.cards %}<section class="regime-card">
+<h3>{{ card.title }}</h3><p>{{ card.completeness }} · {{ card.nature }}</p>
+<p>Elegibilidade · {{ card.eligibility }}</p>
+{% for case in card.cases %}<p><b>{{ case.label }}</b><br>Subtotal mensal conhecido · <strong>{{ case.subtotal|reais }}</strong></p>
+{% if case.before_monthly != None %}<p>Antes de compensar · provisão {{ case.before_monthly|reais }}</p>{% endif %}
+{% empty %}<p>Subtotal mensal em aberto.</p>{% endfor %}
+<details><summary>Ver componentes e pendências</summary><p>Execução · {{ card.technical }}. {{ memory.validation }}. {{ card.coverage }}</p>
+{% for case in card.cases %}{% if case.parts %}<p><b>{{ case.label }}</b></p><dl class="facts">{% for label, value in case.parts.items %}<div><dt>{{ label }}</dt><dd>{{ value|reais }}</dd></div>{% endfor %}</dl>{% endif %}{% endfor %}
+{% if card.regime == "traditional" and memory.producers.traditional.company_cases %}{% include 'web/group_results.html' with memory=memory.producers.traditional %}
+{% elif card.regime == "hybrid" and memory.producers.hybrid.hybrid_cases %}{% include 'web/hybrid_results.html' with memory=memory.producers.hybrid %}
+{% load comparison %}{% for case in memory.producers.hybrid.hybrid_cases %}{% for name, account in case.accounts.items %}<p>{{ name|upper }} · apropriação {{ account.appropriated|money }} · líquido {{ account.net|money }}.</p>{% endfor %}{% endfor %}
+{% elif card.regime == "presumed" %}{% with p=memory.producers.presumed.profit %}{% if p %}<p>Primeiro trimestre · receita {{ p.revenue|reais }}. IRPJ {{ p.irpj|reais }}, adicional {{ p.additional|reais }} e CSLL {{ p.csll|reais }}.</p>
+<p>Provisão gerencial mensal · um terço das parcelas conhecidas do trimestre · {{ p.known_monthly|reais }}.</p>{% endif %}{% endwith %}{% include 'web/regime_march.html' with m=memory.producers.presumed %}
+{% elif card.regime == "actual" %}{% include 'web/actual_results.html' with memory=memory.producers.actual %}{% include 'web/regime_march.html' with m=memory.producers.actual %}{% endif %}
+{% for msg in card.pending %}<p>Em aberto · {{ msg }}</p>{% endfor %}</details></section>{% endfor %}</div>
+<h3>Cesta de IBS e CBS de março</h3>
+{% if memory.basket.rows %}<p>{{ memory.basket.basis }} nos três regimes com apuração regular, ao mesmo volume e base por atividade. A cesta pressupõe as condições de cada cenário. O tradicional recolhe as parcelas abrangidas no DAS.</p>
+<dl class="facts">{% for row in memory.basket.rows %}<div><dt>{{ row.label }}</dt><dd>IBS {{ row.values.IBS|reais }} + CBS {{ row.values.CBS|reais }} = {{ row.subtotal|reais }}</dd></div>{% endfor %}</dl>
+<p>Fora da cesta · {{ memory.basket.excluded }}</p>{% else %}<p>{{ memory.basket.reason }}</p>{% endif %}
+<details><summary>Como a receita chega a cada enquadramento</summary>
+<p>{{ memory.convention }} {{ memory.history_assumption }}</p>
+{% for g in memory.groups %}<p><b>{{ g.description|default:g.id }}</b> · Receita fiscal {{ g.fiscal|reais }} ({{ g.fiscal_origin }}), base regular {{ g.base|reais }}, preço conciliável {{ g.price|reais }}. Receita tradicional {{ g.traditional|reais }} · {{ g.traditional_origin }}.</p>{% endfor %}
+<p>{% if memory.same_march_price %}Preço de março conciliado nas quatro trajetórias sob as premissas aceitas.{% else %}Equivalência do preço nas quatro trajetórias em aberto.{% endif %}</p></details>
+<details><summary>Memória reproduzível, premissas e fontes</summary><pre>{{ replay }}</pre></details></section>

@@ -1,5 +1,7 @@
 # Roadmap
 
+[DECISÃO] Em 20/12/2026, o Prompt 20 entrega localmente o comparador dos quatro enquadramentos, com formulário empresarial único, refinamento progressivo e replay. A revisão tributária independente, a publicação e a abertura de uma nova fase dependem de autorização própria. [Entrega, verificações e pendências](QUICK_COMPARISON.md)
+
 [DECISÃO] Em 12/12/2026, o Prompt 19 completou as quatro jornadas individuais com o Lucro Real trimestral. A próxima expansão proposta é o Prompt 20 — Comparador Generalista dos Quatro Enquadramentos, sujeito a autorização própria. [Lucro Real trimestral](QUICK_CALCULATOR_06.md)
 
 [DECISÃO] Em 07/12/2026, o Prompt 18 habilitou o Lucro Presumido ordinário de março/2027. A próxima expansão proposta é a calculadora rápida do Lucro Real, dependente de nova autorização. [Entrega e pendências](QUICK_CALCULATOR_05.md)

@@ -151,3 +151,9 @@ summary { cursor: pointer; color: var(--green); font-weight: 650; padding-block:
 .profit-result { overflow-wrap: anywhere; }
 .profit-result details { margin-block: .8rem; }
 .profit-result .amounts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.regime-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.regime-card { min-width: 0; border-top: .2rem solid #819b62; padding: .75rem; background: var(--paper); }
+.regime-card p { margin-block: .5rem; }
+.regime-form :is(input, select) { max-width: 100%; }
+.regime-form:has(#id_activity option[value="mixed"]:checked) .single-row,
+.regime-form:has(#id_activity option:checked:not([value="mixed"])) .mixed-row { display: none; }
